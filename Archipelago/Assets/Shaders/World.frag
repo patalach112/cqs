@@ -643,10 +643,12 @@ float terrainOcclusion(vec3 world)
         0.0
     );
 
+    // Keep contact occlusion subtle; broad directional shadows are handled
+    // by the cascaded map, avoiding contour-like dark bands on flat ground.
     return 1.0 - clamp(
-        occlusion * 0.028,
+        occlusion * 0.010,
         0.0,
-        0.24
+        0.10
     );
 }
 
@@ -918,67 +920,10 @@ float optimizedTerrainShadow(
     float cameraDistance
 )
 {
-    float fade =
-        1.0 - smoothstep(
-            550.0,
-            1700.0,
-            cameraDistance
-        );
-
-    if (fade < 0.001)
-        return 1.0;
-
-    vec3 light = normalize(SUN);
-
-    vec2 direction =
-        normalize(light.xz);
-
-    float lightSlope =
-        light.y / max(
-            length(light.xz),
-            0.001
-        );
-
-    float visibility = 1.0;
-
-    float rayDistance = 7.0;
-
-    for (int i = 0; i < 6; ++i)
-    {
-        vec2 p =
-            world.xz
-            + direction * rayDistance;
-
-        float terrain =
-            sampleLandHeight(p);
-
-        float rayHeight =
-            world.y
-            + lightSlope * rayDistance;
-
-        float difference =
-            terrain - rayHeight - 0.65;
-
-        float blocked =
-            smoothstep(
-                0.0,
-                1.5 + rayDistance * 0.055,
-                difference
-            );
-
-        visibility = min(
-            visibility,
-            1.0 - blocked * 0.58
-        );
-
-        rayDistance *= 2.02;
-    }
-
-    return mix(
-        1.0,
-        visibility,
-        fade
-    );
+    // The old fixed-step heightmap ray march produced visible parallel bands
+    // on shallow terrain. Directional occlusion now comes from the cascaded
+    // shadow map; keep only this compatibility hook as fully lit.
+    return 1.0;
 }
 
 

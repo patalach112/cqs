@@ -341,15 +341,29 @@ namespace
 
         bool wireframe = false;
         bool fullscreen = false;
-        bool mouseCaptured = true;
+        bool mouseCaptured = false;
 
-        bool vsync =
-            SDL_GL_SetSwapInterval(1) == 0;
+        // SDL3 returns true on success (unlike SDL2's zero-on-success API).
+        bool vsync = SDL_GL_SetSwapInterval(1);
 
-        SDL_SetWindowRelativeMouseMode(
+        if (!vsync)
+        {
+            std::cerr
+                << "[Engine] Could not enable VSync: "
+                << SDL_GetError() << '\n';
+        }
+
+        mouseCaptured = SDL_SetWindowRelativeMouseMode(
             window,
             true
         );
+
+        if (!mouseCaptured)
+        {
+            std::cerr
+                << "[Input] Could not capture the mouse: "
+                << SDL_GetError() << '\n';
+        }
 
         const glm::vec3 skyColor(
             0.52f,
@@ -459,15 +473,27 @@ namespace
                             break;
 
                         case SDL_SCANCODE_F11:
-                            fullscreen =
-                                !fullscreen;
+                        {
+                            const bool desired = !fullscreen;
 
-                            SDL_SetWindowFullscreen(
-                                window,
-                                fullscreen
-                            );
+                            if (
+                                SDL_SetWindowFullscreen(
+                                    window,
+                                    desired
+                                )
+                            )
+                            {
+                                fullscreen = desired;
+                            }
+                            else
+                            {
+                                std::cerr
+                                    << "[Window] Could not change fullscreen mode: "
+                                    << SDL_GetError() << '\n';
+                            }
 
                             break;
+                        }
 
                         case SDL_SCANCODE_V:
                         {
@@ -477,25 +503,43 @@ namespace
                             if (
                                 SDL_GL_SetSwapInterval(
                                     desired ? 1 : 0
-                                ) == 0
+                                )
                             )
                             {
                                 vsync = desired;
+                            }
+                            else
+                            {
+                                std::cerr
+                                    << "[Engine] Could not change VSync: "
+                                    << SDL_GetError() << '\n';
                             }
 
                             break;
                         }
 
                         case SDL_SCANCODE_TAB:
-                            mouseCaptured =
-                                !mouseCaptured;
+                        {
+                            const bool desired = !mouseCaptured;
 
-                            SDL_SetWindowRelativeMouseMode(
-                                window,
-                                mouseCaptured
-                            );
+                            if (
+                                SDL_SetWindowRelativeMouseMode(
+                                    window,
+                                    desired
+                                )
+                            )
+                            {
+                                mouseCaptured = desired;
+                            }
+                            else
+                            {
+                                std::cerr
+                                    << "[Input] Could not change mouse capture: "
+                                    << SDL_GetError() << '\n';
+                            }
 
                             break;
+                        }
 
                         default:
                             break;

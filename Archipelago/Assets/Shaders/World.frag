@@ -998,11 +998,13 @@ vec3 terrainClimateColor(
     vec3 humid =
         vec3(0.046, 0.101, 0.042);
 
+    // Grass maps contain gravelly detail, so keep arid/cold palettes
+    // moss-olive rather than letting the raw brown albedo dominate.
     vec3 dry =
-        vec3(0.225, 0.173, 0.079);
+        vec3(0.115, 0.158, 0.056);
 
     vec3 cold =
-        vec3(0.119, 0.135, 0.089);
+        vec3(0.105, 0.156, 0.083);
 
     float dryness =
         1.0 - smoothstep(
@@ -1078,23 +1080,23 @@ vec3 distantGround(
 
     vec3 grassA = terrainStochastic(
         uMeadowTexture,
-        warped / 12.5,
-        dx / 12.5,
-        dy / 12.5
+        warped / 18.0,
+        dx / 18.0,
+        dy / 18.0
     );
 
     vec3 grassB = terrainStochastic(
         uWildTexture,
-        rotateMaterial(p) / 26.0,
-        rotateMaterial(dx) / 26.0,
-        rotateMaterial(dy) / 26.0
+        rotateMaterial(p) / 40.0,
+        rotateMaterial(dx) / 40.0,
+        rotateMaterial(dy) / 40.0
     );
 
     vec3 dryGrass = textureGrad(
         uDryTexture,
-        rotateMaterial(warped) / 16.5,
-        rotateMaterial(dx) / 16.5,
-        rotateMaterial(dy) / 16.5
+        rotateMaterial(warped) / 24.0,
+        rotateMaterial(dx) / 24.0,
+        rotateMaterial(dy) / 24.0
     ).rgb;
 
     float patchNoise =
@@ -1162,7 +1164,7 @@ vec3 distantGround(
     vec3 result = mix(
         tinted,
         climateLayer,
-        0.48
+        0.63
     );
 
     float surfaceBreakup =
@@ -1295,9 +1297,9 @@ vec3 renderTerrain(
         vec3 meadow =
             terrainStochastic(
                 uMeadowTexture,
-                p / 4.6,
-                dx / 4.6,
-                dy / 4.6
+                p / 8.5,
+                dx / 8.5,
+                dy / 8.5
             );
 
         vec3 secondary;
@@ -1306,18 +1308,18 @@ vec3 renderTerrain(
         {
             secondary = terrainStochastic(
                 uDryTexture,
-                rotateMaterial(p) / 5.1,
-                rotateMaterial(dx) / 5.1,
-                rotateMaterial(dy) / 5.1
+                rotateMaterial(p) / 9.5,
+                rotateMaterial(dx) / 9.5,
+                rotateMaterial(dy) / 9.5
             );
         }
         else
         {
             secondary = terrainStochastic(
                 uWildTexture,
-                rotateMaterial(p) / 5.1,
-                rotateMaterial(dx) / 5.1,
-                rotateMaterial(dy) / 5.1
+                rotateMaterial(p) / 9.5,
+                rotateMaterial(dx) / 9.5,
+                rotateMaterial(dy) / 9.5
             );
         }
 
@@ -1335,7 +1337,7 @@ vec3 renderTerrain(
 
         vec3 tint = mix(
             vec3(0.82, 1.02, 0.82),
-            vec3(1.08, 0.97, 0.79),
+            vec3(0.84, 1.08, 0.64),
             dryness
         );
 
@@ -1353,7 +1355,7 @@ vec3 renderTerrain(
         closeGrass = mix(
             closeGrass,
             climateColor,
-            0.18
+            0.55
         );
 
         ground = mix(

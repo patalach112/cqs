@@ -969,6 +969,7 @@ namespace
             // PELAGOS DYNAMIC SHADOW RENDERER V1
             shadowRenderer.render(
                 terrain,
+                stoneRenderer,
                 visibilityView,
                 visibilityProjection,
                 camera.position,

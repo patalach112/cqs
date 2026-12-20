@@ -34,7 +34,10 @@ namespace Archipelago
                 "Assets/Shaders/Environment/Stone.frag"),
               shadowShader(
                 "Assets/Shaders/Environment/StoneShadow.vert",
-                "Assets/Shaders/Environment/StoneShadow.frag")
+                "Assets/Shaders/Environment/StoneShadow.frag"),
+              shadowDepthShader(
+                "Assets/Shaders/Environment/StoneDepth.vert",
+                "Assets/Shaders/Shadows/TerrainDepth.frag")
         {
             for (int i = 0; i < 3; ++i)
             {
@@ -112,6 +115,7 @@ namespace Archipelago
             glBindBuffer(GL_ARRAY_BUFFER, 0);
 
             shadowInstances.reserve(2048);
+            shadowDepthInstances.reserve(2048);
             pending.reserve(300);
 
             std::cout
@@ -244,6 +248,63 @@ namespace Archipelago
                     << generated << " chunks"
                     << std::endl;
             }
+        }
+
+        std::uint64_t drawShadowCasters(
+            const glm::mat4& lightViewProjection,
+            const Pelagos::Frustum& lightFrustum)
+        {
+            shadowDepthInstances.clear();
+
+            for (const auto& entry : chunks)
+            {
+                for (const auto& object : entry.second.objects)
+                {
+                    const StoneInstance& instance = object.instance;
+                    const glm::vec3 center(instance.positionRadius);
+                    const float radius = instance.positionRadius.w;
+
+                    if (lightFrustum.intersectsSphere(center, radius * 2.5f))
+                    {
+                        shadowDepthInstances.push_back(instance);
+                    }
+                }
+            }
+
+            if (shadowDepthInstances.empty())
+            {
+                return 0;
+            }
+
+            const Mesh& mesh = meshes[2];
+
+            shadowDepthShader.use();
+            shadowDepthShader.setMat4(
+                "uLightViewProjection",
+                lightViewProjection
+            );
+
+            glBindBuffer(GL_ARRAY_BUFFER, mesh.instances);
+            glBufferData(
+                GL_ARRAY_BUFFER,
+                static_cast<GLsizeiptr>(
+                    shadowDepthInstances.size() * sizeof(StoneInstance)
+                ),
+                shadowDepthInstances.data(),
+                GL_STREAM_DRAW
+            );
+
+            glBindVertexArray(mesh.vao);
+            glDrawArraysInstanced(
+                GL_TRIANGLES,
+                0,
+                mesh.vertexCount,
+                static_cast<GLsizei>(shadowDepthInstances.size())
+            );
+            glBindVertexArray(0);
+
+            return shadowDepthInstances.size()
+                * static_cast<std::uint64_t>(mesh.vertexCount / 3);
         }
 
         void draw(
@@ -497,6 +558,7 @@ namespace Archipelago
 
         Pelagos::Shader shader;
         Pelagos::Shader shadowShader;
+        Pelagos::Shader shadowDepthShader;
 
         std::array<Mesh, 3> meshes{};
         std::array<std::vector<StoneInstance>, 3> visibleInstances;
@@ -505,6 +567,7 @@ namespace Archipelago
         GLuint shadowQuadBuffer = 0;
         GLuint shadowInstanceBuffer = 0;
         std::vector<StoneInstance> shadowInstances;
+        std::vector<StoneInstance> shadowDepthInstances;
 
         std::map<std::pair<int, int>, Chunk> chunks;
         std::vector<Request> pending;

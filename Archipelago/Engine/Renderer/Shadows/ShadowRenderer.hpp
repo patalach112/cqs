@@ -153,9 +153,10 @@ namespace Pelagos
         }
 
 
-        template<typename TerrainType>
+        template<typename TerrainType, typename StoneRendererType>
         void render(
             TerrainType& terrain,
+            StoneRendererType& stones,
             const glm::mat4& cameraView,
             const glm::mat4& cameraProjection,
             const glm::vec3& cameraPosition,
@@ -301,6 +302,9 @@ namespace Pelagos
                     &clearDepth
                 );
 
+                // The stone caster binds its own program. Rebind the terrain
+                // depth program for each cascade before updating its uniform.
+                depthShader.use();
                 depthShader.setMat4(
                     "uLightViewProjection",
                     cascade.lightViewProjection
@@ -312,15 +316,23 @@ namespace Pelagos
                     cascade.lightViewProjection
                 );
 
-                const std::uint32_t submitted =
+                const std::uint32_t terrainTriangles =
                     terrain.drawShadowCasters(
                         lightFrustum,
                         cameraPosition
                     );
 
-                cascadeTriangles[i] = submitted;
+                const std::uint64_t stoneTriangles =
+                    stones.drawShadowCasters(
+                        cascade.lightViewProjection,
+                        lightFrustum
+                    );
 
-                triangles += submitted;
+                cascadeTriangles[i] = static_cast<std::uint32_t>(
+                    terrainTriangles + stoneTriangles
+                );
+
+                triangles += terrainTriangles + stoneTriangles;
 
                 data.lightMatrices[i] =
                     cascade.lightViewProjection;

@@ -1,0 +1,4385 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.3-dev.6D
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[ANTI-ALIASING] Requested MSAA: 2x
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 2.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[ARCHIPELAGO GRASS REALISM V3]
+Version: 2.0
+Physics frequency: 120 Hz
+Gravity: 9.81 m/s2
+Walking speed: 3.40 m/s
+Running speed: 7.20 m/s
+Swimming speed: 2.25 m/s
+Fast swimming: 3.65 m/s
+Water movement: ENABLED
+Diving: ENABLED
+Movement interpolation: ENABLED
+Eye height: 1.68 m
+F8: Player / Free flight
+F9: Respawn on island
+
+[GEOMETRY LOD] Adaptive terrain LOD enabled.
+[GEOMETRY LOD] F7: Toggle geometry LOD.
+
+[PELAGOS VISIBILITY SYSTEM]
+Version: 1.0
+Terrain frustum culling: ENABLED
+Ocean frustum culling: ENABLED
+Multi-draw elements: ENABLED
+Index range merging: ENABLED
+F4: Toggle frustum culling
+
+
+[ANTI-ALIASING SYSTEM V1]
+Multisample buffers: 1
+Actual samples: 2
+MSAA: ENABLED
+[VEGETATION SYSTEM V3]
+Grass streaming: CPU ONLY
+Shared GPU instance buffer: ENABLED
+LOD batching: ENABLED
+Redundant upload suppression: ENABLED
+Maximum draw calls: 3
+Micro grass: ENABLED
+Medium grass: ENABLED
+Wild grass: ENABLED
+Near blades per instance: 125
+Middle blades per instance: 25
+Far blades per instance: 5
+Maximum distance: 70 m
+Streaming budget: 1.25 ms (soft)
+Toggle grass: F10
+
+[GEOLOGICAL ENVIRONMENT V2]
+Procedural stones: ENABLED
+Procedural boulders: ENABLED
+Cleavage rock geometry: ENABLED
+Contact and sun shadows: ENABLED
+Atmospheric rock haze: ENABLED
+LOD0/LOD1/LOD2: 512 / 128 / 32 triangles
+Maximum distance: 150 m (shadows up to 110 m)
+Toggle stones: F12
+
+
+[MEADOW SYSTEM V2.2]
+Procedural plants: ENABLED
+Plant variants: 9
+Geometry: GPU GENERATED
+Chunk size: 24 m
+Render distance: 55 m
+Toggle key: M
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 84729521
+
+========== CLIMATE ==========
+Profile: TROPICAL
+Temperature: 25.1272 C
+Humidity: 92.5472 %
+Variation: 0.708226
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 84729521
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 468188
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.49425 km2
+Maximum elevation: 7.47735 m
+Water availability: 1.08802
+Island size factor: 0.99885
+Evaporation factor: 0.0114865
+Freezing factor: 0
+Cross-channel chance: 46.2134 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 33.1347 %
+Required chance: 46.2134 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 84729521
+River probability: 96 %
+Requested rivers: 2
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 46.4713 - 45.3944 m
+Nominal depth: 11.3232 - 11.9688 m
+Profile roll: 37.8093 %
+[HYDRAULICS]
+Catchment estimate: 0.081 km2
+Discharge index: 1.09482
+Average grade: 0 %
+Channel depth: 11.3232 - 11.9688 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1839.69 m
+Source X: -935.974 Y: -0.06 Z: -237.386
+End X: 660.842 Y: -0.06 Z: -684.935
+Width: 51.1556 - 57.1168 m
+
+[WATERWAY PROFILE]
+Class: FRESHWATER
+Nominal width: 25.2986 - 52.3365 m
+Nominal depth: 3.13443 - 7.93187 m
+Profile roll: 87.3502 %
+[HYDRAULICS]
+Catchment estimate: 0.159084 km2
+Discharge index: 1.31237
+Average grade: 0.993364 %
+Channel depth: 3.13443 - 7.93187 m
+
+[RIVER 2]
+Type: OCEAN OUTLET
+Length: 672.475 m
+Source X: 0 Y: 6.30013 Z: 144
+End X: -45.1431 Y: -0.65 Z: 784.573
+Width: 25.8909 - 44.0793 m
+
+[HYDROLOGY]
+Ocean connected samples: 471689
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3501
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1083
+Minimum center depth: 10.3614 m
+Average center depth: 12.3207 m
+Maximum center depth: 25.2519 m
+Minimum sampled 12m corridor depth: 10.1398 m
+Shallowest center X: -648.003 Z: -234.451
+Indicative draft with 1.5m clearance: 8.63976 m
+
+[RIVER SUMMARY]
+Generated rivers: 2
+Water vertices: 1929
+Water triangles: 3151
+
+[PLAYER WATER SURFACE]
+Ocean samples: 591361
+Freshwater triangles: 3151
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[WORLD CLEANUP] Current freshwater triangles: 3151
+River generation + upload: 43.2767 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 84729521
+Type: COASTAL PLAINS
+Highest point: 7.47735 m
+Lowest point: -38 m
+Land area: 2.41441e+06 m2
+Buildable estimate: 90.8614 %
+CPU generation: 378.303 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.02457 km2
+Largest continuous square: 621 x 621 m
+Square area: 385641 m2
+Center X: -355.5 Z: 126
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 768 x 768
+Terrain samples: 591361
+Cell spacing: 4.5 m
+Collision memory: 2.25586 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[WORLD SURFACE] TERRAIN
+
+[ADAPTIVE TERRAIN LOD]
+Version: 1.0
+Full resolution chunks: 1024
+Reduced geometry available: 749
+Protected chunks: 275
+Additional LOD triangles: 161784
+Additional index memory: 1.85147 MiB
+LOD generation: 8.2735 ms
+Protected water depth: 4 m
+Shared border vertices: YES
+Source geometry preserved: YES
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 24 x 24
+Shared vertices: 591361
+Total indices: 3538944
+Total triangles: 1179648
+Land chunks: 149
+Sea-level crossing chunks: 105
+Submerged chunks: 770
+Chunk metadata: 100 KiB
+Chunk preparation: 23.1201 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+
+[WORLD SURFACE] OCEAN
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 16 x 16
+Shared vertices: 263169
+Total indices: 1572864
+Total triangles: 524288
+Land chunks: 0
+Sea-level crossing chunks: 1024
+Submerged chunks: 0
+Chunk metadata: 100 KiB
+Chunk preparation: 8.1361 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+[World] Seed: 84729521
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+[GRASS V3] Cache reset. Seed: 84729521
+[GEOLOGY] Environment cache reset. Seed: 84729521
+[MEADOW] World cache cleared. Seed: 84729521
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 0
+Frustum rejected chunks: 0
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.0513306 ms
+Peak generation cost: 0.3543 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 0
+Frustum rejected chunks: 0
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.114699 ms
+Peak generation cost: 0.3543 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 0
+Frustum rejected chunks: 0
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.0542185 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 8
+Pending chunks: 305
+Cached instances: 0
+LOD0 chunks: 0
+LOD1 chunks: 0
+LOD2 chunks: 0
+Rejected nonempty chunks: 0
+Submitted instances: 0
+Submitted blades: 0
+Draw calls: 0
+Instance accounting: PASSED
+CPU cached instance payload: 0 MiB
+Packed instance payload: 0 MiB
+Rendered frames: 1
+GPU buffer uploads: 0
+Reused buffer frames: 0
+Buffer reuse: 0 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0011 ms
+Average packing CPU: 0.0004 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0001 ms
+Peak visibility CPU: 0.0011 ms
+Peak packing CPU: 0.0004 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.0001 ms
+Peak queue refresh: 0.0279 ms
+Peak chunk generation: 0.0806 ms
+Peak streaming cost since reset: 0.2962 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 1
+Pending chunks: 48
+Cached plants: 132
+Visible plants: 0
+Visible shrubs: 0
+Other visible plants: 0
+Rejected chunks: 1
+Individually rejected plants: 0
+Draw calls: 0
+Submitted triangles: 0
+CPU instance payload: 6.1875 KiB
+Current GPU upload: 0 KiB
+Average visibility CPU: 0.0327 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0 ms
+Peak geology lookup: 0.1085 ms
+Peak plant generation: 0.0542 ms
+Peak complete chunk CPU: 0.1643 ms
+Peak queue refresh: 0.0063 ms
+[GRASS STREAMING V3]
+Initial local streaming complete.
+Cached chunks: 313
+Generated chunks: 641
+Cached instances: 106809
+Total streaming CPU time: 55.4459 ms
+Maximum streaming frame cost: 0.9161 ms
+Average chunk generation: 0.0839431 ms
+Peak chunk generation: 0.2473 ms
+Peak queue refresh: 0.0766 ms
+Streaming spikes above 4 ms: 0
+OpenGL operations inside streaming: 0
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 5231 | Peak: 0.1643 ms
+[BOULDER PHYSICS V1] Chunks: 9 | Local boulders: 7 | Player radius: 0.3 m | 120 Hz
+
+================================
+[PLAYER SPAWN V2]
+Seed: 84729521
+Terrain revision: 1
+Position X: -307.748
+Ground Y: 4.70579
+Position Z: -332.659
+Eye height: 1.68 m
+Spawn search: 6.7449 ms
+================================
+
+[PLAYER MODE] FIRST PERSON
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 4804 | Peak: 0.1676 ms
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 5636 | Peak: 0.1676 ms
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 5728 | Peak: 0.1676 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5600
+Frustum rejected chunks: 109
+Visible stones and boulders: 62
+Visible boulders: 18
+Shadow quads: 54
+LOD0/1/2: 0 / 10 / 52
+Submitted triangles: 2944
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.129598 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 111102
+LOD0 chunks: 10
+LOD1 chunks: 3
+LOD2 chunks: 0
+Rejected nonempty chunks: 286
+Submitted instances: 5120
+Submitted blades: 521300
+Draw calls: 2
+Instance accounting: PASSED
+CPU cached instance payload: 5.08585 MiB
+Packed instance payload: 0.234375 MiB
+Rendered frames: 325
+GPU buffer uploads: 149
+Reused buffer frames: 175
+Buffer reuse: 53.8462 %
+Uploaded this interval: 176.079 MiB
+Average visibility CPU: 0.0191972 ms
+Average packing CPU: 0.309981 ms
+Average upload CPU: 0.405938 ms
+Average submission CPU: 0.499393 ms
+Peak visibility CPU: 0.0455 ms
+Peak packing CPU: 0.7133 ms
+Peak upload CPU: 0.9387 ms
+Peak submission CPU: 2.4094 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5728
+Visible plants: 62
+Visible shrubs: 7
+Other visible plants: 55
+Rejected chunks: 42
+Individually rejected plants: 500
+Draw calls: 2
+Submitted triangles: 15196
+CPU instance payload: 268.5 KiB
+Current GPU upload: 2.90625 KiB
+Average visibility CPU: 0.0203643 ms
+Average upload CPU: 0.00406923 ms
+Average submission CPU: 0.207106 ms
+Peak upload CPU: 0.1304 ms
+Peak submission CPU: 0.6038 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5600
+Frustum rejected chunks: 171
+Visible stones and boulders: 2
+Visible boulders: 0
+Shadow quads: 2
+LOD0/1/2: 0 / 1 / 1
+Submitted triangles: 160
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.0941292 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 111102
+LOD0 chunks: 9
+LOD1 chunks: 11
+LOD2 chunks: 1
+Rejected nonempty chunks: 278
+Submitted instances: 8323
+Submitted blades: 555195
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.08585 MiB
+Packed instance payload: 0.380997 MiB
+Rendered frames: 326
+GPU buffer uploads: 36
+Reused buffer frames: 290
+Buffer reuse: 88.9571 %
+Uploaded this interval: 22.7684 MiB
+Average visibility CPU: 0.0219988 ms
+Average packing CPU: 0.153217 ms
+Average upload CPU: 0.155228 ms
+Average submission CPU: 0.0955653 ms
+Peak visibility CPU: 0.0658 ms
+Peak packing CPU: 0.4563 ms
+Peak upload CPU: 0.5496 ms
+Peak submission CPU: 1.625 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5728
+Visible plants: 176
+Visible shrubs: 13
+Other visible plants: 163
+Rejected chunks: 39
+Individually rejected plants: 793
+Draw calls: 2
+Submitted triangles: 30412
+CPU instance payload: 268.5 KiB
+Current GPU upload: 8.25 KiB
+Average visibility CPU: 0.0144966 ms
+Average upload CPU: 0.00162025 ms
+Average submission CPU: 0.0972724 ms
+Peak upload CPU: 0.0096 ms
+Peak submission CPU: 0.4437 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 4896 | Peak: 0.1676 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5424
+Frustum rejected chunks: 117
+Visible stones and boulders: 59
+Visible boulders: 11
+Shadow quads: 49
+LOD0/1/2: 0 / 15 / 44
+Submitted triangles: 3328
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.123127 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 105766
+LOD0 chunks: 10
+LOD1 chunks: 25
+LOD2 chunks: 60
+Rejected nonempty chunks: 191
+Submitted instances: 34448
+Submitted blades: 843040
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 4.84158 MiB
+Packed instance payload: 1.5769 MiB
+Rendered frames: 325
+GPU buffer uploads: 115
+Reused buffer frames: 210
+Buffer reuse: 64.6154 %
+Uploaded this interval: 179.871 MiB
+Average visibility CPU: 0.0225615 ms
+Average packing CPU: 0.39134 ms
+Average upload CPU: 0.538628 ms
+Average submission CPU: 0.45457 ms
+Peak visibility CPU: 0.0794 ms
+Peak packing CPU: 0.6463 ms
+Peak upload CPU: 0.9359 ms
+Peak submission CPU: 1.881 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 4896
+Visible plants: 589
+Visible shrubs: 23
+Other visible plants: 566
+Rejected chunks: 28
+Individually rejected plants: 1002
+Draw calls: 2
+Submitted triangles: 63800
+CPU instance payload: 229.5 KiB
+Current GPU upload: 27.6094 KiB
+Average visibility CPU: 0.0235837 ms
+Average upload CPU: 0.00357938 ms
+Average submission CPU: 0.187209 ms
+Peak upload CPU: 0.0229 ms
+Peak submission CPU: 0.4444 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 5745 | Peak: 0.1676 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 102
+Visible stones and boulders: 84
+Visible boulders: 13
+Shadow quads: 81
+LOD0/1/2: 1 / 13 / 70
+Submitted triangles: 4416
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.139931 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 326
+GPU buffer uploads: 150
+Reused buffer frames: 176
+Buffer reuse: 53.9877 %
+Uploaded this interval: 277.139 MiB
+Average visibility CPU: 0.0223957 ms
+Average packing CPU: 0.458111 ms
+Average upload CPU: 0.633745 ms
+Average submission CPU: 0.645473 ms
+Peak visibility CPU: 0.0613 ms
+Peak packing CPU: 0.764 ms
+Peak upload CPU: 0.8797 ms
+Peak submission CPU: 2.185 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0280123 ms
+Average upload CPU: 0.00517761 ms
+Average submission CPU: 0.271724 ms
+Peak upload CPU: 0.0532 ms
+Peak submission CPU: 0.5647 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.141417 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 325
+GPU buffer uploads: 0
+Reused buffer frames: 325
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0227923 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0600252 ms
+Peak visibility CPU: 0.1154 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1748 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0240612 ms
+Average upload CPU: 0.00400031 ms
+Average submission CPU: 0.258503 ms
+Peak upload CPU: 0.0128 ms
+Peak submission CPU: 0.4619 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.143788 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 326
+GPU buffer uploads: 0
+Reused buffer frames: 326
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0229451 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0599224 ms
+Peak visibility CPU: 0.187 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1472 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0247365 ms
+Average upload CPU: 0.00410368 ms
+Average submission CPU: 0.262551 ms
+Peak upload CPU: 0.0139 ms
+Peak submission CPU: 0.557 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.143978 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 325
+GPU buffer uploads: 0
+Reused buffer frames: 325
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0229375 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0615905 ms
+Peak visibility CPU: 0.0772 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2114 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0241231 ms
+Average upload CPU: 0.00434523 ms
+Average submission CPU: 0.264414 ms
+Peak upload CPU: 0.0491 ms
+Peak submission CPU: 0.4502 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.142817 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 326
+GPU buffer uploads: 0
+Reused buffer frames: 326
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0225172 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0611052 ms
+Peak visibility CPU: 0.0426 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1681 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0256929 ms
+Average upload CPU: 0.00427815 ms
+Average submission CPU: 0.263133 ms
+Peak upload CPU: 0.0234 ms
+Peak submission CPU: 0.5302 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.148719 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 326
+GPU buffer uploads: 0
+Reused buffer frames: 326
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0227871 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0613592 ms
+Peak visibility CPU: 0.0585 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2315 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0248592 ms
+Average upload CPU: 0.00437607 ms
+Average submission CPU: 0.258377 ms
+Peak upload CPU: 0.0478 ms
+Peak submission CPU: 0.5252 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.137687 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 326
+GPU buffer uploads: 0
+Reused buffer frames: 326
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0220365 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0572598 ms
+Peak visibility CPU: 0.0646 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1549 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0236388 ms
+Average upload CPU: 0.00433169 ms
+Average submission CPU: 0.252329 ms
+Peak upload CPU: 0.0137 ms
+Peak submission CPU: 0.5102 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.138912 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 268
+GPU buffer uploads: 0
+Reused buffer frames: 268
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0226287 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0620716 ms
+Peak visibility CPU: 0.0517 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1957 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0240394 ms
+Average upload CPU: 0.00445644 ms
+Average submission CPU: 0.260157 ms
+Peak upload CPU: 0.0144 ms
+Peak submission CPU: 0.6745 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.176103 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0242631 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0737268 ms
+Peak visibility CPU: 0.0899 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.6243 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0235718 ms
+Average upload CPU: 0.00417248 ms
+Average submission CPU: 0.260211 ms
+Peak upload CPU: 0.0123 ms
+Peak submission CPU: 0.4531 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.18144 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0244631 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0837705 ms
+Peak visibility CPU: 0.0659 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.3907 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0242886 ms
+Average upload CPU: 0.00483087 ms
+Average submission CPU: 0.286307 ms
+Peak upload CPU: 0.0097 ms
+Peak submission CPU: 0.4545 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.207596 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.024906 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0871114 ms
+Peak visibility CPU: 0.0981 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.3139 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0247779 ms
+Average upload CPU: 0.00465503 ms
+Average submission CPU: 0.29244 ms
+Peak upload CPU: 0.0103 ms
+Peak submission CPU: 0.4856 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.186785 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0241785 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0796886 ms
+Peak visibility CPU: 0.0572 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2056 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0244141 ms
+Average upload CPU: 0.00469933 ms
+Average submission CPU: 0.291799 ms
+Peak upload CPU: 0.0115 ms
+Peak submission CPU: 0.6042 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.193172 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0264993 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.082902 ms
+Peak visibility CPU: 0.1114 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2069 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0267013 ms
+Average upload CPU: 0.00498188 ms
+Average submission CPU: 0.292012 ms
+Peak upload CPU: 0.0175 ms
+Peak submission CPU: 0.6643 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.193511 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0260047 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0757872 ms
+Peak visibility CPU: 0.1712 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1845 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0252966 ms
+Average upload CPU: 0.0049255 ms
+Average submission CPU: 0.287973 ms
+Peak upload CPU: 0.0243 ms
+Peak submission CPU: 0.6357 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.153145 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0220638 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0688899 ms
+Peak visibility CPU: 0.0444 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.169 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0234732 ms
+Average upload CPU: 0.00388993 ms
+Average submission CPU: 0.257775 ms
+Peak upload CPU: 0.0132 ms
+Peak submission CPU: 0.4569 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.151482 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0237134 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0748383 ms
+Peak visibility CPU: 0.0489 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.5501 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0235738 ms
+Average upload CPU: 0.0041698 ms
+Average submission CPU: 0.27267 ms
+Peak upload CPU: 0.0144 ms
+Peak submission CPU: 0.4822 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.19297 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0240154 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0780839 ms
+Peak visibility CPU: 0.0607 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.26 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0240839 ms
+Average upload CPU: 0.00462148 ms
+Average submission CPU: 0.278664 ms
+Peak upload CPU: 0.0166 ms
+Peak submission CPU: 0.4877 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.153179 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0227107 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0639396 ms
+Peak visibility CPU: 0.0378 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1421 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0234081 ms
+Average upload CPU: 0.00407181 ms
+Average submission CPU: 0.256541 ms
+Peak upload CPU: 0.0129 ms
+Peak submission CPU: 0.5728 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.170052 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0228913 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0699973 ms
+Peak visibility CPU: 0.0773 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1804 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0227584 ms
+Average upload CPU: 0.00407852 ms
+Average submission CPU: 0.260315 ms
+Peak upload CPU: 0.0127 ms
+Peak submission CPU: 0.5715 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.159141 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0223322 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0642329 ms
+Peak visibility CPU: 0.0402 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.3745 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0236537 ms
+Average upload CPU: 0.00498188 ms
+Average submission CPU: 0.25244 ms
+Peak upload CPU: 0.1103 ms
+Peak submission CPU: 0.4015 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.168211 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0240121 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0767705 ms
+Peak visibility CPU: 0.103 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2546 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0244094 ms
+Average upload CPU: 0.00447181 ms
+Average submission CPU: 0.268636 ms
+Peak upload CPU: 0.0174 ms
+Peak submission CPU: 0.7199 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.200041 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0243933 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0826047 ms
+Peak visibility CPU: 0.1088 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1863 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0238711 ms
+Average upload CPU: 0.00447181 ms
+Average submission CPU: 0.290041 ms
+Peak upload CPU: 0.0139 ms
+Peak submission CPU: 0.554 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.200229 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0254161 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.083555 ms
+Peak visibility CPU: 0.1061 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2622 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0251342 ms
+Average upload CPU: 0.00523758 ms
+Average submission CPU: 0.298596 ms
+Peak upload CPU: 0.0814 ms
+Peak submission CPU: 0.5162 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.199599 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0250826 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0845899 ms
+Peak visibility CPU: 0.0799 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.2507 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0250221 ms
+Average upload CPU: 0.00486376 ms
+Average submission CPU: 0.296823 ms
+Peak upload CPU: 0.024 ms
+Peak submission CPU: 0.7502 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.206401 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0249919 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0788121 ms
+Peak visibility CPU: 0.1579 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.5248 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0251148 ms
+Average upload CPU: 0.00468255 ms
+Average submission CPU: 0.295459 ms
+Peak upload CPU: 0.0211 ms
+Peak submission CPU: 0.776 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.207926 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0235054 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0811631 ms
+Peak visibility CPU: 0.0477 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.557 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0235584 ms
+Average upload CPU: 0.00412617 ms
+Average submission CPU: 0.276548 ms
+Peak upload CPU: 0.0117 ms
+Peak submission CPU: 0.8974 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.148813 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0226349 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0646463 ms
+Peak visibility CPU: 0.1508 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1604 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0226946 ms
+Average upload CPU: 0.00381745 ms
+Average submission CPU: 0.253288 ms
+Peak upload CPU: 0.0146 ms
+Peak submission CPU: 0.3924 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.149913 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0216081 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0705228 ms
+Peak visibility CPU: 0.0515 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1695 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.0231497 ms
+Average upload CPU: 0.00389463 ms
+Average submission CPU: 0.250377 ms
+Peak upload CPU: 0.0133 ms
+Peak submission CPU: 0.3854 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.149179 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 205
+Submitted instances: 40248
+Submitted blades: 872700
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.84241 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.022906 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.0662631 ms
+Peak visibility CPU: 0.1181 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.1277 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 703
+Visible shrubs: 19
+Other visible plants: 684
+Rejected chunks: 35
+Individually rejected plants: 824
+Draw calls: 2
+Submitted triangles: 60496
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.9531 KiB
+Average visibility CPU: 0.023404 ms
+Average upload CPU: 0.00399128 ms
+Average submission CPU: 0.25341 ms
+Peak upload CPU: 0.0146 ms
+Peak submission CPU: 0.3833 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 101
+Visible boulders: 13
+Shadow quads: 96
+LOD0/1/2: 4 / 18 / 79
+Submitted triangles: 6880
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.151925 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 115775
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 66
+Rejected nonempty chunks: 206
+Submitted instances: 39850
+Submitted blades: 870710
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.29976 MiB
+Packed instance payload: 1.82419 MiB
+Rendered frames: 163
+GPU buffer uploads: 1
+Reused buffer frames: 162
+Buffer reuse: 99.3865 %
+Uploaded this interval: 1.82419 MiB
+Average visibility CPU: 0.0228847 ms
+Average packing CPU: 0.5284 ms
+Average upload CPU: 0.6428 ms
+Average submission CPU: 0.0803969 ms
+Peak visibility CPU: 0.0438 ms
+Peak packing CPU: 0.5284 ms
+Peak upload CPU: 0.6428 ms
+Peak submission CPU: 1.6889 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 689
+Visible shrubs: 18
+Other visible plants: 671
+Rejected chunks: 34
+Individually rejected plants: 966
+Draw calls: 2
+Submitted triangles: 58140
+CPU instance payload: 269.297 KiB
+Current GPU upload: 32.2969 KiB
+Average visibility CPU: 0.0236299 ms
+Average upload CPU: 0.0043024 ms
+Average submission CPU: 0.261473 ms
+Peak upload CPU: 0.0213 ms
+Peak submission CPU: 0.5191 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+[Engine] FPS limit: OFF
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 109
+Visible stones and boulders: 83
+Visible boulders: 11
+Shadow quads: 79
+LOD0/1/2: 2 / 15 / 66
+Submitted triangles: 5056
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.151445 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 12
+LOD1 chunks: 22
+LOD2 chunks: 71
+Rejected nonempty chunks: 208
+Submitted instances: 41026
+Submitted blades: 939070
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.87802 MiB
+Rendered frames: 627
+GPU buffer uploads: 104
+Reused buffer frames: 523
+Buffer reuse: 83.4131 %
+Uploaded this interval: 190.846 MiB
+Average visibility CPU: 0.0215474 ms
+Average packing CPU: 0.415693 ms
+Average upload CPU: 0.577664 ms
+Average submission CPU: 0.277726 ms
+Peak visibility CPU: 0.1055 ms
+Peak packing CPU: 0.6762 ms
+Peak upload CPU: 0.9026 ms
+Peak submission CPU: 2.4486 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 589
+Visible shrubs: 17
+Other visible plants: 572
+Rejected chunks: 37
+Individually rejected plants: 693
+Draw calls: 2
+Submitted triangles: 52688
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.6094 KiB
+Average visibility CPU: 0.0234603 ms
+Average upload CPU: 0.003845 ms
+Average submission CPU: 0.238865 ms
+Peak upload CPU: 0.0202 ms
+Peak submission CPU: 1.3913 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 168
+Visible stones and boulders: 7
+Visible boulders: 2
+Shadow quads: 7
+LOD0/1/2: 2 / 4 / 1
+Submitted triangles: 1568
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.10756 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 0
+LOD2 chunks: 0
+Rejected nonempty chunks: 304
+Submitted instances: 3493
+Submitted blades: 436625
+Draw calls: 1
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 0.159897 MiB
+Rendered frames: 962
+GPU buffer uploads: 208
+Reused buffer frames: 754
+Buffer reuse: 78.3784 %
+Uploaded this interval: 259.135 MiB
+Average visibility CPU: 0.0200852 ms
+Average packing CPU: 0.275379 ms
+Average upload CPU: 0.354357 ms
+Average submission CPU: 0.249828 ms
+Peak visibility CPU: 0.0939 ms
+Peak packing CPU: 0.808 ms
+Peak upload CPU: 0.9708 ms
+Peak submission CPU: 2.068 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 45
+Visible shrubs: 4
+Other visible plants: 41
+Rejected chunks: 45
+Individually rejected plants: 358
+Draw calls: 2
+Submitted triangles: 9028
+CPU instance payload: 269.297 KiB
+Current GPU upload: 2.10938 KiB
+Average visibility CPU: 0.0150652 ms
+Average upload CPU: 0.00192222 ms
+Average submission CPU: 0.119398 ms
+Peak upload CPU: 0.0132 ms
+Peak submission CPU: 0.7209 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 107
+Visible stones and boulders: 86
+Visible boulders: 14
+Shadow quads: 80
+LOD0/1/2: 3 / 12 / 71
+Submitted triangles: 5344
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.0948208 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 8
+LOD1 chunks: 2
+LOD2 chunks: 0
+Rejected nonempty chunks: 303
+Submitted instances: 3868
+Submitted blades: 406400
+Draw calls: 2
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 0.177063 MiB
+Rendered frames: 961
+GPU buffer uploads: 182
+Reused buffer frames: 779
+Buffer reuse: 81.0614 %
+Uploaded this interval: 258.995 MiB
+Average visibility CPU: 0.0205294 ms
+Average packing CPU: 0.31216 ms
+Average upload CPU: 0.679172 ms
+Average submission CPU: 0.192605 ms
+Peak visibility CPU: 0.0903 ms
+Peak packing CPU: 0.7708 ms
+Peak upload CPU: 1.8199 ms
+Peak submission CPU: 2.1711 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 46
+Visible shrubs: 4
+Other visible plants: 42
+Rejected chunks: 45
+Individually rejected plants: 352
+Draw calls: 2
+Submitted triangles: 9064
+CPU instance payload: 269.297 KiB
+Current GPU upload: 2.15625 KiB
+Average visibility CPU: 0.0199152 ms
+Average upload CPU: 0.00835109 ms
+Average submission CPU: 0.0866099 ms
+Peak upload CPU: 0.0485 ms
+Peak submission CPU: 0.7945 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 172
+Visible stones and boulders: 6
+Visible boulders: 0
+Shadow quads: 6
+LOD0/1/2: 1 / 2 / 3
+Submitted triangles: 864
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.0643054 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 11
+LOD1 chunks: 25
+LOD2 chunks: 67
+Rejected nonempty chunks: 210
+Submitted instances: 40334
+Submitted blades: 908450
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.84634 MiB
+Rendered frames: 1079
+GPU buffer uploads: 170
+Reused buffer frames: 909
+Buffer reuse: 84.2447 %
+Uploaded this interval: 115.903 MiB
+Average visibility CPU: 0.0209375 ms
+Average packing CPU: 0.155153 ms
+Average upload CPU: 0.446834 ms
+Average submission CPU: 0.0448482 ms
+Peak visibility CPU: 0.0945 ms
+Peak packing CPU: 0.6989 ms
+Peak upload CPU: 2.4833 ms
+Peak submission CPU: 0.3744 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 718
+Visible shrubs: 27
+Other visible plants: 691
+Rejected chunks: 35
+Individually rejected plants: 894
+Draw calls: 2
+Submitted triangles: 75852
+CPU instance payload: 269.297 KiB
+Current GPU upload: 33.6562 KiB
+Average visibility CPU: 0.0119674 ms
+Average upload CPU: 0.0111738 ms
+Average submission CPU: 0.0140469 ms
+Peak upload CPU: 0.0932 ms
+Peak submission CPU: 0.0973 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 169
+Visible stones and boulders: 7
+Visible boulders: 0
+Shadow quads: 7
+LOD0/1/2: 0 / 2 / 5
+Submitted triangles: 416
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.0568915 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 68
+Rejected nonempty chunks: 209
+Submitted instances: 40686
+Submitted blades: 872470
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.86246 MiB
+Rendered frames: 962
+GPU buffer uploads: 149
+Reused buffer frames: 813
+Buffer reuse: 84.5114 %
+Uploaded this interval: 184.624 MiB
+Average visibility CPU: 0.0201009 ms
+Average packing CPU: 0.260141 ms
+Average upload CPU: 0.73334 ms
+Average submission CPU: 0.0872522 ms
+Peak visibility CPU: 0.1189 ms
+Peak packing CPU: 0.5761 ms
+Peak upload CPU: 1.7157 ms
+Peak submission CPU: 0.3722 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 586
+Visible shrubs: 15
+Other visible plants: 571
+Rejected chunks: 36
+Individually rejected plants: 869
+Draw calls: 2
+Submitted triangles: 48876
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.4688 KiB
+Average visibility CPU: 0.0164492 ms
+Average upload CPU: 0.0133925 ms
+Average submission CPU: 0.0149049 ms
+Peak upload CPU: 0.0927 ms
+Peak submission CPU: 0.0643 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 108
+Visible stones and boulders: 74
+Visible boulders: 14
+Shadow quads: 68
+LOD0/1/2: 1 / 11 / 62
+Submitted triangles: 3904
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.0904388 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 25
+LOD2 chunks: 69
+Rejected nonempty chunks: 210
+Submitted instances: 40144
+Submitted blades: 819680
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.83765 MiB
+Rendered frames: 944
+GPU buffer uploads: 75
+Reused buffer frames: 869
+Buffer reuse: 92.0551 %
+Uploaded this interval: 139.494 MiB
+Average visibility CPU: 0.0200196 ms
+Average packing CPU: 0.419561 ms
+Average upload CPU: 1.2019 ms
+Average submission CPU: 0.154192 ms
+Peak visibility CPU: 0.0565 ms
+Peak packing CPU: 0.8454 ms
+Peak upload CPU: 1.9822 ms
+Peak submission CPU: 0.4588 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 600
+Visible shrubs: 20
+Other visible plants: 580
+Rejected chunks: 35
+Individually rejected plants: 1005
+Draw calls: 2
+Submitted triangles: 58640
+CPU instance payload: 269.297 KiB
+Current GPU upload: 28.125 KiB
+Average visibility CPU: 0.0208551 ms
+Average upload CPU: 0.00879068 ms
+Average submission CPU: 0.0158003 ms
+Peak upload CPU: 0.031 ms
+Peak submission CPU: 0.0514 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 89
+Visible boulders: 15
+Shadow quads: 85
+LOD0/1/2: 1 / 14 / 74
+Submitted triangles: 4672
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.0879346 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 10
+LOD1 chunks: 26
+LOD2 chunks: 68
+Rejected nonempty chunks: 209
+Submitted instances: 39767
+Submitted blades: 872595
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82039 MiB
+Rendered frames: 952
+GPU buffer uploads: 90
+Reused buffer frames: 862
+Buffer reuse: 90.5462 %
+Uploaded this interval: 166.607 MiB
+Average visibility CPU: 0.0201818 ms
+Average packing CPU: 0.404931 ms
+Average upload CPU: 1.17017 ms
+Average submission CPU: 0.153672 ms
+Peak visibility CPU: 0.1347 ms
+Peak packing CPU: 0.6176 ms
+Peak upload CPU: 1.6547 ms
+Peak submission CPU: 0.3766 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 677
+Visible shrubs: 27
+Other visible plants: 650
+Rejected chunks: 35
+Individually rejected plants: 930
+Draw calls: 2
+Submitted triangles: 74376
+CPU instance payload: 269.297 KiB
+Current GPU upload: 31.7344 KiB
+Average visibility CPU: 0.0212368 ms
+Average upload CPU: 0.00847542 ms
+Average submission CPU: 0.0160403 ms
+Peak upload CPU: 0.0429 ms
+Peak submission CPU: 0.0619 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[PLAYER MODE] DEVELOPER FREE FLIGHT
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 123
+Visible stones and boulders: 50
+Visible boulders: 12
+Shadow quads: 43
+LOD0/1/2: 0 / 6 / 44
+Submitted triangles: 2176
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.0936667 ms
+Peak generation cost: 0.3543 ms
+
+
+[PLAYER MODE] FIRST PERSON
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 10
+LOD1 chunks: 28
+LOD2 chunks: 68
+Rejected nonempty chunks: 207
+Submitted instances: 40551
+Submitted blades: 892295
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.85628 MiB
+Rendered frames: 447
+GPU buffer uploads: 69
+Reused buffer frames: 378
+Buffer reuse: 84.5638 %
+Uploaded this interval: 121.513 MiB
+Average visibility CPU: 0.021687 ms
+Average packing CPU: 0.400907 ms
+Average upload CPU: 1.18523 ms
+Average submission CPU: 0.183187 ms
+Peak visibility CPU: 0.0892 ms
+Peak packing CPU: 0.7112 ms
+Peak upload CPU: 2.2088 ms
+Peak submission CPU: 0.4585 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 668
+Visible shrubs: 23
+Other visible plants: 645
+Rejected chunks: 35
+Individually rejected plants: 1010
+Draw calls: 2
+Submitted triangles: 66644
+CPU instance payload: 269.297 KiB
+Current GPU upload: 31.3125 KiB
+Average visibility CPU: 0.0243595 ms
+Average upload CPU: 0.0109014 ms
+Average submission CPU: 0.0178454 ms
+Peak upload CPU: 0.0657 ms
+Peak submission CPU: 0.1017 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 89
+Visible boulders: 15
+Shadow quads: 85
+LOD0/1/2: 1 / 14 / 74
+Submitted triangles: 4672
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.104626 ms
+Peak generation cost: 0.3543 ms
+
+
+[PERFORMANCE MONITOR] ENABLED
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 211
+Submitted instances: 39810
+Submitted blades: 823330
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82236 MiB
+Rendered frames: 302
+GPU buffer uploads: 57
+Reused buffer frames: 245
+Buffer reuse: 81.1258 %
+Uploaded this interval: 105.667 MiB
+Average visibility CPU: 0.0230086 ms
+Average packing CPU: 0.452223 ms
+Average upload CPU: 1.24469 ms
+Average submission CPU: 0.211421 ms
+Peak visibility CPU: 0.0557 ms
+Peak packing CPU: 0.7988 ms
+Peak upload CPU: 1.6843 ms
+Peak submission CPU: 0.5188 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 582
+Visible shrubs: 12
+Other visible plants: 570
+Rejected chunks: 35
+Individually rejected plants: 995
+Draw calls: 2
+Submitted triangles: 43176
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.2812 KiB
+Average visibility CPU: 0.0246333 ms
+Average upload CPU: 0.011338 ms
+Average submission CPU: 0.0184304 ms
+Peak upload CPU: 0.0427 ms
+Peak submission CPU: 0.0606 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 107
+Average FPS: 35.67
+1% Low FPS: 28.97
+Average frame: 28.04 ms
+Fastest frame: 15.29 ms
+Slowest frame: 34.66 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.57 ms
+Swap window: 5.05 ms
+
+[GPU RENDERING]
+GPU samples: 107
+Sky: 0.68 ms  (10.19%)
+Terrain: 4.22 ms  (63.43%)
+Geology: 0.10 ms  (1.54%)
+Grass: 1.44 ms  (21.60%)
+Meadow: 0.10 ms  (1.53%)
+Ocean: 0.11 ms  (1.70%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 6.66 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 70
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.019 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 88
+Visible boulders: 15
+Shadow quads: 84
+LOD0/1/2: 1 / 12 / 75
+Submitted triangles: 4448
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.102712 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 211
+Submitted instances: 39797
+Submitted blades: 823265
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82176 MiB
+Rendered frames: 165
+GPU buffer uploads: 1
+Reused buffer frames: 164
+Buffer reuse: 99.3939 %
+Uploaded this interval: 1.82176 MiB
+Average visibility CPU: 0.0217982 ms
+Average packing CPU: 0.4007 ms
+Average upload CPU: 1.1487 ms
+Average submission CPU: 0.197796 ms
+Peak visibility CPU: 0.0369 ms
+Peak packing CPU: 0.4007 ms
+Peak upload CPU: 1.1487 ms
+Peak submission CPU: 0.3222 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 584
+Visible shrubs: 12
+Other visible plants: 572
+Rejected chunks: 35
+Individually rejected plants: 993
+Draw calls: 2
+Submitted triangles: 43248
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.375 KiB
+Average visibility CPU: 0.0224644 ms
+Average upload CPU: 0.00802688 ms
+Average submission CPU: 0.0183619 ms
+Peak upload CPU: 0.0697 ms
+Peak submission CPU: 0.1248 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.70
+1% Low FPS: 29.29
+Average frame: 33.67 ms
+Fastest frame: 33.32 ms
+Slowest frame: 34.14 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.54 ms
+Swap window: 0.60 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.80 ms  (5.87%)
+Terrain: 9.70 ms  (71.49%)
+Geology: 0.07 ms  (0.53%)
+Grass: 2.69 ms  (19.79%)
+Meadow: 0.13 ms  (1.00%)
+Ocean: 0.18 ms  (1.32%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 13.57 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.020 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 88
+Visible boulders: 15
+Shadow quads: 84
+LOD0/1/2: 1 / 12 / 75
+Submitted triangles: 4448
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.100548 ms
+Peak generation cost: 0.3543 ms
+
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.14
+Average frame: 33.62 ms
+Fastest frame: 32.80 ms
+Slowest frame: 34.32 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.56 ms
+Swap window: 0.64 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.80 ms  (5.64%)
+Terrain: 10.15 ms  (71.16%)
+Geology: 0.08 ms  (0.56%)
+Grass: 2.91 ms  (20.36%)
+Meadow: 0.14 ms  (0.97%)
+Ocean: 0.19 ms  (1.30%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 14.27 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.020 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 211
+Submitted instances: 39797
+Submitted blades: 823265
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82176 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0220168 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.196668 ms
+Peak visibility CPU: 0.0419 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.4597 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 584
+Visible shrubs: 12
+Other visible plants: 572
+Rejected chunks: 35
+Individually rejected plants: 993
+Draw calls: 2
+Submitted triangles: 43248
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.375 KiB
+Average visibility CPU: 0.025606 ms
+Average upload CPU: 0.00643624 ms
+Average submission CPU: 0.017594 ms
+Peak upload CPU: 0.0148 ms
+Peak submission CPU: 0.11 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.70
+1% Low FPS: 29.14
+Average frame: 33.67 ms
+Fastest frame: 33.33 ms
+Slowest frame: 34.31 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.56 ms
+Swap window: 0.60 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.81 ms  (5.65%)
+Terrain: 10.13 ms  (70.72%)
+Geology: 0.05 ms  (0.35%)
+Grass: 3.01 ms  (21.03%)
+Meadow: 0.14 ms  (0.96%)
+Ocean: 0.18 ms  (1.28%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 14.33 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.020 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 88
+Visible boulders: 15
+Shadow quads: 84
+LOD0/1/2: 1 / 12 / 75
+Submitted triangles: 4448
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.100826 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 211
+Submitted instances: 39797
+Submitted blades: 823265
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82176 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0217698 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.201133 ms
+Peak visibility CPU: 0.0316 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.4175 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.70
+1% Low FPS: 28.78
+Average frame: 33.67 ms
+Fastest frame: 33.09 ms
+Slowest frame: 34.75 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.55 ms
+Swap window: 0.61 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.81 ms  (5.72%)
+Terrain: 10.13 ms  (71.60%)
+Geology: 0.08 ms  (0.54%)
+Grass: 2.81 ms  (19.84%)
+Meadow: 0.14 ms  (0.98%)
+Ocean: 0.19 ms  (1.31%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 14.15 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.019 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.014 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 584
+Visible shrubs: 12
+Other visible plants: 572
+Rejected chunks: 35
+Individually rejected plants: 993
+Draw calls: 2
+Submitted triangles: 43248
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.375 KiB
+Average visibility CPU: 0.0252389 ms
+Average upload CPU: 0.00635503 ms
+Average submission CPU: 0.018645 ms
+Peak upload CPU: 0.0149 ms
+Peak submission CPU: 0.104 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.67
+1% Low FPS: 28.92
+Average frame: 33.70 ms
+Fastest frame: 33.19 ms
+Slowest frame: 34.57 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.55 ms
+Swap window: 0.62 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.81 ms  (5.69%)
+Terrain: 10.21 ms  (71.63%)
+Geology: 0.08 ms  (0.54%)
+Grass: 2.83 ms  (19.87%)
+Meadow: 0.14 ms  (0.97%)
+Ocean: 0.18 ms  (1.29%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 14.25 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.020 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 88
+Visible boulders: 15
+Shadow quads: 84
+LOD0/1/2: 1 / 12 / 75
+Submitted triangles: 4448
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.102727 ms
+Peak generation cost: 0.3543 ms
+
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 211
+Submitted instances: 39797
+Submitted blades: 823265
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82176 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0226899 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.196116 ms
+Peak visibility CPU: 0.0508 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.3677 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 584
+Visible shrubs: 12
+Other visible plants: 572
+Rejected chunks: 35
+Individually rejected plants: 993
+Draw calls: 2
+Submitted triangles: 43248
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.375 KiB
+Average visibility CPU: 0.022596 ms
+Average upload CPU: 0.00664631 ms
+Average submission CPU: 0.0187732 ms
+Peak upload CPU: 0.0151 ms
+Peak submission CPU: 0.1269 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.43
+Average frame: 33.63 ms
+Fastest frame: 33.36 ms
+Slowest frame: 33.98 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.56 ms
+Swap window: 0.62 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.81 ms  (5.68%)
+Terrain: 10.23 ms  (71.82%)
+Geology: 0.05 ms  (0.34%)
+Grass: 2.83 ms  (19.88%)
+Meadow: 0.14 ms  (0.97%)
+Ocean: 0.18 ms  (1.29%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 14.24 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.019 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5670
+Frustum rejected chunks: 106
+Visible stones and boulders: 88
+Visible boulders: 15
+Shadow quads: 84
+LOD0/1/2: 1 / 12 / 75
+Submitted triangles: 4448
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.101524 ms
+Peak generation cost: 0.3543 ms
+
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.68
+1% Low FPS: 29.18
+Average frame: 33.69 ms
+Fastest frame: 33.27 ms
+Slowest frame: 34.27 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.55 ms
+Swap window: 0.60 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.83 ms  (5.82%)
+Terrain: 10.22 ms  (71.63%)
+Geology: 0.05 ms  (0.37%)
+Grass: 2.84 ms  (19.90%)
+Meadow: 0.14 ms  (0.98%)
+Ocean: 0.18 ms  (1.29%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 14.27 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 285
+Culled chunks: 739
+Total triangles: 1179648
+Submitted triangles: 144864
+Skipped triangles: 1034784
+Geometry reduction: 87.720 %
+Merged index ranges: 23
+OpenGL draw API calls: 1
+Average visibility CPU: 0.020 ms
+Geometry LOD: ON
+LOD0 chunks: 89
+LOD1 chunks: 196
+Triangles skipped by frustum: 851328
+Triangles saved by LOD: 183456
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 303584
+Skipped triangles: 1400352
+Frustum valid: YES
+========================================
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 120706
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 67
+Rejected nonempty chunks: 211
+Submitted instances: 39797
+Submitted blades: 823265
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 5.52548 MiB
+Packed instance payload: 1.82176 MiB
+Rendered frames: 149
+GPU buffer uploads: 0
+Reused buffer frames: 149
+Buffer reuse: 100 %
+Uploaded this interval: 0 MiB
+Average visibility CPU: 0.0220852 ms
+Average packing CPU: 0 ms
+Average upload CPU: 0 ms
+Average submission CPU: 0.197011 ms
+Peak visibility CPU: 0.0407 ms
+Peak packing CPU: 0 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.3632 ms
+Peak queue refresh: 1.5517 ms
+Peak chunk generation: 0.2772 ms
+Peak streaming cost since reset: 1.657 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 5745
+Visible plants: 584
+Visible shrubs: 12
+Other visible plants: 572
+Rejected chunks: 35
+Individually rejected plants: 993
+Draw calls: 2
+Submitted triangles: 43248
+CPU instance payload: 269.297 KiB
+Current GPU upload: 27.375 KiB
+Average visibility CPU: 0.0235631 ms
+Average upload CPU: 0.00645034 ms
+Average submission CPU: 0.0190047 ms
+Peak upload CPU: 0.0184 ms
+Peak submission CPU: 0.1148 ms
+Peak geology lookup: 0.1113 ms
+Peak plant generation: 0.1022 ms
+Peak complete chunk CPU: 0.1676 ms
+Peak queue refresh: 0.2316 ms
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 142
+Average FPS: 47.47
+1% Low FPS: 27.07
+Average frame: 21.07 ms
+Fastest frame: 1.47 ms
+Slowest frame: 39.98 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.86 ms
+Swap window: 9.96 ms
+
+[GPU RENDERING]
+GPU samples: 142
+Sky: 0.68 ms  (7.53%)
+Terrain: 5.91 ms  (65.58%)
+Geology: 0.06 ms  (0.71%)
+Grass: 2.13 ms  (23.57%)
+Meadow: 0.11 ms  (1.22%)
+Ocean: 0.12 ms  (1.38%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 9.02 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 45
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 284
+Culled chunks: 740
+Total triangles: 1179648
+Submitted triangles: 142776
+Skipped triangles: 1036872
+Geometry reduction: 87.897 %
+Merged index ranges: 24
+OpenGL draw API calls: 1
+Average visibility CPU: 0.020 ms
+Geometry LOD: ON
+LOD0 chunks: 87
+LOD1 chunks: 197
+Triangles skipped by frustum: 852480
+Triangles saved by LOD: 184392
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 310
+Culled chunks: 714
+Total triangles: 524288
+Submitted triangles: 158720
+Skipped triangles: 365568
+Geometry reduction: 69.727 %
+Merged index ranges: 15
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 310
+LOD1 chunks: 0
+Triangles skipped by frustum: 365568
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 301496
+Skipped triangles: 1402440
+Frustum valid: YES
+========================================
+[Engine] Shutdown complete.

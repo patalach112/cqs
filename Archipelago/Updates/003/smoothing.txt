@@ -1,0 +1,50 @@
+        if (!ocean)
+        {
+            std::vector<float> filtered(
+                vertices.size()
+            );
+
+            for (int pass = 0; pass < 3; ++pass)
+            {
+                for (int z = 1; z < resolution; ++z)
+                {
+                    for (int x = 1; x < resolution; ++x)
+                    {
+                        const int i = z * row + x;
+
+                        const float center =
+                            vertices[i].position.y;
+
+                        const float adjacent =
+                            vertices[i - 1].position.y
+                            + vertices[i + 1].position.y
+                            + vertices[i - row].position.y
+                            + vertices[i + row].position.y;
+
+                        const float diagonal =
+                            vertices[i - row - 1].position.y
+                            + vertices[i - row + 1].position.y
+                            + vertices[i + row - 1].position.y
+                            + vertices[i + row + 1].position.y;
+
+                        filtered[i] = (
+                            center * 4.0f
+                            + adjacent * 2.0f
+                            + diagonal
+                        ) / 16.0f;
+                    }
+                }
+
+                for (int z = 1; z < resolution; ++z)
+                {
+                    for (int x = 1; x < resolution; ++x)
+                    {
+                        const int i = z * row + x;
+
+                        vertices[i].position.y =
+                            filtered[i];
+                    }
+                }
+            }
+        }
+

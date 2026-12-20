@@ -1,0 +1,268 @@
+        void draw(
+            const glm::mat4& view,
+            const glm::mat4& projection,
+            const glm::vec3& camera,
+            const Pelagos::Frustum& frustum)
+        {
+            if (!enabled || !inRange)
+                return;
+
+            const auto begin = Clock::now();
+
+            visiblePlants.clear();
+
+            std::size_t rejectedChunks = 0;
+            std::size_t rejectedPlants = 0;
+
+            constexpr float maxDistance = 55.0f;
+
+            constexpr float maxDistanceSquared =
+                maxDistance * maxDistance;
+
+            for (const auto& entry : chunks)
+            {
+                const Chunk& chunk = entry.second;
+
+                if (chunk.plants.empty())
+                    continue;
+
+                if (!frustum.intersectsBox(
+                    chunk.center,
+                    chunk.extent,
+                    1.0f))
+                {
+                    ++rejectedChunks;
+                    continue;
+                }
+
+                const glm::vec3 delta =
+                    glm::max(
+                        glm::abs(camera - chunk.center)
+                        - chunk.extent,
+                        glm::vec3(0.0f)
+                    );
+
+                if (glm::dot(delta, delta) >
+                    maxDistanceSquared)
+                {
+                    ++rejectedChunks;
+                    continue;
+                }
+
+                for (const auto& plant : chunk.plants)
+                {
+                    const glm::vec3 position(
+                        plant.rootHeight
+                    );
+
+                    const glm::vec3 difference =
+                        position - camera;
+
+                    if (glm::dot(difference, difference) >
+                        maxDistanceSquared)
+                    {
+                        ++rejectedPlants;
+                        continue;
+                    }
+
+                    if (!frustum.intersectsSphere(
+                        position,
+                        1.0f))
+                    {
+                        ++rejectedPlants;
+                        continue;
+                    }
+
+                    visiblePlants.push_back(plant);
+                }
+            }
+
+            const auto visibilityFinished =
+                Clock::now();
+
+            const double visibilityMs =
+                std::chrono::duration<double, std::milli>(
+                    visibilityFinished - begin
+                ).count();
+
+            double uploadMs = 0.0;
+            double submissionMs = 0.0;
+
+            if (!visiblePlants.empty())
+            {
+                const auto uploadStart =
+                    Clock::now();
+
+                glBindBuffer(
+                    GL_ARRAY_BUFFER,
+                    streamBuffer
+                );
+
+                glBufferData(
+                    GL_ARRAY_BUFFER,
+                    static_cast<GLsizeiptr>(
+                        visiblePlants.size() *
+                        sizeof(MeadowInstance)
+                    ),
+                    visiblePlants.data(),
+                    GL_STREAM_DRAW
+                );
+
+                glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+                const auto uploadEnd = Clock::now();
+
+                uploadMs =
+                    std::chrono::duration<
+                        double,
+                        std::milli
+                    >(
+                        uploadEnd - uploadStart
+                    ).count();
+
+                shader.use();
+
+                shader.setMat4("uView", view);
+
+                shader.setMat4(
+                    "uProjection",
+                    projection
+                );
+
+                shader.setVec3(
+                    "uCameraPosition",
+                    camera
+                );
+
+                const float seconds =
+                    static_cast<float>(
+                        SDL_GetTicks() % 10000000ULL
+                    ) * 0.001f;
+
+                shader.setFloat(
+                    "uTime",
+                    seconds
+                );
+
+                glBindVertexArray(vao);
+
+                glBindVertexBuffer(
+                    0,
+                    streamBuffer,
+                    0,
+                    sizeof(MeadowInstance)
+                );
+
+                glDrawArraysInstanced(
+                    GL_TRIANGLES,
+                    0,
+                    108,
+                    static_cast<GLsizei>(
+                        visiblePlants.size()
+                    )
+                );
+
+                glBindVertexArray(0);
+
+                submissionMs =
+                    std::chrono::duration<
+                        double,
+                        std::milli
+                    >(
+                        Clock::now() - uploadEnd
+                    ).count();
+            }
+
+            totalVisibilityMs += visibilityMs;
+            totalUploadMs += uploadMs;
+            totalSubmissionMs += submissionMs;
+
+            peakUploadMs =
+                std::max(peakUploadMs, uploadMs);
+
+            peakSubmissionMs =
+                std::max(
+                    peakSubmissionMs,
+                    submissionMs
+                );
+
+            ++renderSamples;
+
+            const std::uint64_t now =
+                SDL_GetTicks();
+
+            if (now - lastReport >= 5000)
+            {
+                lastReport = now;
+
+                const double samples =
+                    static_cast<double>(renderSamples);
+
+                const double cacheKiB =
+                    static_cast<double>(
+                        cachedPlants *
+                        sizeof(MeadowInstance)
+                    ) / 1024.0;
+
+                const double uploadKiB =
+                    static_cast<double>(
+                        visiblePlants.size() *
+                        sizeof(MeadowInstance)
+                    ) / 1024.0;
+
+                std::cout
+                    << "\n[MEADOW DIAGNOSTICS V2]\n"
+                    << "Cached chunks: "
+                    << chunks.size() << "\n"
+                    << "Pending chunks: "
+                    << pending.size() << "\n"
+                    << "Cached plants: "
+                    << cachedPlants << "\n"
+                    << "Visible plants: "
+                    << visiblePlants.size() << "\n"
+                    << "Rejected chunks: "
+                    << rejectedChunks << "\n"
+                    << "Individually rejected plants: "
+                    << rejectedPlants << "\n"
+                    << "Draw calls: "
+                    << (visiblePlants.empty() ? 0 : 1)
+                    << "\n"
+                    << "Submitted triangles: "
+                    << visiblePlants.size() * 36
+                    << "\n"
+                    << "CPU instance payload: "
+                    << cacheKiB << " KiB\n"
+                    << "Current GPU upload: "
+                    << uploadKiB << " KiB\n"
+                    << "Average visibility CPU: "
+                    << totalVisibilityMs / samples
+                    << " ms\n"
+                    << "Average upload CPU: "
+                    << totalUploadMs / samples
+                    << " ms\n"
+                    << "Average submission CPU: "
+                    << totalSubmissionMs / samples
+                    << " ms\n"
+                    << "Peak upload CPU: "
+                    << peakUploadMs << " ms\n"
+                    << "Peak submission CPU: "
+                    << peakSubmissionMs << " ms\n"
+                    << "Peak geology lookup: "
+                    << peakRockLookupMs << " ms\n"
+                    << "Peak plant generation: "
+                    << peakPlantGenerationMs << " ms\n"
+                    << "Peak complete chunk CPU: "
+                    << peakGenerationMs << " ms\n"
+                    << "Peak queue refresh: "
+                    << peakQueueMs << " ms\n";
+
+                totalVisibilityMs = 0.0;
+                totalUploadMs = 0.0;
+                totalSubmissionMs = 0.0;
+
+                peakUploadMs = 0.0;
+                peakSubmissionMs = 0.0;
+
+                renderSamples = 0;
+            }
+        }

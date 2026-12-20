@@ -1,0 +1,60 @@
+        if (!ocean)
+        {
+            std::vector<float> heightData;
+
+            heightData.reserve(vertices.size());
+
+            for (const auto& v : vertices)
+            {
+                heightData.push_back(v.position.y);
+            }
+
+            if (heightTexture == 0)
+            {
+                glGenTextures(1, &heightTexture);
+            }
+
+            glActiveTexture(GL_TEXTURE0);
+
+            glBindTexture(
+                GL_TEXTURE_2D,
+                heightTexture
+            );
+
+            glTexImage2D(
+                GL_TEXTURE_2D,
+                0,
+                GL_R32F,
+                row,
+                row,
+                0,
+                GL_RED,
+                GL_FLOAT,
+                heightData.data()
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_MIN_FILTER,
+                GL_LINEAR
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_MAG_FILTER,
+                GL_LINEAR
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_WRAP_S,
+                GL_CLAMP_TO_EDGE
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_WRAP_T,
+                GL_CLAMP_TO_EDGE
+            );
+        }
+

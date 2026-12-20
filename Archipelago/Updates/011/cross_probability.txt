@@ -1,0 +1,28 @@
+
+            // Increase natural cross-island channel frequency.
+            // Routing must still find a suitable lowland passage.
+
+            const float coastalSuitability =
+                1.0f - glm::smoothstep(
+                    25.0f,
+                    240.0f,
+                    maximumHeight
+                );
+
+            const float areaSuitability =
+                glm::smoothstep(
+                    0.60f,
+                    3.50f,
+                    landAreaKm2
+                );
+
+            const float crossProbability =
+                std::clamp(
+                    0.105f
+                    + coastalSuitability * 0.285f
+                    + areaSuitability * 0.055f
+                    + humidity * 0.035f,
+                    0.10f,
+                    0.48f
+                );
+

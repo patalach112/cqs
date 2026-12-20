@@ -1,0 +1,1150 @@
+========== MAIN RENDER PIPELINE ==========
+            glPolygonMode(
+                GL_FRONT_AND_BACK,
+                wireframe ? GL_LINE : GL_FILL
+            );
+
+            const float aspect =
+                static_cast<float>(width)
+                / static_cast<float>(height);
+
+            worldShader.use();
+
+            worldShader.setMat4(
+                "uView",
+                (visibilityView = camera.view())
+            );
+
+            worldShader.setMat4(
+                "uProjection",
+                (visibilityProjection = camera.projection(aspect))
+            );
+
+            worldShader.setVec3(
+                "uCameraPosition",
+                camera.position
+            );
+
+            worldShader.setVec3(
+                "uSkyColor",
+                skyColor
+            );
+
+            worldShader.setFloat(
+                "uTime",
+                elapsedTime
+            );
+
+            worldShader.setInt("uHeightMap", 0);
+            worldShader.setInt("uOceanMask", 8);
+
+            worldShader.setFloat(
+                "uTemperature",
+                climate.temperature
+            );
+
+            worldShader.setFloat(
+                "uHumidity",
+                climate.humidity
+            );
+
+            worldShader.setFloat(
+                "uClimateVariation",
+                climate.variation
+            );
+
+            worldShader.setVec3(
+                "uClimateOffset",
+                glm::vec3(
+                    climate.offsetX,
+                    0.0f,
+                    climate.offsetZ
+                )
+            );
+
+
+            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+            glDepthMask(GL_FALSE);
+            glDisable(GL_DEPTH_TEST);
+
+
+            // PELAGOS ATMOSPHERIC WORLD V1
+            atmosphereRenderer.update(
+                visibilityView,
+                visibilityProjection,
+                camera.position
+            );
+
+            worldShader.setInt("uOcean", 2);
+            glBindVertexArray(skyVAO);
+            glDrawArrays(GL_TRIANGLES, 0, 3);
+            glBindVertexArray(0);
+
+            glEnable(GL_DEPTH_TEST);
+            glDepthMask(GL_TRUE);
+
+            glPolygonMode(
+                GL_FRONT_AND_BACK,
+                wireframe ? GL_LINE : GL_FILL
+            );
+
+            worldShader.setInt("uOcean", 0);
+
+            if (!wireframe)
+            {
+                glEnable(GL_CULL_FACE);
+                glCullFace(GL_BACK);
+                glFrontFace(GL_CCW);
+            }
+
+
+            const bool cullingKey =
+                SDL_GetKeyboardState(nullptr)[SDL_SCANCODE_F4];
+
+            if (cullingKey && !previousCullingKey)
+            {
+                frustumCulling = !frustumCulling;
+
+                terrain.resetVisibilityTiming();
+                ocean.resetVisibilityTiming();
+
+                std::cout
+                    << "\n[VISIBILITY] Frustum culling: "
+                    << (frustumCulling ? "ON" : "OFF")
+                    << std::endl;
+            }
+
+            previousCullingKey = cullingKey;
+
+            cameraFrustum.update(
+                visibilityProjection * visibilityView
+            );
+
+
+            const bool lodKey =
+                SDL_GetKeyboardState(nullptr)[SDL_SCANCODE_F7];
+
+            if (lodKey && !previousLODKey)
+            {
+                geometryLOD = !geometryLOD;
+
+                terrain.resetVisibilityTiming();
+                ocean.resetVisibilityTiming();
+
+                std::cout
+                    << "\n[GEOMETRY LOD] "
+                    << (geometryLOD ? "ON" : "OFF")
+                    << std::endl;
+            }
+
+            previousLODKey = lodKey;
+
+            GLint lodViewport[4]{};
+
+            glGetIntegerv(GL_VIEWPORT, lodViewport);
+
+            const float lodProjectionScale =
+                0.5f
+                * static_cast<float>(lodViewport[3])
+                * std::abs(visibilityProjection[1][1]);
+
+            terrain.prepareVisibility(
+                cameraFrustum,
+                frustumCulling,
+                false,
+                camera.position,
+                lodProjectionScale,
+                geometryLOD
+            );
+
+            ocean.prepareVisibility(
+                cameraFrustum,
+                frustumCulling,
+                true,
+                camera.position,
+                lodProjectionScale,
+                false
+            );
+
+            performance.skyFinished();
+            // PELAGOS GRASS GROUND MATERIAL V2
+            worldShader.setInt(
+                "uGrassGroundEnabled",
+                grassRenderer.active() && !wireframe ? 1 : 0
+            );
+
+            terrain.drawVisible();
+            performance.terrainFinished();
+
+            // PELAGOS GEOLOGICAL ENVIRONMENT V1
+            if (!wireframe)
+            {
+                stoneRenderer.draw(
+                    visibilityView,
+                    visibilityProjection,
+                    camera.position,
+                    cameraFrustum
+                );
+                performance.geologyFinished();
+
+                worldShader.use();
+            }
+
+
+            // PELAGOS PROCEDURAL VEGETATION V1
+            if (!wireframe)
+            {
+                glDisable(GL_CULL_FACE);
+
+                grassRenderer.draw(
+                    visibilityView,
+                    visibilityProjection,
+                    camera.position
+                );
+                performance.grassFinished();
+
+
+                // PELAGOS LIVING MEADOWS V1
+                glDisable(GL_CULL_FACE);
+
+                meadowRenderer.draw(
+                    visibilityView,
+                    visibilityProjection,
+                    camera.position,
+                    cameraFrustum
+                );
+
+                worldShader.use();
+                glEnable(GL_CULL_FACE);
+            }
+
+
+            // PELAGOS SHORELINE VEGETATION V1
+            if (!wireframe)
+            {
+                glDisable(GL_CULL_FACE);
+
+                shorelineRenderer.draw(
+                    visibilityView,
+                    visibilityProjection,
+                    camera.position,
+                    cameraFrustum);
+
+                worldShader.use();
+                glEnable(GL_CULL_FACE);
+            }
+
+            performance.meadowFinished();
+
+            glDisable(GL_CULL_FACE);
+
+
+            worldShader.setInt("uOcean", 1);
+            ocean.drawVisible();
+            performance.oceanFinished();
+
+            // Independent freshwater rendering.
+            worldShader.setInt("uOcean", 3);
+            terrain.drawRivers();
+            performance.riversFinished();
+
+
+
+        // PELAGOS NATURAL COLOR PIPELINE V1
+        if (!wireframe)
+        {
+            naturalColor.draw();
+        }
+
+            performance.beforeSwap();
+            SDL_GL_SwapWindow(window);
+            performance.afterSwap(seed);
+
+            if (performance.reportNumber() != lastVisibilityReport)
+            {
+                lastVisibilityReport =
+                    performance.reportNumber();
+
+                terrain.reportVisibility("TERRAIN");
+                ocean.reportVisibility("OCEAN");
+
+                const std::uint32_t submitted =
+                    terrain.submittedTriangles()
+
+========== TERRAIN HEADER ==========
+#pragma once
+
+#include "Game/World/Physics/TerrainSurface.hpp"
+
+#include "Game/World/Rendering/TerrainChunks.hpp"
+#include "Game/World/Rendering/ChunkVisibility.hpp"
+
+#include <GL/glew.h>
+#include <glm/glm.hpp>
+
+#include <cstdint>
+
+namespace Archipelago
+{
+    struct Vertex
+    {
+        glm::vec3 position;
+        glm::vec3 normal;
+        glm::vec3 color;
+    };
+
+    class Terrain
+    {
+    public:
+        Terrain() = default;
+        ~Terrain();
+
+        Terrain(const Terrain&) = delete;
+        Terrain& operator=(const Terrain&) = delete;
+
+        void generate(
+            int resolution,
+            float size,
+            std::uint32_t seed,
+            bool ocean = false
+        );
+
+        void draw() const;
+        void drawRivers() const;
+
+        [[nodiscard]]
+        int triangleCount() const
+        {
+            return indexCount / 3;
+        }
+
+
+        void prepareVisibility(
+            const Pelagos::Frustum& frustum,
+            bool enabled,
+            bool water,
+            const glm::vec3& camera,
+            float projectionScale,
+            bool enableLOD)
+        {
+            visibility.prepare(
+                chunkGrid,
+                frustum,
+                enabled,
+                water,
+                camera,
+                projectionScale,
+                enableLOD
+            );
+        }
+
+        void drawVisible() const
+        {
+            visibility.draw(vao);
+        }
+
+        void reportVisibility(const char* name)
+        {
+            visibility.report(name);
+        }
+
+        void resetVisibilityTiming()
+        {
+            visibility.resetTiming();
+        }
+
+        std::uint32_t submittedTriangles() const
+        {
+            return visibility.submittedTriangles();
+        }
+
+
+        const TerrainSurface& surface() const
+        {
+            return collisionSurface;
+        }
+
+    private:
+
+        TerrainChunkGrid chunkGrid;
+
+        TerrainSurface collisionSurface;
+        ChunkVisibility visibility;
+
+        GLuint vao = 0;
+        GLuint riverVAO = 0;
+        GLuint riverVBO = 0;
+        GLuint riverEBO = 0;
+        GLsizei riverIndexCount = 0;
+        std::uint64_t generationNumber = 0;
+        void releaseRiverBuffers();
+        GLuint heightTexture = 0;
+        GLuint oceanMaskTexture = 0;
+        GLuint vbo = 0;
+        GLuint ebo = 0;
+
+        GLsizei indexCount = 0;
+    };
+}
+
+========== TERRAIN DRAW FUNCTIONS ==========
+915:    void Terrain::draw() const
+916-    {
+917-        glBindVertexArray(vao);
+918-
+919-        glDrawElements(
+920-            GL_TRIANGLES,
+921-            indexCount,
+922-            GL_UNSIGNED_INT,
+923-            nullptr
+924-        );
+925-
+926-        glBindVertexArray(0);
+927-    }
+928-}
+
+========== TERRAIN VERTEX SHADER ==========
+#version 450 core
+
+layout(location = 0) in vec3 aPosition;
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec3 aColor;
+
+uniform mat4 uView;
+uniform mat4 uProjection;
+uniform float uTime;
+uniform int uOcean;
+uniform sampler2D uHeightMap;
+out vec3 vRiverData;
+out float vEstuary;
+
+out vec3 vWorldPosition;
+out vec3 vNormal;
+out vec3 vColor;
+
+void wave(
+    in vec2 p,
+    in vec2 direction,
+    in float frequency,
+    in float amplitude,
+    in float speed,
+    inout float height,
+    inout vec2 gradient
+)
+{
+    vec2 d = normalize(direction);
+
+    float phase =
+        dot(p, d) * frequency
+        + uTime * speed;
+
+    height += sin(phase) * amplitude;
+
+    gradient +=
+        d * cos(phase)
+        * amplitude * frequency;
+}
+
+void main()
+{
+    vRiverData = aColor;
+    vEstuary = uOcean == 3 ? aNormal.x : 0.0;
+
+    if (uOcean == 2)
+    {
+        vec2 p = vec2(
+            (gl_VertexID << 1) & 2,
+            gl_VertexID & 2
+        ) * 2.0 - 1.0;
+
+        vec4 ray =
+            inverse(uProjection)
+            * vec4(p, 1.0, 1.0);
+
+        vWorldPosition =
+            transpose(mat3(uView))
+            * ray.xyz;
+
+        vNormal = vec3(0.0, 1.0, 0.0);
+        vColor = vec3(1.0);
+
+        gl_Position = vec4(
+            p,
+            1.0,
+            1.0
+        );
+
+        return;
+    }
+
+    vec3 position = aPosition;
+    vec3 normal = aNormal;
+
+    if (uOcean == 3)
+        normal = vec3(0.0, 1.0, 0.0);
+
+    if (uOcean == 1)
+    {
+        float height = 0.0;
+        vec2 gradient = vec2(0.0);
+
+        wave(
+            position.xz,
+            vec2(1.0, 0.37),
+            0.074, 0.25, 0.82,
+            height, gradient
+        );
+
+        wave(
+            position.xz,
+            vec2(0.31, 1.0),
+            0.115, 0.16, 1.17,
+            height, gradient
+        );
+
+        wave(
+            position.xz,
+            vec2(-0.65, 0.82),
+            0.172, 0.095, 1.43,
+            height, gradient
+        );
+
+        wave(
+            position.xz,
+            vec2(0.74, -0.45),
+            0.24, 0.055, 1.8,
+            height, gradient
+        );
+
+        wave(
+            position.xz,
+            vec2(0.91, 0.15),
+            0.035, 0.32, 0.61,
+            height, gradient
+        );
+
+
+        vec2 heightUV =
+            position.xz / 3456.0 + 0.5;
+
+        float shoreAttenuation = 1.0;
+
+        if (
+            all(greaterThanEqual(heightUV, vec2(0.0))) &&
+            all(lessThanEqual(heightUV, vec2(1.0)))
+        )
+        {
+            vec2 dimensions =
+                vec2(textureSize(uHeightMap, 0));
+
+            heightUV =
+                (
+                    heightUV * (dimensions - 1.0)
+                    + 0.5
+                ) / dimensions;
+
+            float ground =
+                textureLod(
+                    uHeightMap,
+                    heightUV,
+                    0.0
+                ).r;
+
+            float depth =
+                max(-ground, 0.0);
+
+            shoreAttenuation =
+                mix(
+                    0.055,
+                    1.0,
+                    smoothstep(0.25, 8.0, depth)
+                );
+        }
+
+        height *= shoreAttenuation;
+        gradient *= shoreAttenuation;
+
+        position.y = height;
+
+        normal = normalize(
+            vec3(
+                -gradient.x,
+                1.0,
+                -gradient.y
+            )
+        );
+    }
+
+    vWorldPosition = position;
+    vNormal = normal;
+    vColor = aColor;
+
+    gl_Position =
+        uProjection
+        * uView
+        * vec4(position, 1.0);
+}
+
+========== WORLD FRAGMENT INTERFACE ==========
+3:in vec3 vWorldPosition;
+4:in vec3 vRiverData;
+5:in float vEstuary;
+6:in vec3 vNormal;
+7:in vec3 vColor;
+9:uniform vec3 uCameraPosition;
+10:uniform vec3 uSkyColor;
+11:uniform float uTime;
+12:uniform int uOcean;
+14:uniform sampler2D uHeightMap;
+16:out vec4 FragColor;
+18:const vec3 SUN = vec3(
+24:float hash21(vec2 p)
+40:float noise2(vec2 p)
+59:float fbm(vec2 p)
+79:vec3 atmosphere(vec3 direction)
+140:vec3 renderSky(vec3 direction)
+191:uniform sampler2D uSandTexture;
+192:uniform sampler2D uRockTexture;
+194:uniform sampler2D uOceanMask;
+196:vec3 renderOcean(
+599:float sampleLandHeight(vec2 p)
+618:float terrainOcclusion(vec3 world)
+653:float terrainShadow(vec3 world)
+698:uniform sampler2D uGrassTexture;
+699:uniform sampler2D uSoilTexture;
+701:vec2 rotateMaterial(vec2 p)
+711:vec3 sampleGroundMaterial(
+745:vec3 sampleRockMaterial(
+784:vec3 terrainLinearToDisplay(vec3 color)
+804:uniform sampler2D uMeadowTexture;
+805:uniform sampler2D uWildTexture;
+806:uniform sampler2D uDryTexture;
+808:uniform float uTemperature;
+809:uniform float uHumidity;
+810:uniform float uClimateVariation;
+811:uniform vec3 uClimateOffset;
+814:vec2 terrainHash(vec2 p)
+822:vec3 terrainStochastic(
+900:float terrainNoise(vec2 p)
+916:float optimizedTerrainShadow(
+985:vec3 terrainClimateColor(
+1059:vec3 distantGround(
+1179:vec3 renderTerrain(
+1687:vec3 renderRiver(
+1893:uniform int uGrassGroundEnabled;
+1895:float pgGrassHash(vec2 p)
+1911:float pgGrassNoise(vec2 p)
+1930:vec3 pgGrassGround(
+2124:void pgOriginalWorldMain()
+2219:void pgBeforeAtmosphereMain()
+2243:layout(std140, binding = 7) uniform PgAtmosphereBlock
+2251:layout(binding = 10) uniform sampler2D pgAtmosphereNoise;
+2253:const vec3 PG_SUN_DIRECTION =
+2256:vec3 pgAtmosphereRay()
+2275:float pgSunAlignment(vec3 direction)
+2287:vec3 pgClearSky(vec3 direction)
+2344:vec3 pgSolarDisc(
+2384:vec2 pgCloudCoordinates(vec2 worldPosition)
+2397:float pgCloudField(vec2 uv)
+2425:float pgCloudCoverage(vec2 uv)
+2437:vec3 pgCloudSky(vec3 direction)
+2565:float pgCloudShadow(vec3 worldPosition)
+2624:vec3 pgAtmosphericSurface(
+2706:vec3 pgApplyAtmosphere(
+2735:void main()
+
+========== STONE RENDERER LOCATION ==========
+Game/World/Environment/Geology/StoneRenderer.hpp
+
+========== STONE RENDERER INTERFACE ==========
+6:#include "Engine/Renderer/Shader.hpp"
+28:    class StoneRenderer
+32:            : shader(
+33:                "Assets/Shaders/Environment/Stone.vert",
+34:                "Assets/Shaders/Environment/Stone.frag"),
+35:              shadowShader(
+36:                "Assets/Shaders/Environment/StoneShadow.vert",
+37:                "Assets/Shaders/Environment/StoneShadow.frag")
+41:                auto& mesh = meshes[i];
+43:                mesh.vertexCount = static_cast<GLsizei>(vertices.size());
+45:                glGenVertexArrays(1, &mesh.vao);
+46:                glGenBuffers(1, &mesh.geometry);
+47:                glGenBuffers(1, &mesh.instances);
+49:                glBindVertexArray(mesh.vao);
+51:                glBindBuffer(GL_ARRAY_BUFFER, mesh.geometry);
+64:                glBindBuffer(GL_ARRAY_BUFFER, mesh.instances);
+70:                glBindVertexArray(0);
+71:                glBindBuffer(GL_ARRAY_BUFFER, 0);
+73:                visibleInstances[i].reserve(2048);
+90:            glBindVertexArray(shadowVao);
+92:            glBindBuffer(GL_ARRAY_BUFFER, shadowQuadBuffer);
+105:            glBindBuffer(GL_ARRAY_BUFFER, shadowInstanceBuffer);
+111:            glBindVertexArray(0);
+112:            glBindBuffer(GL_ARRAY_BUFFER, 0);
+124:                << "LOD0/LOD1/LOD2: 512 / 128 / 32 triangles\n"
+132:            for (auto& mesh : meshes)
+134:                glDeleteBuffers(1, &mesh.instances);
+135:                glDeleteBuffers(1, &mesh.geometry);
+136:                glDeleteVertexArrays(1, &mesh.vao);
+147:        void update(
+249:        void draw(
+262:            for (auto& group : visibleInstances)
+270:            std::size_t visibleBoulders = 0;
+329:                    int lod = 2;
+332:                        lod = 0;
+336:                        lod = 1;
+341:                        ++visibleBoulders;
+344:                    visibleInstances[lod].push_back(instance);
+360:                shadowShader.use();
+361:                shadowShader.setMat4("uView", view);
+362:                shadowShader.setMat4("uProjection", projection);
+363:                shadowShader.setVec3("uCameraPosition", camera);
+365:                glBindBuffer(GL_ARRAY_BUFFER, shadowInstanceBuffer);
+375:                glBindVertexArray(shadowVao);
+376:                glDrawArraysInstanced(
+391:            shader.use();
+392:            shader.setMat4("uView", view);
+393:            shader.setMat4("uProjection", projection);
+394:            shader.setVec3("uCameraPosition", camera);
+395:            shader.setInt("uRockTexture", 3);
+402:                const auto& data = visibleInstances[i];
+408:                const Mesh& mesh = meshes[i];
+410:                glBindBuffer(GL_ARRAY_BUFFER, mesh.instances);
+418:                glBindVertexArray(mesh.vao);
+419:                glDrawArraysInstanced(
+422:                    mesh.vertexCount,
+429:                    static_cast<std::size_t>(mesh.vertexCount / 3);
+432:            glBindVertexArray(0);
+433:            glBindBuffer(GL_ARRAY_BUFFER, 0);
+451:                    << "Visible boulders: " << visibleBoulders << '\n'
+453:                    << "LOD0/1/2: "
+454:                    << visibleInstances[0].size() << " / "
+455:                    << visibleInstances[1].size() << " / "
+456:                    << visibleInstances[2].size() << '\n'
+476:        struct Mesh
+478:            GLuint vao = 0;
+479:            GLuint geometry = 0;
+480:            GLuint instances = 0;
+484:        struct Chunk
+491:        struct Request
+498:        Pelagos::Shader shader;
+499:        Pelagos::Shader shadowShader;
+501:        std::array<Mesh, 3> meshes{};
+502:        std::array<std::vector<StoneInstance>, 3> visibleInstances;
+504:        GLuint shadowVao = 0;
+505:        GLuint shadowQuadBuffer = 0;
+506:        GLuint shadowInstanceBuffer = 0;
+534:        static void configureAttribute(GLuint location, std::size_t offset)
+548:        static void calculateBounds(Chunk& chunk)
+592:        void refreshQueue(const glm::vec3& camera)
+646:        void handleInput()
+
+========== STONE VERTEX SHADER ==========
+#version 450 core
+
+layout(location = 0) in vec3 aPosition;
+
+layout(location = 1) in vec4 aPositionRadius;
+layout(location = 2) in vec4 aProportionsAngle;
+layout(location = 3) in vec4 aAppearance;
+layout(location = 4) in vec4 aGroundNormal;
+
+uniform mat4 uView;
+uniform mat4 uProjection;
+
+out vec3 vStonePosition;
+out vec3 vStoneNormal;
+out vec3 vLocalPosition;
+
+flat out vec4 vStoneAppearance;
+
+out float vStoneHeight;
+
+mat3 stoneBasis(vec3 up)
+{
+    vec3 reference = abs(up.z) < 0.9
+        ? vec3(0.0, 0.0, 1.0)
+        : vec3(1.0, 0.0, 0.0);
+
+    vec3 tangent = normalize(cross(up, reference));
+    vec3 forward = normalize(cross(tangent, up));
+
+    return mat3(tangent, up, forward);
+}
+
+void main()
+{
+    vec3 p = normalize(aPosition);
+
+    float seed = aAppearance.x * 63.81;
+    float roughness = aAppearance.w;
+
+    // 3 deterministic geological cleavage planes (replaces boxy superellipsoid).
+    vec3 n1 = normalize(vec3(
+        sin(seed * 1.13),
+        0.35 + 0.55 * abs(cos(seed * 0.71)),
+        cos(seed * 1.13)
+    ));
+
+    vec3 n2 = normalize(vec3(
+        cos(seed * 2.17),
+        0.15 + 0.45 * sin(seed * 1.49),
+        -sin(seed * 2.17)
+    ));
+
+    vec3 n3 = normalize(vec3(
+        -sin(seed * 3.07),
+        -0.18 + 0.48 * cos(seed * 2.63),
+        cos(seed * 3.07)
+    ));
+
+    float cutStrength = mix(0.16, 0.60, roughness);
+
+    float cut1 = mix(0.86, 0.62, fract(aAppearance.x * 13.7));
+    float cut2 = mix(0.88, 0.66, fract(aAppearance.x * 29.3));
+    float cut3 = mix(0.90, 0.70, fract(aAppearance.x * 47.9));
+
+    float d1 = dot(p, n1);
+    if (d1 > cut1) p -= n1 * (d1 - cut1) * cutStrength;
+
+    float d2 = dot(p, n2);
+    if (d2 > cut2) p -= n2 * (d2 - cut2) * cutStrength;
+
+    float d3 = dot(p, n3);
+    if (d3 > cut3) p -= n3 * (d3 - cut3) * (cutStrength * 0.85);
+
+    float broad =
+        sin(dot(p, vec3(2.3, 3.1, 1.9)) + seed) * 0.105;
+
+    float middle =
+        sin(dot(p, vec3(-4.6, 2.9, 5.4)) + seed * 1.72) * 0.052;
+
+    float fine =
+        sin(dot(p, vec3(9.1, -6.7, 8.3)) + seed * 2.37) * 0.022;
+
+    float ridge =
+        1.0 - abs(sin(dot(p, vec3(3.4, 2.1, -2.9)) + seed * 0.91));
+
+    float displacement =
+        1.0 + (broad + middle + fine + (ridge - 0.5) * 0.08) *
+        (0.45 + roughness * 0.75);
+
+    p *= clamp(displacement, 0.76, 1.18);
+
+    p.x += p.y * sin(seed * 0.83) * 0.11 * roughness;
+    p.z += p.y * cos(seed * 0.61) * 0.11 * roughness;
+
+    vec3 proportions = aProportionsAngle.xyz;
+    float angle = aProportionsAngle.w;
+
+    float c = cos(angle);
+    float s = sin(angle);
+
+    mat3 rotation = mat3(
+        c, 0.0, -s,
+        0.0, 1.0, 0.0,
+        s, 0.0, c
+    );
+
+    vec3 up = normalize(mix(
+        vec3(0.0, 1.0, 0.0),
+        aGroundNormal.xyz,
+        0.78
+    ));
+
+    mat3 basis = stoneBasis(up);
+
+    vec3 local = p * proportions * aPositionRadius.w;
+    vec3 world = aPositionRadius.xyz + basis * rotation * local;
+
+    vec3 smoothNormal = normalize(
+        basis * rotation * (aPosition / max(proportions, vec3(0.05)))
+    );
+
+    vStonePosition = world;
+    vStoneNormal = smoothNormal;
+    vLocalPosition = local;
+    vStoneAppearance = aAppearance;
+
+    vStoneHeight =
+        (world.y - aGroundNormal.w) /
+        max(aPositionRadius.w * proportions.y, 0.01);
+
+    gl_Position = uProjection * uView * vec4(world, 1.0);
+}
+
+========== SHADER ENGINE ==========
+#pragma once
+
+#include <GL/glew.h>
+
+#include <glm/glm.hpp>
+
+#include <string>
+
+namespace Pelagos
+{
+    class Shader
+    {
+    public:
+        Shader(
+            const std::string& vertexPath,
+            const std::string& fragmentPath
+        );
+
+        ~Shader();
+
+        Shader(const Shader&) = delete;
+        Shader& operator=(const Shader&) = delete;
+
+        void use() const;
+
+        void setMat4(
+            const char* name,
+            const glm::mat4& value
+        ) const;
+
+        void setVec3(
+            const char* name,
+            const glm::vec3& value
+        ) const;
+
+        void setFloat(
+            const char* name,
+            float value
+        ) const;
+
+        void setInt(
+            const char* name,
+            int value
+        ) const;
+
+    private:
+        GLuint program = 0;
+    };
+}
+
+========== GPU PROFILER ==========
+#pragma once
+
+#include <GL/glew.h>
+
+#include <array>
+#include <cstddef>
+
+namespace Pelagos
+{
+    class GpuProfiler
+    {
+    public:
+        enum Stage : unsigned int
+        {
+            SceneBegin = 0,
+            SkyEnd = 1,
+            TerrainEnd = 2,
+            GeologyEnd = 3,
+            GrassEnd = 4,
+            MeadowEnd = 5,
+            OceanEnd = 6,
+            RiversEnd = 7,
+            TimestampCount = 8
+        };
+
+        struct Result
+        {
+            double sky = 0.0;
+            double terrain = 0.0;
+            double geology = 0.0;
+            double grass = 0.0;
+            double meadow = 0.0;
+            double ocean = 0.0;
+            double rivers = 0.0;
+            double total = 0.0;
+        };
+
+        GpuProfiler()
+        {
+            GLint bits = 0;
+
+            glGetQueryiv(
+                GL_TIMESTAMP,
+                GL_QUERY_COUNTER_BITS,
+                &bits);
+
+            supported = bits > 0;
+
+            if (!supported)
+                return;
+
+            for (auto& slot : slots)
+            {
+                glGenQueries(
+                    TimestampCount,
+                    slot.queries.data());
+            }
+        }
+
+        ~GpuProfiler()
+        {
+            if (!supported)
+                return;
+
+            for (auto& slot : slots)
+            {
+                glDeleteQueries(
+                    TimestampCount,
+                    slot.queries.data());
+            }
+        }
+
+        GpuProfiler(const GpuProfiler&) = delete;
+        GpuProfiler& operator=(const GpuProfiler&) = delete;
+
+        bool available() const
+        {
+            return supported;
+        }
+
+        void begin()
+        {
+            recording = false;
+
+            if (!supported)
+                return;
+
+            auto& slot = slots[writeIndex];
+
+            if (slot.pending)
+                return;
+
+            glQueryCounter(
+                slot.queries[SceneBegin],
+                GL_TIMESTAMP);
+
+            nextStage = SkyEnd;
+            recording = true;
+        }
+
+        void mark(Stage stage)
+        {
+            if (!recording)
+                return;
+
+            const unsigned int target =
+                static_cast<unsigned int>(stage);
+
+            if (target < nextStage ||
+                target >= TimestampCount)
+                return;
+
+            auto& slot = slots[writeIndex];
+
+            while (nextStage <= target)
+            {
+                glQueryCounter(
+                    slot.queries[nextStage],
+                    GL_TIMESTAMP);
+
+                ++nextStage;
+            }
+
+            if (stage == RiversEnd)
+            {
+                slot.pending = true;
+                recording = false;
+
+                writeIndex =
+                    (writeIndex + 1) % slots.size();
+            }
+        }
+
+        bool poll(Result& result)
+        {
+            if (!supported)
+                return false;
+
+            auto& slot = slots[readIndex];
+
+            if (!slot.pending)
+                return false;
+
+            GLint ready = GL_FALSE;
+
+            glGetQueryObjectiv(
+                slot.queries[RiversEnd],
+                GL_QUERY_RESULT_AVAILABLE,
+                &ready);
+
+            if (ready != GL_TRUE)
+                return false;
+
+            std::array<GLuint64, TimestampCount> t{};
+
+            for (std::size_t i = 0; i < t.size(); ++i)
+            {
+                glGetQueryObjectui64v(
+                    slot.queries[i],
+                    GL_QUERY_RESULT,
+                    &t[i]);
+            }
+
+            slot.pending = false;
+
+            readIndex =
+                (readIndex + 1) % slots.size();
+
+            const auto milliseconds =
+                [](GLuint64 a, GLuint64 b)
+                {
+                    if (b < a)
+                        return 0.0;
+
+                    return static_cast<double>(b - a)
+                        / 1000000.0;
+                };
+
+            result.sky =
+                milliseconds(t[SceneBegin], t[SkyEnd]);
+
+            result.terrain =
+                milliseconds(t[SkyEnd], t[TerrainEnd]);
+
+            result.geology =
+                milliseconds(t[TerrainEnd], t[GeologyEnd]);
+
+            result.grass =
+                milliseconds(t[GeologyEnd], t[GrassEnd]);
+
+            result.meadow =
+                milliseconds(t[GrassEnd], t[MeadowEnd]);
+
+            result.ocean =
+                milliseconds(t[MeadowEnd], t[OceanEnd]);
+
+            result.rivers =
+                milliseconds(t[OceanEnd], t[RiversEnd]);
+
+            result.total =
+                milliseconds(t[SceneBegin], t[RiversEnd]);
+
+            return true;
+        }
+
+    private:
+        struct Slot
+        {
+            std::array<GLuint, TimestampCount> queries{};
+            bool pending = false;
+        };
+
+        std::array<Slot, 16> slots{};
+
+        std::size_t writeIndex = 0;
+        std::size_t readIndex = 0;
+
+        unsigned int nextStage = SkyEnd;
+
+        bool recording = false;
+        bool supported = false;
+    };
+}

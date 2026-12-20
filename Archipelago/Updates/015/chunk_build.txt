@@ -1,0 +1,14 @@
+        // PELAGOS TERRAIN AND OCEAN CHUNKS V2
+
+        std::cout
+            << "\n[WORLD SURFACE] "
+            << (ocean ? "OCEAN" : "TERRAIN")
+            << "\n";
+
+        chunkGrid.build(
+            vertices,
+            indices,
+            resolution,
+            ocean ? 16 : 24
+        );
+

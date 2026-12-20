@@ -1,0 +1,62 @@
+
+            // Only tidal channels may extend the original ocean.
+            // Inland freshwater remains independent.
+
+            if (hasMarineChannel)
+            {
+                std::vector<float> marineFloor(
+                    terrain.size(),
+                    1.0f
+                );
+
+                for (std::size_t i = 0; i < terrain.size(); ++i)
+                {
+                    if (oceanMask[i] != 0 || water[i].tidal)
+                    {
+                        marineFloor[i] =
+                            terrain[i].position.y;
+                    }
+                }
+
+                auto updatedOceanMask =
+                    OceanConnectivity::generate(
+                        marineFloor,
+                        row,
+                        row,
+                        0.0f
+                    );
+
+                std::size_t connectedChannelSamples = 0;
+                std::size_t isolatedChannelSamples = 0;
+
+                for (std::size_t i = 0; i < terrain.size(); ++i)
+                {
+                    if (
+                        water[i].tidal &&
+                        terrain[i].position.y <= 0.0f
+                    )
+                    {
+                        if (updatedOceanMask[i] != 0)
+                        {
+                            if (oceanMask[i] == 0)
+                                ++connectedChannelSamples;
+                        }
+                        else
+                        {
+                            ++isolatedChannelSamples;
+                        }
+                    }
+                }
+
+                oceanMask.swap(updatedOceanMask);
+
+                std::cout
+                    << "\n[MARINE CHANNEL V2]\n"
+                    << "Surface: UNIFIED OCEAN\n"
+                    << "Connected new samples: "
+                    << connectedChannelSamples << '\n'
+                    << "Disconnected channel samples: "
+                    << isolatedChannelSamples << '\n'
+                    << "Duplicate tidal mesh: DISABLED\n";
+            }
+

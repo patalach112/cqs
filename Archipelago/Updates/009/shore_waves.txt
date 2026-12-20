@@ -1,0 +1,41 @@
+
+        vec2 heightUV =
+            position.xz / 3456.0 + 0.5;
+
+        float shoreAttenuation = 1.0;
+
+        if (
+            all(greaterThanEqual(heightUV, vec2(0.0))) &&
+            all(lessThanEqual(heightUV, vec2(1.0)))
+        )
+        {
+            vec2 dimensions =
+                vec2(textureSize(uHeightMap, 0));
+
+            heightUV =
+                (
+                    heightUV * (dimensions - 1.0)
+                    + 0.5
+                ) / dimensions;
+
+            float ground =
+                textureLod(
+                    uHeightMap,
+                    heightUV,
+                    0.0
+                ).r;
+
+            float depth =
+                max(-ground, 0.0);
+
+            shoreAttenuation =
+                mix(
+                    0.055,
+                    1.0,
+                    smoothstep(0.25, 8.0, depth)
+                );
+        }
+
+        height *= shoreAttenuation;
+        gradient *= shoreAttenuation;
+

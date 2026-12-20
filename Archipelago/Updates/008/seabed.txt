@@ -1,0 +1,110 @@
+
+            if (inland <= 0.0f)
+            {
+                const float offshore =
+                    -inland;
+
+                if (offshore > 340.0f)
+                {
+                    return -38.0f;
+                }
+
+                const float shelfRegion =
+                    fbm(
+                        world * 0.00165f
+                        + offset * 1.43f,
+                        3
+                    );
+
+                const float shelfDetail =
+                    fbm(
+                        world * 0.0082f
+                        + offset * 2.19f,
+                        3
+                    );
+
+                const float underwaterRock =
+                    fbm(
+                        world * 0.025f
+                        + offset * 3.71f,
+                        2
+                    );
+
+                const float shelfStrength =
+                    glm::smoothstep(
+                        -0.42f,
+                        0.43f,
+                        shelfRegion
+                    );
+
+                const float shelfWidth =
+                    glm::mix(
+                        38.0f,
+                        185.0f,
+                        shelfStrength
+                    );
+
+                const float coastalSlope =
+                    glm::mix(
+                        0.255f,
+                        0.065f,
+                        shelfStrength
+                    );
+
+                const float coastalDepth =
+                    offshore * coastalSlope;
+
+                const float shelfDrop =
+                    glm::smoothstep(
+                        shelfWidth * 0.48f,
+                        shelfWidth + 89.0f,
+                        offshore
+                    );
+
+                const float bedMask =
+                    glm::smoothstep(
+                        7.0f,
+                        47.0f,
+                        offshore
+                    );
+
+                const float sandbanks =
+                    shelfDetail
+                    * 2.5f
+                    * bedMask
+                    * shelfStrength;
+
+                const float rockDetail =
+                    underwaterRock
+                    * 0.95f
+                    * bedMask;
+
+                float depth =
+                    coastalDepth
+                    + shelfDrop * 25.0f
+                    - sandbanks
+                    - rockDetail;
+
+                depth = std::clamp(
+                    depth,
+                    offshore * 0.028f,
+                    38.0f
+                );
+
+                depth = glm::mix(
+                    depth,
+                    38.0f,
+                    glm::smoothstep(
+                        255.0f,
+                        340.0f,
+                        offshore
+                    )
+                );
+
+                return glm::mix(
+                    -38.0f,
+                    -depth,
+                    edge
+                );
+            }
+

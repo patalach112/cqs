@@ -1,0 +1,27 @@
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 128 x 128
+Terrain samples: 16641
+Cell spacing: 4 m
+Collision memory: 0.0634804 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[PLAYER WATER SURFACE]
+Ocean samples: 16641
+Freshwater triangles: 0
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+
+[MEADOW CPU BENCHMARK]
+OpenGL: DISABLED
+Boulder lookup: DISABLED
+Terrain: FLAT SYNTHETIC
+Generated chunks: 4500
+Generated plants: 353300
+Average CPU: 0.0163133 ms
+Median CPU: 0.0165 ms
+P99 CPU: 0.03 ms
+Maximum CPU: 0.2033 ms

@@ -1,0 +1,189 @@
+
+        // PELAGOS DUNE PREVIEW V1
+        {
+            static bool dunePreviewChecked = false;
+
+            if (!dunePreviewChecked)
+            {
+                dunePreviewChecked = true;
+
+                const char* enabled =
+                    std::getenv("ARCH_DUNE_PREVIEW");
+
+                if (enabled &&
+                    enabled[0] == '1' &&
+                    terrain.surface().valid())
+                {
+                    int bestCount = 0;
+                    int inspected = 0;
+                    glm::vec3 target(0.0f);
+
+                    const auto inspect =
+                        [&](int cx, int cz)
+                    {
+                        const auto plants =
+                            Archipelago::ShorelineGenerator::generate(
+                                cx,
+                                cz,
+                                seed,
+                                climate.temperature,
+                                climate.humidity,
+                                terrain.surface()
+                            );
+
+                        ++inspected;
+
+                        int count = 0;
+
+                        glm::vec3 candidate(0.0f);
+
+                        for (const auto& plant : plants)
+                        {
+                            const int species =
+                                static_cast<int>(
+                                    plant.appearance.x + 0.5f
+                                );
+
+                            if (species != 3)
+                                continue;
+
+                            ++count;
+
+                            if (count == 1 || count % 4 == 0)
+                                candidate = glm::vec3(plant.rootHeight);
+                        }
+
+                        if (count > bestCount)
+                        {
+                            bestCount = count;
+                            target = candidate;
+                        }
+                    };
+
+                    if (seed == 84729521u)
+                    {
+                        for (int z = -20;
+                             z <= -9 && bestCount < 18;
+                             ++z)
+                        {
+                            for (int x = -48;
+                                 x <= -31 && bestCount < 18;
+                                 ++x)
+                            {
+                                inspect(x, z);
+                            }
+                        }
+                    }
+
+                    if (bestCount < 5)
+                    {
+                        for (int d = 0;
+                             d < 16 && bestCount < 15;
+                             ++d)
+                        {
+                            const float angle =
+                                static_cast<float>(d) *
+                                0.3926990817f;
+
+                            for (int r = 12;
+                                 r <= 92 && bestCount < 15;
+                                 r += 2)
+                            {
+                                const int cx =
+                                    static_cast<int>(
+                                        std::floor(
+                                            std::cos(angle) *
+                                            static_cast<float>(r)
+                                        )
+                                    );
+
+                                const int cz =
+                                    static_cast<int>(
+                                        std::floor(
+                                            std::sin(angle) *
+                                            static_cast<float>(r)
+                                        )
+                                    );
+
+                                const float wx =
+                                    (cx + 0.5f) * 16.0f;
+
+                                const float wz =
+                                    (cz + 0.5f) * 16.0f;
+
+                                if (!terrain.surface().contains(
+                                        wx, wz, 12.0f))
+                                    continue;
+
+                                const float ground =
+                                    terrain.surface().heightAt(
+                                        wx, wz
+                                    );
+
+                                if (ground < -5.0f ||
+                                    ground > 9.0f)
+                                    continue;
+
+                                inspect(cx, cz);
+                            }
+                        }
+                    }
+
+                    if (bestCount > 0)
+                    {
+                        glm::vec3 eye =
+                            target +
+                            glm::vec3(1.85f, 1.15f, 2.35f);
+
+                        eye.y = std::max(
+                            eye.y,
+                            terrain.surface().heightAt(
+                                eye.x,
+                                eye.z
+                            ) + 1.05f
+                        );
+
+                        camera.position = eye;
+
+                        const glm::vec3 look =
+                            glm::normalize(
+                                target +
+                                glm::vec3(0.0f, 0.33f, 0.0f) -
+                                eye
+                            );
+
+                        camera.yaw =
+                            std::atan2(look.z, look.x) *
+                            57.2957795f;
+
+                        camera.pitch =
+                            std::asin(
+                                std::clamp(
+                                    look.y,
+                                    -1.0f,
+                                    1.0f
+                                )
+                            ) * 57.2957795f;
+
+                        std::cout
+                            << "[DUNE PREVIEW]" << std::endl
+                            << "Dune clusters in chunk: "
+                            << bestCount << std::endl
+                            << "Inspected chunks: "
+                            << inspected << std::endl
+                            << "Target X: " << target.x
+                            << " Y: " << target.y
+                            << " Z: " << target.z
+                            << std::endl;
+                    }
+                    else
+                    {
+                        std::cout
+                            << "[DUNE PREVIEW] "
+                            << "No suitable vegetation found."
+                            << std::endl;
+                    }
+                }
+            }
+        }
+

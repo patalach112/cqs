@@ -1,0 +1,21 @@
+
+        Pelagos::Frustum cameraFrustum;
+
+        glm::mat4 visibilityView(1.0f);
+        glm::mat4 visibilityProjection(1.0f);
+
+        bool frustumCulling = true;
+        bool previousCullingKey = false;
+
+        std::uint64_t lastVisibilityReport = 0;
+
+        std::cout
+            << "\n[PELAGOS VISIBILITY SYSTEM]\n"
+            << "Version: 1.0\n"
+            << "Terrain frustum culling: ENABLED\n"
+            << "Ocean frustum culling: ENABLED\n"
+            << "Multi-draw elements: ENABLED\n"
+            << "Index range merging: ENABLED\n"
+            << "F4: Toggle frustum culling\n"
+            << std::endl;
+

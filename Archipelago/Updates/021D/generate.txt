@@ -1,0 +1,129 @@
+        void generateChunk(
+            int x,
+            int z,
+            const TerrainSurface& terrain,
+            std::uint32_t seed,
+            float temperature,
+            float humidity)
+        {
+            const Key key{x, z};
+
+            if (chunks.contains(key))
+                return;
+
+            const auto rockStart = Clock::now();
+
+            std::vector<BoulderShape> rocks;
+
+            rocks.reserve(48);
+
+            for (int dz = -1; dz <= 1; ++dz)
+            {
+                for (int dx = -1; dx <= 1; ++dx)
+                {
+                    const auto& localRocks =
+                        rocksAt(
+                            x + dx,
+                            z + dz,
+                            seed,
+                            terrain
+                        );
+
+                    rocks.insert(
+                        rocks.end(),
+                        localRocks.begin(),
+                        localRocks.end()
+                    );
+                }
+            }
+
+            const auto rockEnd = Clock::now();
+
+            const double rockMs =
+                std::chrono::duration<double, std::milli>(
+                    rockEnd - rockStart
+                ).count();
+
+            peakRockLookupMs =
+                std::max(
+                    peakRockLookupMs,
+                    rockMs
+                );
+
+            Chunk chunk;
+
+            chunk.plants =
+                MeadowGenerator::generate(
+                    x,
+                    z,
+                    seed,
+                    temperature,
+                    humidity,
+                    terrain,
+                    rocks
+                );
+
+            const auto plantEnd = Clock::now();
+
+            const double plantMs =
+                std::chrono::duration<double, std::milli>(
+                    plantEnd - rockEnd
+                ).count();
+
+            peakPlantGenerationMs =
+                std::max(
+                    peakPlantGenerationMs,
+                    plantMs
+                );
+
+            if (!chunk.plants.empty())
+            {
+                glm::vec3 minimum(
+                    std::numeric_limits<float>::max()
+                );
+
+                glm::vec3 maximum(
+                    std::numeric_limits<float>::lowest()
+                );
+
+                for (const auto& plant : chunk.plants)
+                {
+                    const glm::vec3 root(
+                        plant.rootHeight
+                    );
+
+                    minimum =
+                        glm::min(
+                            minimum,
+                            root - glm::vec3(
+                                0.70f, 0.12f, 0.70f
+                            )
+                        );
+
+                    maximum =
+                        glm::max(
+                            maximum,
+                            root + glm::vec3(
+                                0.70f,
+                                plant.rootHeight.w + 0.25f,
+                                0.70f
+                            )
+                        );
+                }
+
+                chunk.center =
+                    (minimum + maximum) * 0.5f;
+
+                chunk.extent =
+                    (maximum - minimum) * 0.5f;
+
+                cachedPlants += chunk.plants.size();
+            }
+
+            chunks.emplace(
+                key,
+                std::move(chunk)
+            );
+        }
+    };
+}

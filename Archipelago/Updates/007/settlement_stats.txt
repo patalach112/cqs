@@ -1,0 +1,141 @@
+
+            // Settlement suitability analysis.
+            // Largest axis-aligned square with gentle slopes.
+
+            std::vector<int> previous(
+                resolution + 1,
+                0
+            );
+
+            std::vector<int> current(
+                resolution + 1,
+                0
+            );
+
+            int largestSquare = 0;
+            int bestX = 0;
+            int bestZ = 0;
+
+            std::size_t gentleCells = 0;
+
+            for (int z = 1; z <= resolution; ++z)
+            {
+                current[0] = 0;
+
+                for (int x = 1; x <= resolution; ++x)
+                {
+                    const float h00 =
+                        vertices[
+                            (z - 1) * row + x - 1
+                        ].position.y;
+
+                    const float h10 =
+                        vertices[
+                            (z - 1) * row + x
+                        ].position.y;
+
+                    const float h01 =
+                        vertices[
+                            z * row + x - 1
+                        ].position.y;
+
+                    const float h11 =
+                        vertices[
+                            z * row + x
+                        ].position.y;
+
+                    const float minimumHeight =
+                        std::min(
+                            std::min(h00, h10),
+                            std::min(h01, h11)
+                        );
+
+                    const float gradientA =
+                        (h10 - h00) * (h10 - h00)
+                        + (h01 - h00) * (h01 - h00);
+
+                    const float gradientB =
+                        (h11 - h01) * (h11 - h01)
+                        + (h11 - h10) * (h11 - h10);
+
+                    const float maxGradient =
+                        step * 0.08748866f;
+
+                    const bool suitable =
+                        minimumHeight > 2.5f
+                        && gradientA <= maxGradient * maxGradient
+                        && gradientB <= maxGradient * maxGradient;
+
+                    if (suitable)
+                    {
+                        ++gentleCells;
+
+                        current[x] =
+                            1 + std::min(
+                                previous[x],
+                                std::min(
+                                    previous[x - 1],
+                                    current[x - 1]
+                                )
+                            );
+
+                        if (current[x] > largestSquare)
+                        {
+                            largestSquare = current[x];
+                            bestX = x;
+                            bestZ = z;
+                        }
+                    }
+                    else
+                    {
+                        current[x] = 0;
+                    }
+                }
+
+                previous.swap(current);
+            }
+
+
+            const float settlementWidth =
+                static_cast<float>(largestSquare)
+                * step;
+
+            const float settlementCenterX =
+                (static_cast<float>(bestX)
+                 - largestSquare * 0.5f)
+                * step - size * 0.5f;
+
+            const float settlementCenterZ =
+                (static_cast<float>(bestZ)
+                 - largestSquare * 0.5f)
+                * step - size * 0.5f;
+
+            std::cout
+                << "\n[SETTLEMENT ANALYSIS]\n"
+                << "Maximum slope: 5 degrees\n"
+                << "Gentle terrain: "
+                << gentleCells * step * step
+                / 1000000.0f
+                << " km2\n"
+                << "Largest continuous square: "
+                << settlementWidth
+                << " x "
+                << settlementWidth
+                << " m\n"
+                << "Square area: "
+                << settlementWidth * settlementWidth
+                << " m2\n";
+
+            if (largestSquare > 0)
+            {
+                std::cout
+                    << "Center X: "
+                    << settlementCenterX
+                    << " Z: "
+                    << settlementCenterZ
+                    << '\n';
+            }
+
+            std::cout
+                << "=============================\n";
+

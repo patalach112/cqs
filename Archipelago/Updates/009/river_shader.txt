@@ -1,0 +1,179 @@
+
+vec3 renderRiver(
+    vec3 world,
+    vec3 riverData
+)
+{
+    float along = riverData.x;
+    float across = riverData.y;
+    float depth = max(riverData.z, 0.0);
+
+    vec3 cameraDelta =
+        uCameraPosition - world;
+
+    float cameraDistance =
+        max(length(cameraDelta), 0.001);
+
+    vec3 viewDirection =
+        cameraDelta / cameraDistance;
+
+    float flowSpeed =
+        0.85 + min(depth * 0.19, 0.7);
+
+    float travel =
+        along - uTime * flowSpeed;
+
+    float rippleA =
+        sin(travel * 2.3 + across * 1.7);
+
+    float rippleB =
+        sin(
+            travel * 4.8
+            - across * 2.4
+            + rippleA * 0.72
+        );
+
+    float rippleC =
+        sin(
+            travel * 0.87
+            + across * 0.49
+            + rippleB * 0.33
+        );
+
+    float nearDetail =
+        1.0 - smoothstep(
+            75.0,
+            420.0,
+            cameraDistance
+        );
+
+    float rippleStrength =
+        mix(0.009, 0.045, nearDetail);
+
+    vec3 normal = normalize(
+        vec3(
+            (rippleA + rippleB * 0.47)
+                * rippleStrength,
+            1.0,
+            (rippleC + rippleB * 0.36)
+                * rippleStrength
+        )
+    );
+
+    float facing =
+        clamp(dot(viewDirection, normal), 0.0, 1.0);
+
+    float fresnel =
+        0.0204
+        + 0.9796 * pow(1.0 - facing, 5.0);
+
+    float opticalDepth =
+        depth / max(facing * 0.72 + 0.28, 0.28);
+
+    vec3 shallowWater =
+        vec3(0.105, 0.205, 0.142);
+
+    vec3 deepWater =
+        vec3(0.011, 0.076, 0.090);
+
+    vec3 water =
+        mix(
+            shallowWater,
+            deepWater,
+            1.0 - exp(-opticalDepth * 0.76)
+        );
+
+    vec3 bottom =
+        vec3(0.165, 0.134, 0.082);
+
+    if (cameraDistance < 350.0)
+    {
+        vec2 bottomUV =
+            world.xz * 0.135
+            + normal.xz * 0.18;
+
+        float lod =
+            clamp(
+                log2(max(cameraDistance, 1.0)) - 3.0,
+                0.0,
+                7.0
+            );
+
+        vec3 sediment =
+            textureLod(
+                uSandTexture,
+                bottomUV,
+                lod
+            ).rgb;
+
+        vec3 stone =
+            textureLod(
+                uRockTexture,
+                bottomUV * 0.63,
+                lod
+            ).rgb;
+
+        bottom =
+            mix(sediment, stone, 0.42)
+            * vec3(0.72, 0.78, 0.67);
+    }
+
+    vec3 transmission =
+        exp(
+            -vec3(0.89, 0.43, 0.52)
+            * opticalDepth
+        );
+
+    vec3 color =
+        mix(water, bottom, transmission * 0.63);
+
+    vec3 reflectedRay =
+        reflect(-viewDirection, normal);
+
+    reflectedRay.y =
+        max(reflectedRay.y, 0.01);
+
+    vec3 reflection =
+        atmosphere(normalize(reflectedRay));
+
+    reflection = pow(
+        max(reflection, vec3(0.0)),
+        vec3(2.2)
+    );
+
+    color =
+        mix(
+            color,
+            reflection,
+            clamp(fresnel * 0.90, 0.02, 0.92)
+        );
+
+    vec3 sunDirection =
+        normalize(vec3(0.394, 0.359, -0.846));
+
+    float specular =
+        pow(
+            max(
+                dot(reflectedRay, sunDirection),
+                0.0
+            ),
+            270.0
+        );
+
+    color +=
+        vec3(1.0, 0.91, 0.74)
+        * specular * 0.65;
+
+    float currentHighlight =
+        max(rippleA * rippleB, 0.0)
+        * nearDetail
+        * 0.014;
+
+    color += vec3(currentHighlight);
+
+    return pow(
+        max(color, vec3(0.0)),
+        vec3(1.0 / 2.2)
+    );
+}
+

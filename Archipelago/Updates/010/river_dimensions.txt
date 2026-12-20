@@ -1,0 +1,134 @@
+
+                const float sourceHeight =
+                    std::max(
+                        heightAt(route.front()),
+                        0.0f
+                    );
+
+                const float endHeight =
+                    std::max(
+                        heightAt(route.back()),
+                        0.0f
+                    );
+
+                const float meanSlope =
+                    std::max(
+                        0.0f,
+                        (sourceHeight - endHeight)
+                        / std::max(totalLength, 1.0f)
+                    );
+
+                const float steepness =
+                    glm::smoothstep(
+                        0.008f,
+                        0.115f,
+                        meanSlope
+                    );
+
+                float maxCatchment = 1.0f;
+
+                for (const auto& p : route)
+                {
+                    const int cx = std::clamp(
+                        static_cast<int>(
+                            std::round((p.x + half) / cell)
+                        ),
+                        0, width - 1
+                    );
+
+                    const int cz = std::clamp(
+                        static_cast<int>(
+                            std::round((p.y + half) / cell)
+                        ),
+                        0, width - 1
+                    );
+
+                    maxCatchment = std::max(
+                        maxCatchment,
+                        accumulation[cz * width + cx]
+                    );
+                }
+
+                const float catchmentKm2 =
+                    maxCatchment * cell * cell
+                    / 1000000.0f;
+
+                const float drainageFactor =
+                    std::clamp(
+                        std::log2(1.0f + maxCatchment)
+                        / 10.0f,
+                        0.12f,
+                        1.0f
+                    );
+
+                const float dischargeIndex =
+                    std::clamp(
+                        waterAvailability
+                        * islandFactor
+                        * (0.48f + drainageFactor * 0.85f)
+                        * (0.82f + random01() * 0.36f),
+                        0.035f,
+                        1.65f
+                    );
+
+                const float hydraulicSize =
+                    std::sqrt(dischargeIndex);
+
+                float baseRadius =
+                    4.0f
+                    + hydraulicSize * 7.5f;
+
+                float endRadius =
+                    6.0f
+                    + hydraulicSize * 17.5f;
+
+                baseRadius *=
+                    1.0f - steepness * 0.26f;
+
+                endRadius *=
+                    1.0f - steepness * 0.19f;
+
+                float baseDepth =
+                    0.48f
+                    + hydraulicSize * 1.05f;
+
+                float endDepth =
+                    0.65f
+                    + hydraulicSize * 3.15f;
+
+                if (crossing)
+                {
+                    const float marineScale =
+                        islandFactor
+                        * (0.80f + random01() * 0.45f);
+
+                    baseRadius =
+                        13.0f + marineScale * 11.0f;
+
+                    endRadius =
+                        baseRadius
+                        * (0.83f + random01() * 0.34f);
+
+                    baseDepth =
+                        2.1f + marineScale * 2.35f;
+
+                    endDepth =
+                        baseDepth
+                        * (0.85f + random01() * 0.28f);
+                }
+
+                const float phase =
+                    random01() * 6.2831853f;
+
+                std::cout
+                    << "[HYDRAULICS]\n"
+                    << "Catchment estimate: "
+                    << catchmentKm2 << " km2\n"
+                    << "Discharge index: "
+                    << dischargeIndex << '\n'
+                    << "Average grade: "
+                    << meanSlope * 100.0f << " %\n"
+                    << "Channel depth: "
+                    << baseDepth << " - "
+                    << endDepth << " m\n";
+

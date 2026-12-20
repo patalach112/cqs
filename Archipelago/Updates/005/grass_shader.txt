@@ -1,0 +1,385 @@
+
+uniform sampler2D uMeadowTexture;
+uniform sampler2D uWildTexture;
+uniform sampler2D uDryTexture;
+
+uniform float uTemperature;
+uniform float uHumidity;
+uniform float uClimateVariation;
+uniform vec3 uClimateOffset;
+
+vec2 materialHash(vec2 p)
+{
+    return vec2(
+        hash21(p + vec2(17.23, 71.37)),
+        hash21(p + vec2(93.41, 23.17))
+    );
+}
+
+vec3 stochasticMaterial(
+    sampler2D material,
+    vec2 uv
+)
+{
+    vec2 dx = dFdx(uv);
+    vec2 dy = dFdy(uv);
+
+    vec2 grid = vec2(
+        uv.x - uv.y * 0.577350269,
+        uv.y * 1.154700538
+    );
+
+    vec2 cell = floor(grid);
+    vec2 f = fract(grid);
+
+    vec2 a;
+    vec2 b;
+    vec2 c;
+
+    vec3 weights;
+
+    if (f.x + f.y < 1.0)
+    {
+        a = cell;
+        b = cell + vec2(1.0, 0.0);
+        c = cell + vec2(0.0, 1.0);
+
+        weights = vec3(
+            1.0 - f.x - f.y,
+            f.x,
+            f.y
+        );
+    }
+    else
+    {
+        a = cell + vec2(1.0, 1.0);
+        b = cell + vec2(0.0, 1.0);
+        c = cell + vec2(1.0, 0.0);
+
+        weights = vec3(
+            f.x + f.y - 1.0,
+            1.0 - f.x,
+            1.0 - f.y
+        );
+    }
+
+    weights = max(weights, vec3(0.0));
+
+    weights = weights * weights;
+
+    weights /= max(
+        weights.x + weights.y + weights.z,
+        0.00001
+    );
+
+    vec3 sampleA = textureGrad(
+        material,
+        uv + materialHash(a),
+        dx,
+        dy
+    ).rgb;
+
+    vec3 sampleB = textureGrad(
+        material,
+        uv + materialHash(b),
+        dx,
+        dy
+    ).rgb;
+
+    vec3 sampleC = textureGrad(
+        material,
+        uv + materialHash(c),
+        dx,
+        dy
+    ).rgb;
+
+    return
+        sampleA * weights.x
+        + sampleB * weights.y
+        + sampleC * weights.z;
+}
+
+
+vec3 climateGround(
+    vec3 world,
+    vec3 normal,
+    float distanceToCamera,
+    float patches,
+    float soilNoise,
+    vec3 soil
+)
+{
+    vec2 p = world.xz;
+
+    vec2 climatePosition =
+        p * 0.0017
+        + uClimateOffset.xz;
+
+    float regionalMoisture =
+        fbm(climatePosition);
+
+    float localMoisture =
+        fbm(
+            p * 0.009
+            + uClimateOffset.xz * 0.37
+        );
+
+    float exposure = dot(
+        normal,
+        normalize(SUN)
+    );
+
+    float slope =
+        1.0 - clamp(
+            normal.y,
+            0.0,
+            1.0
+        );
+
+    float temperature =
+        uTemperature
+        - max(world.y, 0.0) * 0.0065
+        + (regionalMoisture - 0.5) * 4.0
+        + (exposure - 0.36) * 2.0;
+
+    float moisture = clamp(
+        uHumidity
+        + (regionalMoisture - 0.5)
+            * 0.66 * uClimateVariation
+        + (localMoisture - 0.5)
+            * 0.42
+        + (patches - 0.5) * 0.18
+        - slope * 0.35
+        - max(exposure - 0.36, 0.0) * 0.14,
+        0.0,
+        1.0
+    );
+
+    float cold =
+        1.0 - smoothstep(
+            0.0,
+            12.0,
+            temperature
+        );
+
+    float hot = smoothstep(
+        18.0,
+        34.0,
+        temperature
+    );
+
+    float lush = smoothstep(
+        0.40,
+        0.84,
+        moisture
+    );
+
+    float tropical =
+        hot * lush;
+
+    float dryness =
+        1.0 - smoothstep(
+            0.16,
+            0.58,
+            moisture
+        );
+
+    dryness = clamp(
+        dryness
+        + hot * (1.0 - moisture) * 0.22,
+        0.0,
+        1.0
+    );
+
+
+    vec2 grassUV =
+        p / 4.6;
+
+    vec3 meadow = stochasticMaterial(
+        uMeadowTexture,
+        grassUV
+    );
+
+    vec3 wildGrass = stochasticMaterial(
+        uWildTexture,
+        rotateMaterial(p) / 5.3
+    );
+
+    vec3 dryGrass = stochasticMaterial(
+        uDryTexture,
+        rotateMaterial(p * 0.83) / 4.1
+    );
+
+    float wildCoverage = clamp(
+        lush * 0.58
+        + tropical * 0.30
+        + (localMoisture - 0.5) * 0.60,
+        0.0,
+        1.0
+    );
+
+    vec3 grass = mix(
+        meadow,
+        wildGrass,
+        wildCoverage
+    );
+
+    grass = mix(
+        grass,
+        dryGrass,
+        dryness
+    );
+
+    vec3 temperateTint =
+        vec3(0.84, 1.08, 0.81);
+
+    vec3 coldTint =
+        vec3(0.79, 0.91, 0.87);
+
+    vec3 tropicalTint =
+        vec3(0.64, 1.09, 0.70);
+
+    vec3 dryTint =
+        vec3(1.12, 0.96, 0.71);
+
+    vec3 tint = mix(
+        temperateTint,
+        tropicalTint,
+        tropical
+    );
+
+    tint = mix(
+        tint,
+        dryTint,
+        dryness
+    );
+
+    tint = mix(
+        tint,
+        coldTint,
+        cold
+    );
+
+    grass *= tint;
+
+
+    float macroA =
+        fbm(
+            p * 0.0031
+            + uClimateOffset.xz
+        );
+
+    float macroB =
+        fbm(
+            p * 0.013
+            + uClimateOffset.xz * 0.71
+        );
+
+    float macroVariation =
+        macroA * 0.62
+        + macroB * 0.38;
+
+    vec3 meadowColor =
+        vec3(0.082, 0.165, 0.042);
+
+    vec3 wetColor =
+        vec3(0.036, 0.116, 0.039);
+
+    vec3 dryColor =
+        vec3(0.285, 0.208, 0.078);
+
+    vec3 coldColor =
+        vec3(0.105, 0.139, 0.078);
+
+    vec3 distantColor = mix(
+        meadowColor,
+        wetColor,
+        lush
+    );
+
+    distantColor = mix(
+        distantColor,
+        dryColor,
+        dryness
+    );
+
+    distantColor = mix(
+        distantColor,
+        coldColor,
+        cold
+    );
+
+    distantColor *=
+        0.68
+        + macroVariation * 0.68;
+
+    distantColor *= mix(
+        vec3(0.89, 0.96, 0.86),
+        vec3(1.11, 1.04, 0.97),
+        macroB
+    );
+
+    float distanceBlend = smoothstep(
+        25.0,
+        155.0,
+        distanceToCamera
+    );
+
+    grass = mix(
+        grass,
+        distantColor,
+        distanceBlend * 0.94
+    );
+
+    grass *=
+        0.89
+        + macroVariation * 0.24;
+
+    float sparseVegetation =
+        1.0 - smoothstep(
+            0.055,
+            0.24,
+            moisture
+        );
+
+    float frozenGround =
+        1.0 - smoothstep(
+            -12.0,
+            3.0,
+            temperature
+        );
+
+    float exposedSoil =
+        smoothstep(
+            0.55,
+            0.75,
+            soilNoise * 0.72
+            + macroB * 0.28
+        );
+
+    exposedSoil = clamp(
+        exposedSoil
+        + sparseVegetation * 0.89
+        + frozenGround * 0.62
+        + slope * 0.55,
+        0.0,
+        1.0
+    );
+
+    vec3 distantSoil =
+        vec3(0.139, 0.093, 0.054)
+        * (0.78 + macroVariation * 0.44);
+
+    soil = mix(
+        soil,
+        distantSoil,
+        distanceBlend * 0.88
+    );
+
+    return mix(
+        grass,
+        soil,
+        exposedSoil
+    );
+}
+

@@ -1,0 +1,9 @@
+
+            player.update(
+                camera,
+                terrain.surface(),
+                seed,
+                mouseCaptured &&
+                SDL_GetKeyboardFocus() == window
+            );
+

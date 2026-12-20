@@ -1,0 +1,79 @@
+
+            const auto oceanMask =
+                OceanConnectivity::generate(
+                    heightData,
+                    row,
+                    row,
+                    0.0f
+                );
+
+            if (oceanMaskTexture == 0)
+            {
+                glGenTextures(
+                    1,
+                    &oceanMaskTexture
+                );
+            }
+
+            glActiveTexture(GL_TEXTURE8);
+
+            glBindTexture(
+                GL_TEXTURE_2D,
+                oceanMaskTexture
+            );
+
+            GLint oldAlignment = 4;
+
+            glGetIntegerv(
+                GL_UNPACK_ALIGNMENT,
+                &oldAlignment
+            );
+
+            glPixelStorei(
+                GL_UNPACK_ALIGNMENT,
+                1
+            );
+
+            glTexImage2D(
+                GL_TEXTURE_2D,
+                0,
+                GL_R8,
+                row,
+                row,
+                0,
+                GL_RED,
+                GL_UNSIGNED_BYTE,
+                oceanMask.data()
+            );
+
+            glPixelStorei(
+                GL_UNPACK_ALIGNMENT,
+                oldAlignment
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_MIN_FILTER,
+                GL_LINEAR
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_MAG_FILTER,
+                GL_LINEAR
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_WRAP_S,
+                GL_CLAMP_TO_EDGE
+            );
+
+            glTexParameteri(
+                GL_TEXTURE_2D,
+                GL_TEXTURE_WRAP_T,
+                GL_CLAMP_TO_EDGE
+            );
+
+            glActiveTexture(GL_TEXTURE0);
+

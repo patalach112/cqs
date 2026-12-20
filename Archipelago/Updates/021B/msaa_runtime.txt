@@ -1,0 +1,33 @@
+
+        // PELAGOS MSAA RUNTIME VERIFICATION V1
+
+        GLint actualSamples = 0;
+        GLint sampleBuffers = 0;
+
+        glGetIntegerv(
+            GL_SAMPLES,
+            &actualSamples
+        );
+
+        glGetIntegerv(
+            GL_SAMPLE_BUFFERS,
+            &sampleBuffers
+        );
+
+        if (actualSamples > 1 && sampleBuffers > 0)
+        {
+            glEnable(GL_MULTISAMPLE);
+        }
+
+        std::cout
+            << "\n[ANTI-ALIASING SYSTEM V1]\n"
+            << "Multisample buffers: "
+            << sampleBuffers << '\n'
+            << "Actual samples: "
+            << actualSamples << '\n'
+            << "MSAA: "
+            << ((actualSamples > 1 && sampleBuffers > 0)
+                ? "ENABLED"
+                : "DISABLED")
+            << std::endl;
+

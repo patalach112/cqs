@@ -1,0 +1,121 @@
+
+vec3 distantGround(
+    vec2 p,
+    vec2 dx,
+    vec2 dy,
+    vec3 climateColor,
+    float macro,
+    float regional
+)
+{
+    vec2 offset =
+        uClimateOffset.xz;
+
+    vec2 distortion = vec2(
+        macro - 0.5,
+        regional - 0.5
+    ) * 8.0;
+
+    vec2 warped =
+        p + distortion;
+
+    vec3 grassA = terrainStochastic(
+        uMeadowTexture,
+        warped / 12.5,
+        dx / 12.5,
+        dy / 12.5
+    );
+
+    vec3 grassB = terrainStochastic(
+        uWildTexture,
+        rotateMaterial(p) / 26.0,
+        rotateMaterial(dx) / 26.0,
+        rotateMaterial(dy) / 26.0
+    );
+
+    vec3 dryGrass = textureGrad(
+        uDryTexture,
+        rotateMaterial(warped) / 16.5,
+        rotateMaterial(dx) / 16.5,
+        rotateMaterial(dy) / 16.5
+    ).rgb;
+
+    float patchNoise =
+        noise2(
+            p * 0.045
+            + offset * 0.37
+        );
+
+    float moisture = clamp(
+        uHumidity
+        + (regional - 0.5) * 0.57
+        + (macro - 0.5) * 0.34
+        + (patchNoise - 0.5) * 0.17,
+        0.0,
+        1.0
+    );
+
+    float dryWeight =
+        1.0 - smoothstep(
+            0.16,
+            0.56,
+            moisture
+        );
+
+    float wildWeight =
+        smoothstep(
+            0.29,
+            0.81,
+            moisture
+        );
+
+    vec3 material = mix(
+        grassA,
+        grassB,
+        wildWeight * 0.75
+    );
+
+    material = mix(
+        material,
+        dryGrass,
+        dryWeight * 0.82
+    );
+
+    vec3 tinted = material * mix(
+        vec3(0.86, 1.03, 0.85),
+        vec3(1.09, 0.96, 0.76),
+        dryWeight
+    );
+
+    float luminance = dot(
+        tinted,
+        vec3(0.2126, 0.7152, 0.0722)
+    );
+
+    float materialContrast =
+        clamp(
+            0.64 + luminance * 2.2,
+            0.65,
+            1.55
+        );
+
+    vec3 climateLayer =
+        climateColor * materialContrast;
+
+    vec3 result = mix(
+        tinted,
+        climateLayer,
+        0.48
+    );
+
+    float surfaceBreakup =
+        noise2(p * 0.19 + offset);
+
+    result *=
+        0.89
+        + patchNoise * 0.14
+        + surfaceBreakup * 0.08;
+
+    return result;
+}
+

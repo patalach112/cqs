@@ -1,0 +1,38 @@
+
+                bool crossing = false;
+
+                std::vector<glm::vec2> route;
+
+                if (river == 0 && requestCrossing)
+                {
+                    std::vector<std::uint8_t> coarseOcean(count);
+
+                    for (int i = 0; i < count; ++i)
+                    {
+                        coarseOcean[i] =
+                            oceanMask[originalIndex(i)];
+                    }
+
+                    route = CrossIslandChannel::find(
+                        elevation,
+                        coarseOcean,
+                        width,
+                        cell,
+                        half,
+                        seed
+                    );
+
+                    crossing = !route.empty();
+
+                    std::cout
+                        << "[CROSS CHANNEL] "
+                        << (
+                            crossing
+                            ? "Opposite coasts connected."
+                            : "No suitable lowland route."
+                        )
+                        << '\n';
+                }
+
+                if (!crossing)
+                {

@@ -1,0 +1,25 @@
+
+            worldShader.setFloat(
+                "uTemperature",
+                climate.temperature
+            );
+
+            worldShader.setFloat(
+                "uHumidity",
+                climate.humidity
+            );
+
+            worldShader.setFloat(
+                "uClimateVariation",
+                climate.variation
+            );
+
+            worldShader.setVec3(
+                "uClimateOffset",
+                glm::vec3(
+                    climate.offsetX,
+                    0.0f,
+                    climate.offsetZ
+                )
+            );
+

@@ -1,0 +1,10 @@
+build/
+build-debug/
+.vscode/
+.idea/
+Saves/
+Logs/
+*.exe
+*.dll
+*.o
+*.bak

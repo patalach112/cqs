@@ -1,0 +1,168 @@
+
+            if (!marineCenterline.empty())
+            {
+                auto finalGround = [&](glm::vec2 p)
+                {
+                    const float gx = std::clamp(
+                        (p.x + half) / step,
+                        0.0f,
+                        static_cast<float>(resolution) - 0.0001f
+                    );
+
+                    const float gz = std::clamp(
+                        (p.y + half) / step,
+                        0.0f,
+                        static_cast<float>(resolution) - 0.0001f
+                    );
+
+                    const int x = std::min(
+                        static_cast<int>(gx),
+                        resolution - 1
+                    );
+
+                    const int z = std::min(
+                        static_cast<int>(gz),
+                        resolution - 1
+                    );
+
+                    const float u = gx - x;
+                    const float v = gz - z;
+
+                    const int a = z * row + x;
+                    const int b = a + 1;
+                    const int c = a + row;
+                    const int d = c + 1;
+
+                    const float ha = terrain[a].position.y;
+                    const float hb = terrain[b].position.y;
+                    const float hc = terrain[c].position.y;
+                    const float hd = terrain[d].position.y;
+
+                    if (u + v <= 1.0f)
+                    {
+                        return ha
+                            + (hb - ha) * u
+                            + (hc - ha) * v;
+                    }
+
+                    return hd
+                        + (hc - hd) * (1.0f - u)
+                        + (hb - hd) * (1.0f - v);
+                };
+
+                float minimumCenterDepth = 100000.0f;
+                float maximumCenterDepth = 0.0f;
+                float minimumCorridorDepth = 100000.0f;
+
+                float depthSum = 0.0f;
+
+                std::size_t samples = 0;
+
+                glm::vec2 shallowestPoint(0.0f);
+
+                for (
+                    std::size_t i = 1;
+                    i < marineCenterline.size();
+                    ++i
+                )
+                {
+                    const glm::vec2 a = marineCenterline[i - 1];
+                    const glm::vec2 b = marineCenterline[i];
+
+                    const glm::vec2 segment = b - a;
+
+                    const float length = glm::length(segment);
+
+                    if (length < 0.001f)
+                        continue;
+
+                    const glm::vec2 side(
+                        -segment.y / length,
+                        segment.x / length
+                    );
+
+                    const int divisions =
+                        std::max(
+                            1,
+                            static_cast<int>(
+                                std::ceil(length / 2.0f)
+                            )
+                        );
+
+                    for (int k = 0; k <= divisions; ++k)
+                    {
+                        const float t =
+                            static_cast<float>(k)
+                            / static_cast<float>(divisions);
+
+                        const glm::vec2 center =
+                            glm::mix(a, b, t);
+
+                        const float centerDepth =
+                            std::max(
+                                -finalGround(center),
+                                0.0f
+                            );
+
+                        if (centerDepth < minimumCenterDepth)
+                        {
+                            minimumCenterDepth = centerDepth;
+                            shallowestPoint = center;
+                        }
+
+                        maximumCenterDepth = std::max(
+                            maximumCenterDepth,
+                            centerDepth
+                        );
+
+                        depthSum += centerDepth;
+                        ++samples;
+
+                        // Sample a 12 metre wide corridor.
+                        for (int offset = -6; offset <= 6; offset += 2)
+                        {
+                            const glm::vec2 testPoint =
+                                center
+                                + side * static_cast<float>(offset);
+
+                            const float depth =
+                                std::max(
+                                    -finalGround(testPoint),
+                                    0.0f
+                                );
+
+                            minimumCorridorDepth = std::min(
+                                minimumCorridorDepth,
+                                depth
+                            );
+                        }
+                    }
+                }
+
+                if (samples > 0)
+                {
+                    std::cout
+                        << "\n[NAVIGATION ANALYSIS]\n"
+                        << "Centerline samples: "
+                        << samples << '\n'
+                        << "Minimum center depth: "
+                        << minimumCenterDepth << " m\n"
+                        << "Average center depth: "
+                        << depthSum / samples << " m\n"
+                        << "Maximum center depth: "
+                        << maximumCenterDepth << " m\n"
+                        << "Minimum sampled 12m corridor depth: "
+                        << minimumCorridorDepth << " m\n"
+                        << "Shallowest center X: "
+                        << shallowestPoint.x
+                        << " Z: "
+                        << shallowestPoint.y << '\n'
+                        << "Indicative draft with 1.5m clearance: "
+                        << std::max(
+                            0.0f,
+                            minimumCorridorDepth - 1.5f
+                        )
+                        << " m\n";
+                }
+            }
+

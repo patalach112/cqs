@@ -1,0 +1,37 @@
+            // PELAGOS VEGETATION GEOMETRY GROUPS
+
+            constexpr GLsizei regularVertices = 108;
+            constexpr GLsizei shrubVertices = 5664;
+
+            const auto shrubBegin =
+                std::partition(
+                    visiblePlants.begin(),
+                    visiblePlants.end(),
+                    [](const MeadowInstance& plant)
+                    {
+                        return plant.appearance.x < 7.5f;
+                    }
+                );
+
+            const std::size_t regularCount =
+                static_cast<std::size_t>(
+                    shrubBegin - visiblePlants.begin()
+                );
+
+            const std::size_t shrubCount =
+                visiblePlants.size() - regularCount;
+
+            const std::size_t vegetationDrawCalls =
+                (regularCount > 0 ? 1u : 0u) +
+                (shrubCount > 0 ? 1u : 0u);
+
+            const std::size_t submittedTriangles =
+                regularCount *
+                static_cast<std::size_t>(
+                    regularVertices / 3
+                ) +
+                shrubCount *
+                static_cast<std::size_t>(
+                    shrubVertices / 3
+                );
+

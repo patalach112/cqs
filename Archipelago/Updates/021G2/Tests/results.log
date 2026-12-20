@@ -1,0 +1,19 @@
+[SHORELINE LOD 0]
+Stems: 5
+Leaves per stem: 7
+Vertices: 1800
+Submitted triangles: 600
+Geometry addressing: PASSED
+[SHORELINE LOD 1]
+Stems: 3
+Leaves per stem: 5
+Vertices: 396
+Submitted triangles: 132
+Geometry addressing: PASSED
+[SHORELINE LOD 2]
+Stems: 2
+Leaves per stem: 3
+Vertices: 84
+Submitted triangles: 28
+Geometry addressing: PASSED
+[SHORELINE GEOMETRY] ALL TESTS PASSED

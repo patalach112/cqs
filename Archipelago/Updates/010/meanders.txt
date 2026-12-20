@@ -1,0 +1,124 @@
+
+                const float meanderPhase =
+                    random01() * 6.2831853f;
+
+                const float meanderScale =
+                    0.65f + random01() * 0.70f;
+
+                if (route.size() > 8)
+                {
+                    const auto originalRoute = route;
+
+                    float travelled = 0.0f;
+
+                    for (
+                        std::size_t i = 1;
+                        i + 1 < route.size();
+                        ++i
+                    )
+                    {
+                        travelled += glm::length(
+                            originalRoute[i]
+                            - originalRoute[i - 1]
+                        );
+
+                        const glm::vec2 direction =
+                            originalRoute[i + 1]
+                            - originalRoute[i - 1];
+
+                        const float length =
+                            glm::length(direction);
+
+                        if (length < 0.01f)
+                            continue;
+
+                        const glm::vec2 sideways(
+                            -direction.y / length,
+                            direction.x / length
+                        );
+
+                        const float slope =
+                            std::abs(
+                                heightAt(originalRoute[i + 1])
+                                - heightAt(originalRoute[i - 1])
+                            ) / length;
+
+                        const float flatness =
+                            1.0f - glm::smoothstep(
+                                0.012f,
+                                0.13f,
+                                slope
+                            );
+
+                        const float t =
+                            static_cast<float>(i)
+                            / static_cast<float>(route.size() - 1);
+
+                        const float fade =
+                            glm::smoothstep(0.0f, 0.13f, t)
+                            * (
+                                1.0f
+                                - glm::smoothstep(
+                                    0.84f, 1.0f, t
+                                )
+                            );
+
+                        const float amplitude =
+                            (crossing ? 16.0f : 23.0f)
+                            * flatness
+                            * fade
+                            * meanderScale;
+
+                        const float wave =
+                            std::sin(
+                                travelled * 0.018f + meanderPhase
+                            )
+                            + 0.34f * std::sin(
+                                travelled * 0.036f
+                                + meanderPhase * 1.72f
+                            )
+                            + 0.18f * std::sin(
+                                travelled * 0.052f
+                                + meanderPhase * 0.51f
+                            );
+
+                        const auto candidate =
+                            originalRoute[i]
+                            + sideways * amplitude * wave;
+
+                        const float originalHeight =
+                            heightAt(originalRoute[i]);
+
+                        const float candidateHeight =
+                            heightAt(candidate);
+
+                        if (
+                            candidateHeight > 0.1f &&
+                            candidateHeight < originalHeight + 2.8f &&
+                            candidateHeight > originalHeight - 3.0f
+                        )
+                        {
+                            route[i] = candidate;
+                        }
+                    }
+
+                    for (int pass = 0; pass < 2; ++pass)
+                    {
+                        auto smooth = route;
+
+                        for (
+                            std::size_t i = 1;
+                            i + 1 < route.size();
+                            ++i
+                        )
+                        {
+                            smooth[i] =
+                                route[i] * 0.60f
+                                + route[i - 1] * 0.20f
+                                + route[i + 1] * 0.20f;
+                        }
+
+                        route.swap(smooth);
+                    }
+                }
+

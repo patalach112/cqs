@@ -1,0 +1,117 @@
+
+            // Climate and island hydrology model.
+
+            std::size_t landSamples = 0;
+
+            float maximumHeight = 0.0f;
+
+            for (const auto& vertex : terrain)
+            {
+                if (vertex.position.y > 0.0f)
+                {
+                    ++landSamples;
+
+                    maximumHeight = std::max(
+                        maximumHeight,
+                        vertex.position.y
+                    );
+                }
+            }
+
+            const float landAreaKm2 =
+                static_cast<float>(landSamples)
+                * step * step / 1000000.0f;
+
+            const float temperature =
+                climate.temperature;
+
+            const float heat =
+                glm::smoothstep(
+                    12.0f, 40.0f, temperature
+                );
+
+            const float freezing =
+                1.0f - glm::smoothstep(
+                    -15.0f, 2.0f, temperature
+                );
+
+            // Humidity is currently a proxy for rainfall.
+            const float evaporation =
+                0.34f * heat * (1.0f - humidity);
+
+            const float waterAvailability =
+                std::clamp(
+                    (0.10f + humidity * 1.08f - evaporation)
+                    * (1.0f - freezing * 0.32f),
+                    0.035f,
+                    1.1f
+                );
+
+            const float islandFactor =
+                std::clamp(
+                    std::sqrt(
+                        std::max(landAreaKm2, 0.01f)
+                        / 2.5f
+                    ),
+                    0.35f,
+                    1.65f
+                );
+
+            const float lowlandFactor =
+                1.0f - glm::smoothstep(
+                    30.0f, 220.0f, maximumHeight
+                );
+
+            const float probability =
+                std::clamp(
+                    (0.12f + waterAvailability * 0.87f)
+                    * (0.65f + islandFactor * 0.35f),
+                    0.035f,
+                    0.96f
+                );
+
+            const float crossProbability =
+                std::clamp(
+                    0.025f
+                    + lowlandFactor * 0.105f
+                    + islandFactor * 0.025f
+                    + humidity * 0.025f,
+                    0.025f,
+                    0.24f
+                );
+
+            const float crossRoll =
+                static_cast<float>(
+                    hash(seed ^ 0xD843A51Bu) >> 8
+                ) / 16777216.0f;
+
+            bool requestCrossing =
+                crossRoll < crossProbability;
+
+            const char* crossTest =
+                std::getenv("ARCH_CROSS");
+
+            if (crossTest != nullptr)
+            {
+                requestCrossing =
+                    std::atoi(crossTest) != 0;
+            }
+
+            std::cout
+                << "\n[HYDROCLIMATE V2]\n"
+                << "Island area: "
+                << landAreaKm2 << " km2\n"
+                << "Maximum elevation: "
+                << maximumHeight << " m\n"
+                << "Water availability: "
+                << waterAvailability << '\n'
+                << "Island size factor: "
+                << islandFactor << '\n'
+                << "Evaporation factor: "
+                << evaporation << '\n'
+                << "Freezing factor: "
+                << freezing << '\n'
+                << "Cross-channel chance: "
+                << crossProbability * 100.0f
+                << " %\n";
+

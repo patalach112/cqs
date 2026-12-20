@@ -1,0 +1,59 @@
+
+        std::cout
+            << "\n[PELAGOS] Loading terrain materials...\n";
+
+        Pelagos::Texture grassTexture;
+        Pelagos::Texture sandTexture;
+        Pelagos::Texture rockTexture;
+        Pelagos::Texture soilTexture;
+
+        const bool grassLoaded = grassTexture.load(
+            "Assets/Textures/Terrain/Grass.jpg",
+            true
+        );
+
+        const bool sandLoaded = sandTexture.load(
+            "Assets/Textures/Terrain/Sand.jpg",
+            true
+        );
+
+        const bool rockLoaded = rockTexture.load(
+            "Assets/Textures/Terrain/Rock.jpg",
+            true
+        );
+
+        const bool soilLoaded = soilTexture.load(
+            "Assets/Textures/Terrain/Soil.jpg",
+            true
+        );
+
+        if (
+            !grassLoaded ||
+            !sandLoaded ||
+            !rockLoaded ||
+            !soilLoaded
+        )
+        {
+            std::cerr
+                << "[PELAGOS] Terrain material loading failed.\n";
+
+            return 1;
+        }
+
+        worldShader.use();
+
+        worldShader.setInt("uGrassTexture", 1);
+        worldShader.setInt("uSandTexture", 2);
+        worldShader.setInt("uRockTexture", 3);
+        worldShader.setInt("uSoilTexture", 4);
+
+        grassTexture.bind(1);
+        sandTexture.bind(2);
+        rockTexture.bind(3);
+        soilTexture.bind(4);
+
+        glActiveTexture(GL_TEXTURE0);
+
+        std::cout
+            << "[PELAGOS] Terrain materials ready.\n\n";
+

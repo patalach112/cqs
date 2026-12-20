@@ -1,0 +1,10 @@
+
+            // Independent freshwater river probability.
+            const float probability =
+                std::clamp(
+                    (0.12f + waterAvailability * 0.87f)
+                    * (0.65f + islandFactor * 0.35f),
+                    0.035f,
+                    0.96f
+                );
+

@@ -1,0 +1,69 @@
+
+            // Local terrain features in world-space meters.
+            const float regionalDetail =
+                fbm(
+                    world * 0.0052f
+                    + offset * 1.73f,
+                    4
+                );
+
+            const float localDetail =
+                fbm(
+                    world * 0.019f
+                    + offset * 2.31f,
+                    3
+                );
+
+            const float groundDetail =
+                fbm(
+                    world * 0.051f
+                    + offset * 3.17f,
+                    2
+                );
+
+            float detailStrength = 1.0f;
+
+            switch (type)
+            {
+                case IslandType::Lowlands:
+                    detailStrength = 0.65f;
+                    break;
+
+                case IslandType::CoastalPlains:
+                    detailStrength = 0.38f;
+                    break;
+
+                case IslandType::RollingHills:
+                    detailStrength = 1.6f;
+                    break;
+
+                case IslandType::Highlands:
+                    detailStrength = 3.0f;
+                    break;
+
+                case IslandType::Mountainous:
+                    detailStrength = 3.8f;
+                    break;
+
+                case IslandType::Volcanic:
+                    detailStrength = 2.3f;
+                    break;
+            }
+
+            const float naturalDetail =
+                regionalDetail * 3.4f
+                + localDetail * 1.25f
+                + groundDetail * 0.36f;
+
+            const float detailMask =
+                glm::smoothstep(
+                    beachWidth,
+                    beachWidth + 60.0f,
+                    inland
+                );
+
+            relief +=
+                naturalDetail
+                * detailStrength
+                * detailMask;
+

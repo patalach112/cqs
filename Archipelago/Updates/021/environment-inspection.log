@@ -1,0 +1,670 @@
+========== VERSION ==========
+795:                    "ARCHIPELAGO | v0.0.3-dev.4"
+833:        << " PELAGOS ENGINE v0.0.3-dev.4\n"
+
+========== RENDERER INTEGRATION ==========
+89-            "Assets/Shaders/World.frag"
+90-        );
+91-
+92-        Archipelago::Terrain terrain;
+93-
+94:        Archipelago::GrassRenderer grassRenderer;
+95-
+96-        Archipelago::Terrain ocean;
+97-
+98-        std::uint32_t seed =
+99-            Archipelago::WorldSeed::initial();
+--
+486-                seed,
+487-                mouseCaptured &&
+488-                SDL_GetKeyboardFocus() == window
+489-            );
+490-
+491:            grassRenderer.update(
+492-                terrain.surface(),
+493-                seed,
+494-                climate.temperature,
+495-                climate.humidity,
+496-                camera.position
+497-            );
+498-
+499:            performance.beginFrame();
+500-
+501-            glViewport(0, 0, width, height);
+502-
+503-            glClearColor(
+504-                skyColor.r,
+--
+673-
+674-            performance.skyFinished();
+675-            // PELAGOS GRASS GROUND MATERIAL V2
+676-            worldShader.setInt(
+677-                "uGrassGroundEnabled",
+678:                grassRenderer.active() && !wireframe ? 1 : 0
+679-            );
+680-
+681:            terrain.drawVisible();
+682-
+683-            // PELAGOS PROCEDURAL VEGETATION V1
+684-            if (!wireframe)
+685-            {
+686-                glDisable(GL_CULL_FACE);
+687-
+688:                grassRenderer.draw(
+689-                    visibilityView,
+690-                    visibilityProjection,
+691-                    camera.position
+692-                );
+693-
+694-                worldShader.use();
+695-                glEnable(GL_CULL_FACE);
+696-            }
+697-
+698:            performance.terrainFinished();
+699-
+700-            glDisable(GL_CULL_FACE);
+701-
+702-
+703-            worldShader.setInt("uOcean", 1);
+704:            ocean.drawVisible();
+705-            performance.oceanFinished();
+706-
+707-            // Independent freshwater rendering.
+708-            worldShader.setInt("uOcean", 3);
+709-            terrain.drawRivers();
+
+========== TERRAIN SURFACE ==========
+#pragma once
+
+#include "Game/World/Physics/WaterSurface.hpp"
+
+#include <glm/glm.hpp>
+
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+namespace Archipelago
+{
+    class TerrainSurface
+    {
+    public:
+        template<typename VertexType>
+        void rebuild(
+            const std::vector<VertexType>& vertices,
+            int newResolution,
+            float newSize)
+        {
+            if (newResolution <= 0 || newSize <= 0.0f)
+            {
+                throw std::runtime_error(
+                    "Invalid terrain collision surface."
+                );
+            }
+
+            const int newRow = newResolution + 1;
+
+            const std::size_t expected =
+                static_cast<std::size_t>(newRow)
+                * newRow;
+
+            if (vertices.size() != expected)
+            {
+                throw std::runtime_error(
+                    "Terrain collision vertex mismatch."
+                );
+            }
+
+            resolution = newResolution;
+            size = newSize;
+            row = newRow;
+
+            half = size * 0.5f;
+            step = size / static_cast<float>(resolution);
+
+            heights.resize(vertices.size());
+
+            for (std::size_t i = 0;
+                 i < vertices.size();
+                 ++i)
+            {
+                heights[i] = vertices[i].position.y;
+            }
+
+            ++revision;
+
+            std::cout
+                << "\n[PLAYER TERRAIN SURFACE]\n"
+                << "Revision: " << revision << "\n"
+                << "Resolution: "
+                << resolution << " x "
+                << resolution << "\n"
+                << "Terrain samples: "
+                << heights.size() << "\n"
+                << "Cell spacing: "
+                << step << " m\n"
+                << "Collision memory: "
+                << heights.size() * sizeof(float)
+                    / (1024.0 * 1024.0)
+                << " MiB\n"
+                << "Triangle interpolation: ENABLED\n"
+                << "GPU readback: DISABLED\n";
+        }
+
+        bool valid() const
+        {
+            return resolution > 0 && !heights.empty();
+        }
+
+        std::uint64_t generation() const
+        {
+            return revision;
+        }
+
+        float halfSize() const
+        {
+            return half;
+        }
+
+        bool contains(
+            float x,
+            float z,
+            float margin = 0.0f) const
+        {
+            return valid()
+                && x >= -half + margin
+                && x <= half - margin
+                && z >= -half + margin
+                && z <= half - margin;
+        }
+
+        float heightAt(float x, float z) const
+        {
+            if (!valid())
+                return 0.0f;
+
+            const float gx = std::clamp(
+                (x + half) / step,
+                0.0f,
+                static_cast<float>(resolution)
+            );
+
+            const float gz = std::clamp(
+                (z + half) / step,
+                0.0f,
+                static_cast<float>(resolution)
+            );
+
+            const int ix = std::min(
+                static_cast<int>(gx),
+                resolution - 1
+            );
+
+            const int iz = std::min(
+                static_cast<int>(gz),
+                resolution - 1
+            );
+
+            const float u = gx - ix;
+            const float v = gz - iz;
+
+            const std::size_t i =
+                static_cast<std::size_t>(iz) * row + ix;
+
+            const float a = heights[i];
+            const float b = heights[i + 1];
+            const float c = heights[i + row];
+            const float d = heights[i + row + 1];
+
+            if (u + v <= 1.0f)
+            {
+                return a
+                    + (b - a) * u
+                    + (c - a) * v;
+            }
+
+            return d
+                + (c - d) * (1.0f - u)
+                + (b - d) * (1.0f - v);
+        }
+
+        glm::vec3 normalAt(float x, float z) const
+        {
+            constexpr float distance = 0.35f;
+
+            const float left =
+                heightAt(x - distance, z);
+
+            const float right =
+                heightAt(x + distance, z);
+
+            const float back =
+                heightAt(x, z - distance);
+
+            const float front =
+                heightAt(x, z + distance);
+
+            return glm::normalize(
+                glm::vec3(
+                    left - right,
+                    distance * 2.0f,
+                    back - front
+                )
+            );
+        }
+
+
+        template<typename RiverMeshType>
+        void rebuildWater(
+            const std::vector<std::uint8_t>& oceanMask,
+            const RiverMeshType& rivers,
+            int gridRow,
+            float cellSize)
+        {
+            water.rebuild(oceanMask, rivers, gridRow, cellSize);
+        }
+
+        WaterSurface::Sample waterAt(float x, float z) const
+        {
+            return water.sample(x, z, heightAt(x, z));
+        }
+
+    private:
+        std::vector<float> heights;
+
+        WaterSurface water;
+
+        int resolution = 0;
+        int row = 0;
+
+        float size = 0.0f;
+        float half = 0.0f;
+        float step = 1.0f;
+
+        std::uint64_t revision = 0;
+    };
+}
+
+========== SHADER API ==========
+#pragma once
+
+#include <GL/glew.h>
+
+#include <glm/glm.hpp>
+
+#include <string>
+
+namespace Pelagos
+{
+    class Shader
+    {
+    public:
+        Shader(
+            const std::string& vertexPath,
+            const std::string& fragmentPath
+        );
+
+        ~Shader();
+
+        Shader(const Shader&) = delete;
+        Shader& operator=(const Shader&) = delete;
+
+        void use() const;
+
+        void setMat4(
+            const char* name,
+            const glm::mat4& value
+        ) const;
+
+        void setVec3(
+            const char* name,
+            const glm::vec3& value
+        ) const;
+
+        void setFloat(
+            const char* name,
+            float value
+        ) const;
+
+        void setInt(
+            const char* name,
+            int value
+        ) const;
+
+    private:
+        GLuint program = 0;
+    };
+}
+
+========== FRUSTUM API ==========
+#pragma once
+
+#include <glm/glm.hpp>
+
+#include <array>
+#include <cmath>
+
+namespace Pelagos
+{
+    class Frustum
+    {
+    public:
+        struct Plane
+        {
+            glm::vec3 normal{0.0f};
+            glm::vec3 absoluteNormal{0.0f};
+            float distance = 0.0f;
+        };
+
+        void update(const glm::mat4& viewProjection)
+        {
+            const glm::vec4 row0(
+                viewProjection[0][0],
+                viewProjection[1][0],
+                viewProjection[2][0],
+                viewProjection[3][0]
+            );
+
+            const glm::vec4 row1(
+                viewProjection[0][1],
+                viewProjection[1][1],
+                viewProjection[2][1],
+                viewProjection[3][1]
+            );
+
+            const glm::vec4 row2(
+                viewProjection[0][2],
+                viewProjection[1][2],
+                viewProjection[2][2],
+                viewProjection[3][2]
+            );
+
+            const glm::vec4 row3(
+                viewProjection[0][3],
+                viewProjection[1][3],
+                viewProjection[2][3],
+                viewProjection[3][3]
+            );
+
+            valid = true;
+
+            setPlane(0, row3 + row0);
+            setPlane(1, row3 - row0);
+
+            setPlane(2, row3 + row1);
+            setPlane(3, row3 - row1);
+
+            setPlane(4, row3 + row2);
+            setPlane(5, row3 - row2);
+        }
+
+        bool intersectsBox(
+            const glm::vec3& center,
+            const glm::vec3& halfExtent,
+            float margin = 1.0f) const
+        {
+            if (!valid)
+                return true;
+
+            for (const Plane& plane : planes)
+            {
+                const float distance =
+                    glm::dot(plane.normal, center)
+                    + plane.distance;
+
+                const float radius =
+                    glm::dot(
+                        plane.absoluteNormal,
+                        halfExtent
+                    );
+
+                if (distance + radius < -margin)
+                    return false;
+            }
+
+            return true;
+        }
+
+        bool intersectsSphere(
+            const glm::vec3& center,
+            float radius) const
+        {
+            if (!valid)
+                return true;
+
+            for (const Plane& plane : planes)
+            {
+                const float distance =
+                    glm::dot(plane.normal, center)
+                    + plane.distance;
+
+                if (distance < -radius)
+                    return false;
+            }
+
+            return true;
+        }
+
+        bool isValid() const
+        {
+            return valid;
+        }
+
+    private:
+        void setPlane(
+            std::size_t index,
+            const glm::vec4& equation)
+        {
+            const glm::vec3 normal(equation);
+
+            const float length =
+                glm::length(normal);
+
+            if (!std::isfinite(length) ||
+                !std::isfinite(equation.w) ||
+                length < 0.0000001f)
+            {
+                valid = false;
+                return;
+            }
+
+            const float inverse = 1.0f / length;
+
+            planes[index].normal =
+                normal * inverse;
+
+            planes[index].absoluteNormal =
+                glm::abs(planes[index].normal);
+
+            planes[index].distance =
+                equation.w * inverse;
+        }
+
+        std::array<Plane, 6> planes{};
+
+        bool valid = false;
+    };
+}
+
+========== CLIMATE ==========
+#pragma once
+
+#include <algorithm>
+#include <cstdint>
+#include <iostream>
+
+namespace Archipelago
+{
+    struct Climate
+    {
+        float temperature = 18.0f;
+        float humidity = 0.65f;
+        float variation = 0.5f;
+        float offsetX = 0.0f;
+        float offsetZ = 0.0f;
+
+        static std::uint32_t hash(
+            std::uint32_t x
+        )
+        {
+            x ^= x >> 16;
+            x *= 0x7feb352du;
+            x ^= x >> 15;
+            x *= 0x846ca68bu;
+            x ^= x >> 16;
+
+            return x;
+        }
+
+        static float random01(
+            std::uint32_t x
+        )
+        {
+            return static_cast<float>(
+                hash(x) >> 8
+            ) / 16777216.0f;
+        }
+
+        static Climate generate(
+            std::uint32_t seed
+        )
+        {
+            Climate result;
+
+            const float latitude =
+                random01(seed ^ 0xC15A7A31u);
+
+            const float precipitation =
+                random01(seed ^ 0x82A391BCu);
+
+            result.temperature =
+                -8.0f + latitude * 43.0f;
+
+            result.humidity =
+                0.08f + precipitation * 0.89f;
+
+            result.variation =
+                0.65f
+                + random01(seed ^ 0x49AF351Du)
+                * 0.70f;
+
+            result.offsetX =
+                random01(seed ^ 0xAB1967CFu)
+                * 400.0f;
+
+            result.offsetZ =
+                random01(seed ^ 0x4D2819BCu)
+                * 400.0f;
+
+            return result;
+        }
+
+        float temperatureAtHeight(
+            float elevation
+        ) const
+        {
+            return temperature
+                - std::max(elevation, 0.0f)
+                * 0.0065f;
+        }
+
+        const char* profile() const
+        {
+            if (temperature < 2.0f)
+                return "TUNDRA";
+
+            if (humidity < 0.18f)
+                return "ARID";
+
+            if (temperature < 12.0f)
+                return "COLD MEADOW";
+
+            if (
+                temperature > 24.0f
+                && humidity > 0.70f
+            )
+                return "TROPICAL";
+
+            if (
+                temperature > 22.0f
+                && humidity < 0.42f
+            )
+                return "SAVANNA";
+
+            if (humidity > 0.72f)
+                return "WET MEADOW";
+
+            if (humidity < 0.42f)
+                return "DRY GRASSLAND";
+
+            return "TEMPERATE MEADOW";
+        }
+
+        void print() const
+        {
+            std::cout
+                << "\n========== CLIMATE ==========\n"
+                << "Profile: " << profile() << '\n'
+                << "Temperature: "
+                << temperature << " C\n"
+                << "Humidity: "
+                << humidity * 100.0f << " %\n"
+                << "Variation: "
+                << variation << '\n'
+                << "=============================\n";
+        }
+    };
+}
+
+========== GRASS PERFORMANCE ==========
+Active instance data: 5.60088 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.6569 ms
+--
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 25
+LOD2 chunks: 66
+Rejected nonempty chunks: 212
+Submitted instances: 39517
+Submitted blades: 859605
+Draw calls: 101
+Active instance data: 5.6012 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.6569 ms
+--
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 9
+LOD1 chunks: 26
+LOD2 chunks: 69
+Rejected nonempty chunks: 209
+Submitted instances: 40523
+Submitted blades: 822555
+Draw calls: 104
+Active instance data: 5.59836 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.6569 ms
+--
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 27
+LOD2 chunks: 71
+Rejected nonempty chunks: 205
+Submitted instances: 41975
+Submitted blades: 888275
+Draw calls: 108
+Active instance data: 5.5979 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.6569 ms
+
+========== INSPECTION COMPLETE ==========

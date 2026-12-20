@@ -1,0 +1,651 @@
+#include "Engine/Resources/Texture.hpp"
+#include <GL/glew.h>
+
+#include <SDL3/SDL.h>
+
+#include <glm/glm.hpp>
+
+#include "Engine/Renderer/Camera.hpp"
+#include "Engine/Renderer/Shader.hpp"
+#include "Game/World/Terrain.hpp"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <iostream>
+#include <stdexcept>
+
+namespace
+{
+    constexpr int WINDOW_WIDTH = 1280;
+    constexpr int WINDOW_HEIGHT = 720;
+
+    using Clock = std::chrono::steady_clock;
+
+    int runGame(SDL_Window* window)
+    {
+        Pelagos::Camera camera;
+
+        Pelagos::Shader worldShader(
+            "Assets/Shaders/World.vert",
+            "Assets/Shaders/World.frag"
+        );
+
+        Archipelago::Terrain terrain;
+        Archipelago::Terrain ocean;
+
+        std::uint32_t seed = 84729513u;
+
+        std::cout
+            << "\n[PELAGOS] Loading terrain materials...\n";
+
+        Pelagos::Texture grassTexture;
+        Pelagos::Texture sandTexture;
+        Pelagos::Texture rockTexture;
+        Pelagos::Texture soilTexture;
+
+        const bool grassLoaded = grassTexture.load(
+            "Assets/Textures/Terrain/Grass.jpg",
+            true
+        );
+
+        const bool sandLoaded = sandTexture.load(
+            "Assets/Textures/Terrain/Sand.jpg",
+            true
+        );
+
+        const bool rockLoaded = rockTexture.load(
+            "Assets/Textures/Terrain/Rock.jpg",
+            true
+        );
+
+        const bool soilLoaded = soilTexture.load(
+            "Assets/Textures/Terrain/Soil.jpg",
+            true
+        );
+
+        if (
+            !grassLoaded ||
+            !sandLoaded ||
+            !rockLoaded ||
+            !soilLoaded
+        )
+        {
+            std::cerr
+                << "[PELAGOS] Terrain material loading failed.\n";
+
+            return 1;
+        }
+
+        worldShader.use();
+
+        worldShader.setInt("uGrassTexture", 1);
+        worldShader.setInt("uSandTexture", 2);
+        worldShader.setInt("uRockTexture", 3);
+        worldShader.setInt("uSoilTexture", 4);
+
+        grassTexture.bind(1);
+        sandTexture.bind(2);
+        rockTexture.bind(3);
+        soilTexture.bind(4);
+
+        glActiveTexture(GL_TEXTURE0);
+
+        std::cout
+            << "[PELAGOS] Terrain materials ready.\n\n";
+
+
+        std::cout
+            << "[World] Generating island...\n";
+
+        terrain.generate(
+            768,
+            2560.0f,
+            seed
+        );
+
+        ocean.generate(
+            512,
+            6400.0f,
+            seed,
+            true
+        );
+
+        std::cout
+            << "[World] Seed: "
+            << seed << '\n';
+
+        std::cout
+            << "[World] Terrain triangles: "
+            << terrain.triangleCount()
+            << '\n';
+
+        std::cout
+            << "[World] Ocean triangles: "
+            << ocean.triangleCount()
+            << '\n';
+
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LESS);
+
+        glDisable(GL_CULL_FACE);
+
+        bool running = true;
+        bool fpsLimit = true;
+        GLuint skyVAO = 0;
+        glGenVertexArrays(1, &skyVAO);
+        bool wireframe = false;
+        bool fullscreen = false;
+        bool mouseCaptured = true;
+
+        bool vsync =
+            SDL_GL_SetSwapInterval(1);
+
+        SDL_SetWindowRelativeMouseMode(
+            window,
+            true
+        );
+
+        const glm::vec3 skyColor(
+            0.52f,
+            0.72f,
+            0.91f
+        );
+
+        auto previous = Clock::now();
+        const auto start = previous;
+
+        float fpsTimer = 0.0f;
+        int frameCounter = 0;
+
+        std::cout
+            << "[Engine] Starting main loop.\n";
+
+        while (running)
+        {
+            const auto now = Clock::now();
+
+            const float rawDelta =
+                std::chrono::duration<float>(
+                    now - previous
+                ).count();
+
+            previous = now;
+
+            const float deltaTime =
+                std::min(rawDelta, 0.1f);
+
+            const float elapsedTime =
+                std::chrono::duration<float>(
+                    now - start
+                ).count();
+
+            SDL_Event event{};
+
+            while (SDL_PollEvent(&event))
+            {
+                if (event.type ==
+                    SDL_EVENT_QUIT)
+                {
+                    running = false;
+                }
+
+                if (event.type ==
+                    SDL_EVENT_MOUSE_MOTION
+                    && mouseCaptured)
+                {
+                    camera.rotate(
+                        event.motion.xrel,
+                        event.motion.yrel
+                    );
+                }
+
+                if (event.type ==
+                    SDL_EVENT_KEY_DOWN
+                    && !event.key.repeat)
+                {
+                    switch (event.key.scancode)
+                    {
+                        case SDL_SCANCODE_ESCAPE:
+                            running = false;
+                            break;
+
+                        case SDL_SCANCODE_F1:
+                            wireframe = !wireframe;
+                            break;
+
+                        case SDL_SCANCODE_F2:
+                            camera =
+                                Pelagos::Camera{};
+                            break;
+
+                        case SDL_SCANCODE_F5:
+                            ++seed;
+
+                            terrain.generate(
+                                768,
+                                2560.0f,
+                                seed
+                            );
+
+                            std::cout
+                                << "[World] New seed: "
+                                << seed << '\n';
+
+                            break;
+
+                        case SDL_SCANCODE_F6:
+                            fpsLimit = !fpsLimit;
+                            std::cout
+                                << "[Engine] FPS limit: "
+                                << (fpsLimit ? "144" : "OFF")
+                                << std::endl;
+                            break;
+
+                        case SDL_SCANCODE_F11:
+                            fullscreen =
+                                !fullscreen;
+
+                            SDL_SetWindowFullscreen(
+                                window,
+                                fullscreen
+                            );
+
+                            break;
+
+                        case SDL_SCANCODE_V:
+                        {
+                            const bool desired =
+                                !vsync;
+
+                            if (
+                                SDL_GL_SetSwapInterval(
+                                    desired ? 1 : 0
+                                )
+                            )
+                            {
+                                vsync = desired;
+                            }
+
+                            break;
+                        }
+
+                        case SDL_SCANCODE_TAB:
+                            mouseCaptured =
+                                !mouseCaptured;
+
+                            SDL_SetWindowRelativeMouseMode(
+                                window,
+                                mouseCaptured
+                            );
+
+                            break;
+
+                        default:
+                            break;
+                    }
+                }
+            }
+
+            if (!running)
+            {
+                break;
+            }
+
+            const bool* keys =
+                SDL_GetKeyboardState(nullptr);
+
+            float speed = 42.0f;
+
+            if (keys[SDL_SCANCODE_LSHIFT])
+            {
+                speed = 140.0f;
+            }
+
+            if (keys[SDL_SCANCODE_LALT])
+            {
+                speed = 8.0f;
+            }
+
+            glm::vec3 movement(0.0f);
+
+            if (keys[SDL_SCANCODE_W])
+                movement += camera.forward();
+
+            if (keys[SDL_SCANCODE_S])
+                movement -= camera.forward();
+
+            if (keys[SDL_SCANCODE_A])
+                movement -= camera.right();
+
+            if (keys[SDL_SCANCODE_D])
+                movement += camera.right();
+
+            if (keys[SDL_SCANCODE_SPACE])
+                movement.y += 1.0f;
+
+            if (keys[SDL_SCANCODE_LCTRL])
+                movement.y -= 1.0f;
+
+            if (glm::length(movement) > 0.0001f)
+            {
+                camera.position +=
+                    glm::normalize(movement)
+                    * speed
+                    * deltaTime;
+            }
+
+            int width = 0;
+            int height = 0;
+
+            SDL_GetWindowSizeInPixels(
+                window,
+                &width,
+                &height
+            );
+
+            if (width <= 0 || height <= 0)
+            {
+                SDL_Delay(20);
+                continue;
+            }
+
+            glViewport(0, 0, width, height);
+
+            glClearColor(
+                skyColor.r,
+                skyColor.g,
+                skyColor.b,
+                1.0f
+            );
+
+            glClear(
+                GL_COLOR_BUFFER_BIT
+                | GL_DEPTH_BUFFER_BIT
+            );
+
+            glPolygonMode(
+                GL_FRONT_AND_BACK,
+                wireframe ? GL_LINE : GL_FILL
+            );
+
+            const float aspect =
+                static_cast<float>(width)
+                / static_cast<float>(height);
+
+            worldShader.use();
+
+            worldShader.setMat4(
+                "uView",
+                camera.view()
+            );
+
+            worldShader.setMat4(
+                "uProjection",
+                camera.projection(aspect)
+            );
+
+            worldShader.setVec3(
+                "uCameraPosition",
+                camera.position
+            );
+
+            worldShader.setVec3(
+                "uSkyColor",
+                skyColor
+            );
+
+            worldShader.setFloat(
+                "uTime",
+                elapsedTime
+            );
+
+            worldShader.setInt("uHeightMap", 0);
+
+            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+            glDepthMask(GL_FALSE);
+            glDisable(GL_DEPTH_TEST);
+
+            worldShader.setInt("uOcean", 2);
+            glBindVertexArray(skyVAO);
+            glDrawArrays(GL_TRIANGLES, 0, 3);
+            glBindVertexArray(0);
+
+            glEnable(GL_DEPTH_TEST);
+            glDepthMask(GL_TRUE);
+
+            glPolygonMode(
+                GL_FRONT_AND_BACK,
+                wireframe ? GL_LINE : GL_FILL
+            );
+
+            worldShader.setInt("uOcean", 0);
+            terrain.draw();
+
+            worldShader.setInt("uOcean", 1);
+            ocean.draw();
+
+            SDL_GL_SwapWindow(window);
+
+            const bool focused =
+                (SDL_GetWindowFlags(window)
+                & SDL_WINDOW_INPUT_FOCUS) != 0;
+
+            const double targetFPS =
+                !focused ? 30.0 :
+                (fpsLimit ? 144.0 : 0.0);
+
+            if (targetFPS > 0.0)
+            {
+                const double frameSeconds =
+                    std::chrono::duration<double>(
+                        Clock::now() - now
+                    ).count();
+
+                const double remaining =
+                    (1.0 / targetFPS) - frameSeconds;
+
+                if (remaining > 0.0)
+                {
+                    SDL_DelayNS(
+                        static_cast<Uint64>(
+                            remaining * 1000000000.0
+                        )
+                    );
+                }
+            }
+
+            ++frameCounter;
+            fpsTimer += rawDelta;
+
+            if (fpsTimer >= 0.5f)
+            {
+                const float fps =
+                    static_cast<float>(
+                        frameCounter
+                    ) / fpsTimer;
+
+                char title[512]{};
+
+                std::snprintf(
+                    title,
+                    sizeof(title),
+
+                    "ARCHIPELAGO | v0.0.2-dev.3"
+                    " | %.0f FPS | %.2f ms"
+                    " | Seed: %u"
+                    " | XYZ: %.1f %.1f %.1f"
+                    " | VSync: %s",
+
+                    fps,
+                    1000.0f / std::max(fps, 0.01f),
+
+                    static_cast<unsigned>(seed),
+
+                    camera.position.x,
+                    camera.position.y,
+                    camera.position.z,
+
+                    vsync ? "ON" : "OFF"
+                );
+
+                SDL_SetWindowTitle(
+                    window,
+                    title
+                );
+
+                frameCounter = 0;
+                fpsTimer = 0.0f;
+            }
+        }
+
+        glDeleteVertexArrays(1, &skyVAO);
+        return 0;
+    }
+}
+
+int main()
+{
+    std::cout
+        << "====================================\n"
+        << " ARCHIPELAGO\n"
+        << " PELAGOS ENGINE v0.0.2-dev.3\n"
+        << " SINGLEPLAYER DEVELOPMENT BUILD\n"
+        << "====================================\n";
+
+    if (!SDL_Init(SDL_INIT_VIDEO))
+    {
+        std::cerr
+            << "[SDL] "
+            << SDL_GetError()
+            << '\n';
+
+        return 1;
+    }
+
+    SDL_GL_SetAttribute(
+        SDL_GL_CONTEXT_MAJOR_VERSION,
+        4
+    );
+
+    SDL_GL_SetAttribute(
+        SDL_GL_CONTEXT_MINOR_VERSION,
+        5
+    );
+
+    SDL_GL_SetAttribute(
+        SDL_GL_CONTEXT_PROFILE_MASK,
+        SDL_GL_CONTEXT_PROFILE_CORE
+    );
+
+    SDL_GL_SetAttribute(
+        SDL_GL_DOUBLEBUFFER,
+        1
+    );
+
+    SDL_GL_SetAttribute(
+        SDL_GL_DEPTH_SIZE,
+        24
+    );
+
+    SDL_Window* window =
+        SDL_CreateWindow(
+            "ARCHIPELAGO - Loading...",
+            WINDOW_WIDTH,
+            WINDOW_HEIGHT,
+            SDL_WINDOW_OPENGL
+                | SDL_WINDOW_RESIZABLE
+                | SDL_WINDOW_HIGH_PIXEL_DENSITY
+        );
+
+    if (!window)
+    {
+        std::cerr
+            << "[Window] "
+            << SDL_GetError()
+            << '\n';
+
+        SDL_Quit();
+        return 1;
+    }
+
+    SDL_GLContext context =
+        SDL_GL_CreateContext(window);
+
+    if (!context)
+    {
+        std::cerr
+            << "[OpenGL] "
+            << SDL_GetError()
+            << '\n';
+
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+
+        return 1;
+    }
+
+    glewExperimental = GL_TRUE;
+
+    const GLenum glewResult = glewInit();
+
+    if (glewResult != GLEW_OK)
+    {
+        std::cerr
+            << "[GLEW] "
+            << glewGetErrorString(glewResult)
+            << '\n';
+
+        SDL_GL_DestroyContext(context);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+
+        return 1;
+    }
+
+    glGetError();
+
+    std::cout
+        << "[GPU] "
+        << glGetString(GL_RENDERER)
+        << '\n';
+
+    std::cout
+        << "[OpenGL] "
+        << glGetString(GL_VERSION)
+        << '\n';
+
+    std::cout
+        << "[GLSL] "
+        << glGetString(
+            GL_SHADING_LANGUAGE_VERSION
+        )
+        << '\n';
+
+    int exitCode = 0;
+
+    try
+    {
+        exitCode = runGame(window);
+    }
+    catch (const std::exception& error)
+    {
+        std::cerr
+            << "[FATAL] "
+            << error.what()
+            << '\n';
+
+        exitCode = 1;
+    }
+
+    SDL_GL_DestroyContext(context);
+    SDL_DestroyWindow(window);
+
+    SDL_Quit();
+
+    std::cout
+        << "[Engine] Shutdown complete.\n";
+
+    return exitCode;
+}

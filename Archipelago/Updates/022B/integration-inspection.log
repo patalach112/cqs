@@ -1,0 +1,141 @@
+67-            << std::endl;
+68-
+69-
+70-        Pelagos::Frustum cameraFrustum;
+71-
+72:        glm::mat4 visibilityView(1.0f);
+73:        glm::mat4 visibilityProjection(1.0f);
+74-
+75-        bool frustumCulling = true;
+76-        bool previousCullingKey = false;
+77-
+78-        bool geometryLOD = true;
+--
+304-
+305-        glDisable(GL_CULL_FACE);
+306-
+307-        bool running = true;
+308-        bool fpsLimit = true;
+309:        GLuint skyVAO = 0;
+310:        glGenVertexArrays(1, &skyVAO);
+311-        bool wireframe = false;
+312-        bool fullscreen = false;
+313-        bool mouseCaptured = true;
+314-
+315-        bool vsync =
+--
+725-                / static_cast<float>(height);
+726-
+727-            worldShader.use();
+728-
+729-            worldShader.setMat4(
+730:                "uView",
+731:                (visibilityView = camera.view())
+732-            );
+733-
+734-            worldShader.setMat4(
+735:                "uProjection",
+736:                (visibilityProjection = camera.projection(aspect))
+737-            );
+738-
+739-            worldShader.setVec3(
+740-                "uCameraPosition",
+741-                camera.position
+--
+782-            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+783-            glDepthMask(GL_FALSE);
+784-            glDisable(GL_DEPTH_TEST);
+785-
+786-            worldShader.setInt("uOcean", 2);
+787:            glBindVertexArray(skyVAO);
+788-            glDrawArrays(GL_TRIANGLES, 0, 3);
+789-            glBindVertexArray(0);
+790-
+791-            glEnable(GL_DEPTH_TEST);
+792-            glDepthMask(GL_TRUE);
+--
+823-            }
+824-
+825-            previousCullingKey = cullingKey;
+826-
+827-            cameraFrustum.update(
+828:                visibilityProjection * visibilityView
+829-            );
+830-
+831-
+832-            const bool lodKey =
+833-                SDL_GetKeyboardState(nullptr)[SDL_SCANCODE_F7];
+--
+852-            glGetIntegerv(GL_VIEWPORT, lodViewport);
+853-
+854-            const float lodProjectionScale =
+855-                0.5f
+856-                * static_cast<float>(lodViewport[3])
+857:                * std::abs(visibilityProjection[1][1]);
+858-
+859-            terrain.prepareVisibility(
+860-                cameraFrustum,
+861-                frustumCulling,
+862-                false,
+--
+886-
+887-            // PELAGOS GEOLOGICAL ENVIRONMENT V1
+888-            if (!wireframe)
+889-            {
+890-                stoneRenderer.draw(
+891:                    visibilityView,
+892:                    visibilityProjection,
+893-                    camera.position,
+894-                    cameraFrustum
+895-                );
+896-                performance.geologyFinished();
+897-
+--
+903-            if (!wireframe)
+904-            {
+905-                glDisable(GL_CULL_FACE);
+906-
+907-                grassRenderer.draw(
+908:                    visibilityView,
+909:                    visibilityProjection,
+910-                    camera.position
+911-                );
+912-                performance.grassFinished();
+913-
+914-
+915-                // PELAGOS LIVING MEADOWS V1
+916-                glDisable(GL_CULL_FACE);
+917-
+918-                meadowRenderer.draw(
+919:                    visibilityView,
+920:                    visibilityProjection,
+921-                    camera.position,
+922-                    cameraFrustum
+923-                );
+924-
+925-                worldShader.use();
+--
+931-            if (!wireframe)
+932-            {
+933-                glDisable(GL_CULL_FACE);
+934-
+935-                shorelineRenderer.draw(
+936:                    visibilityView,
+937:                    visibilityProjection,
+938-                    camera.position,
+939-                    cameraFrustum);
+940-
+941-                worldShader.use();
+942-                glEnable(GL_CULL_FACE);
+--
+1072-                frameCounter = 0;
+1073-                fpsTimer = 0.0f;
+1074-            }
+1075-        }
+1076-
+1077:        glDeleteVertexArrays(1, &skyVAO);
+1078-        return 0;
+1079-    }
+1080-}
+1081-
+1082-int main()

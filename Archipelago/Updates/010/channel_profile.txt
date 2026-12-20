@@ -1,0 +1,103 @@
+
+                    const float variation =
+                        1.0f
+                        + 0.12f * std::sin(
+                            point.distance * 0.021f + phase
+                        )
+                        + 0.075f * std::sin(
+                            point.distance * 0.048f
+                            + phase * 0.72f
+                        )
+                        + 0.045f * std::sin(
+                            point.distance * 0.097f
+                            + phase * 2.1f
+                        );
+
+                    const float development =
+                        std::pow(t, 0.72f);
+
+                    point.radius =
+                        glm::mix(
+                            baseRadius,
+                            endRadius,
+                            development
+                        ) * variation;
+
+                    const float localDepthVariation =
+                        1.0f
+                        + 0.12f * std::sin(
+                            point.distance * 0.041f + phase
+                        )
+                        + 0.07f * std::sin(
+                            point.distance * 0.083f
+                        );
+
+                    point.depth =
+                        glm::mix(
+                            baseDepth,
+                            endDepth,
+                            development
+                        ) * localDepthVariation;
+
+                    if (crossing)
+                    {
+                        const float entrance =
+                            1.0f - glm::smoothstep(
+                                0.0f, 0.16f, t
+                            );
+
+                        const float exit =
+                            glm::smoothstep(
+                                0.84f, 1.0f, t
+                            );
+
+                        const float mouth =
+                            std::max(entrance, exit);
+
+                        point.level =
+                            -0.015f - mouth * 0.045f;
+
+                        point.radius *=
+                            1.0f + mouth * 0.28f;
+
+                        point.depth *=
+                            1.0f + mouth * 0.15f;
+                    }
+
+                    if (terminal)
+                    {
+                        const float pool =
+                            glm::smoothstep(
+                                0.81f,
+                                0.98f,
+                                t
+                            );
+
+                        const float basinSize =
+                            4.0f
+                            + hydraulicSize * 13.0f;
+
+                        point.radius +=
+                            pool * basinSize
+                            * (
+                                0.86f
+                                + 0.14f * std::sin(
+                                    point.distance * 0.082f
+                                    + phase
+                                )
+                            );
+
+                        point.depth +=
+                            pool * hydraulicSize * 1.55f;
+                    }
+
+                    point.radius = std::max(
+                        point.radius,
+                        step * 1.55f
+                    );
+
+                    point.depth = std::max(
+                        point.depth,
+                        0.38f
+                    );
+

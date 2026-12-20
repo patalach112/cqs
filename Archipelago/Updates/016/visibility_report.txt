@@ -1,0 +1,23 @@
+
+            out << "Geometry LOD: "
+                << (adaptiveLOD ? "ON" : "OFF")
+                << "\n"
+                << "LOD0 chunks: "
+                << fullDetailChunks << "\n"
+                << "LOD1 chunks: "
+                << reducedDetailChunks << "\n"
+                << "Triangles skipped by frustum: "
+                << culledIndices / 3u << "\n"
+                << "Triangles saved by LOD: "
+                << lodSavedIndices / 3u << "\n"
+                << "Triangle accounting: "
+                << (
+                    visibleIndices
+                    + culledIndices
+                    + lodSavedIndices
+                    == totalIndices
+                    ? "PASSED"
+                    : "FAILED"
+                )
+                << "\n";
+

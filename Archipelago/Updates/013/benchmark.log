@@ -1,0 +1,4441 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.2-dev.8A
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 1.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 2261928354
+
+========== CLIMATE ==========
+Profile: ARID
+Temperature: 5.30024 C
+Humidity: 16.5597 %
+Variation: 1.2477
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 2261928354
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 432943
+Isolated low samples: 25
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.20746 km2
+Maximum elevation: 35.5548 m
+Water availability: 0.278844
+Island size factor: 1.13269
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 44.7237 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 17.8685 %
+Required chance: 44.7237 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2261928354
+River probability: 37.9434 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 60.2394 - 63.1048 m
+Nominal depth: 10.018 - 9.93085 m
+Profile roll: 35.6093 %
+[HYDRAULICS]
+Catchment estimate: 0.080028 km2
+Discharge index: 0.33495
+Average grade: 0 %
+Channel depth: 10.018 - 9.93085 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1581.37 m
+Source X: -831.155 Y: -0.06 Z: -697.355
+End X: -684.113 Y: -0.06 Z: 810
+Width: 71.8249 - 72.3045 m
+
+[HYDROLOGY]
+Ocean connected samples: 437426
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4483
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 949
+Minimum center depth: 8.96666 m
+Average center depth: 10.6306 m
+Maximum center depth: 32.0535 m
+Minimum sampled 12m corridor depth: 8.96666 m
+Shallowest center X: -688.279 Z: 486
+Indicative draft with 1.5m clearance: 7.46666 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.638 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2261928354
+Type: ROLLING HILLS
+Highest point: 35.5548 m
+Lowest point: -38 m
+Land area: 3.11668e+06 m2
+Buildable estimate: 80.3106 %
+CPU generation: 364.388 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.99298 km2
+Largest continuous square: 558 x 558 m
+Square area: 311364 m2
+Center X: -256.5 Z: 526.5
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] Seed: 2261928354
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+
+[PERFORMANCE MONITOR] ENABLED
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2261928354
+Frame samples: 126
+Average FPS: 41.97
+1% Low FPS: 20.90
+Average frame: 23.83 ms
+Fastest frame: 14.59 ms
+Slowest frame: 54.47 ms
+
+[CPU / PRESENTATION]
+Render submission: 8.59 ms
+Swap window: 0.17 ms
+
+[GPU RENDERING]
+GPU samples: 125
+Sky: 0.11 ms  (3.68%)
+Terrain: 2.35 ms  (80.03%)
+Ocean: 0.48 ms  (16.27%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 2.94 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 53
+Frames above 50.00 ms: 1
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2261928354
+Frame samples: 90
+Average FPS: 29.72
+1% Low FPS: 29.11
+Average frame: 33.65 ms
+Fastest frame: 33.24 ms
+Slowest frame: 34.35 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.11 ms  (3.81%)
+Terrain: 2.32 ms  (79.76%)
+Ocean: 0.48 ms  (16.40%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 2.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2261928354
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 28.76
+Average frame: 33.61 ms
+Fastest frame: 32.39 ms
+Slowest frame: 34.77 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.24 ms
+Swap window: 0.11 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.11 ms  (3.80%)
+Terrain: 2.32 ms  (79.76%)
+Ocean: 0.48 ms  (16.41%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 2.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 84
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2261928354
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 29.12
+Average frame: 33.61 ms
+Fastest frame: 33.01 ms
+Slowest frame: 34.34 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.25 ms
+Swap window: 0.09 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.11 ms  (3.81%)
+Terrain: 2.33 ms  (79.83%)
+Ocean: 0.48 ms  (16.32%)
+Rivers: 0.00 ms  (0.04%)
+TOTAL GPU: 2.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2261928354
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.33
+Average frame: 33.61 ms
+Fastest frame: 33.37 ms
+Slowest frame: 34.09 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.20 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.11 ms  (3.79%)
+Terrain: 2.33 ms  (79.73%)
+Ocean: 0.48 ms  (16.43%)
+Rivers: 0.00 ms  (0.05%)
+TOTAL GPU: 2.92 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2261928354
+Frame samples: 90
+Average FPS: 29.77
+1% Low FPS: 29.01
+Average frame: 33.59 ms
+Fastest frame: 33.03 ms
+Slowest frame: 34.47 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.11 ms  (3.80%)
+Terrain: 2.32 ms  (79.73%)
+Ocean: 0.48 ms  (16.44%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 2.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 85
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2261928354
+New seed: 137141197
+
+========== CLIMATE ==========
+Profile: COLD MEADOW
+Temperature: 9.47363 C
+Humidity: 50.3094 %
+Variation: 1.09206
+=============================
+
+[WORLD REGENERATION]
+Generation number: 2
+Seed: 137141197
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 412986
+Isolated low samples: 49
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.6111 km2
+Maximum elevation: 237.776 m
+Water availability: 0.643341
+Island size factor: 1.20185
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 17.7699 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 20.0331 %
+Required chance: 17.7699 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 137141197
+River probability: 72.7726 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: MAJOR NATURAL STRAIT
+Nominal width: 108.711 - 112.179 m
+Nominal depth: 21.0246 - 20.6789 m
+Profile roll: 92.4684 %
+[HYDRAULICS]
+Catchment estimate: 0.101736 km2
+Discharge index: 1.06237
+Average grade: 0 %
+Channel depth: 21.0246 - 20.6789 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2013.29 m
+Source X: -944.058 Y: -0.06 Z: -694.779
+End X: 941.941 Y: -0.06 Z: -525.803
+Width: 161.939 - 133.7 m
+
+[HYDROLOGY]
+Ocean connected samples: 421956
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 8970
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1212
+Minimum center depth: 2.76713 m
+Average center depth: 21.1535 m
+Maximum center depth: 30.7448 m
+Minimum sampled 12m corridor depth: 2.63095 m
+Shallowest center X: -944.058 Z: -694.779
+Indicative draft with 1.5m clearance: 1.13095 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 44.2857 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 137141197
+Type: VOLCANIC
+Highest point: 237.776 m
+Lowest point: -38 m
+Land area: 3.42946e+06 m2
+Buildable estimate: 51.191 %
+CPU generation: 355.154 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.37892 km2
+Largest continuous square: 409.5 x 409.5 m
+Square area: 167690 m2
+Center X: 744.75 Z: 218.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 137141197
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 137141197
+Frame samples: 305
+Average FPS: 97.56
+1% Low FPS: 7.16
+Average frame: 10.25 ms
+Fastest frame: 0.32 ms
+Slowest frame: 385.37 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.38 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 305
+Sky: 0.13 ms  (4.40%)
+Terrain: 2.26 ms  (79.36%)
+Ocean: 0.46 ms  (16.20%)
+Rivers: 0.00 ms  (0.04%)
+TOTAL GPU: 2.85 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 8
+Frames above 50.00 ms: 2
+Frames above 100.0 ms: 1
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 137141197
+Frame samples: 377
+Average FPS: 125.00
+1% Low FPS: 52.64
+Average frame: 8.00 ms
+Fastest frame: 6.52 ms
+Slowest frame: 22.22 ms
+
+[CPU / PRESENTATION]
+Render submission: 1.63 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 375
+Sky: 0.09 ms  (2.09%)
+Terrain: 3.55 ms  (84.40%)
+Ocean: 0.57 ms  (13.48%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 4.20 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 137141197
+Frame samples: 200
+Average FPS: 66.35
+1% Low FPS: 62.57
+Average frame: 15.07 ms
+Fastest frame: 14.06 ms
+Slowest frame: 16.40 ms
+
+[CPU / PRESENTATION]
+Render submission: 14.99 ms
+Swap window: 0.05 ms
+
+[GPU RENDERING]
+GPU samples: 200
+Sky: 0.04 ms  (0.28%)
+Terrain: 12.74 ms  (87.21%)
+Ocean: 1.83 ms  (12.51%)
+Rivers: 0.00 ms  (0.00%)
+TOTAL GPU: 14.61 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 137141197
+New seed: 2589946133
+
+========== CLIMATE ==========
+Profile: WET MEADOW
+Temperature: 12.6692 C
+Humidity: 83.983 %
+Variation: 0.983345
+=============================
+
+[WORLD REGENERATION]
+Generation number: 3
+Seed: 2589946133
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 431126
+Isolated low samples: 32
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.24411 km2
+Maximum elevation: 91.2224 m
+Water availability: 1.00692
+Island size factor: 1.13914
+Evaporation factor: 9.18415e-05
+Freezing factor: 0
+Cross-channel chance: 40.8726 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 34.644 %
+Required chance: 40.8726 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2589946133
+River probability: 96 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 56.7373 - 57.4012 m
+Nominal depth: 9.17056 - 8.83274 m
+Profile roll: 19.9346 %
+[HYDRAULICS]
+Catchment estimate: 0.287388 km2
+Discharge index: 1.28577
+Average grade: 0 %
+Channel depth: 9.17056 - 8.83274 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2066.19 m
+Source X: -764.177 Y: -0.06 Z: 805.21
+End X: 1182.54 Y: -0.06 Z: 601.832
+Width: 82.67 - 81.2383 m
+
+[HYDROLOGY]
+Ocean connected samples: 435850
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4724
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1236
+Minimum center depth: 8.01796 m
+Average center depth: 9.77098 m
+Maximum center depth: 26.0364 m
+Minimum sampled 12m corridor depth: 8.01738 m
+Shallowest center X: 714.309 Z: 696.392
+Indicative draft with 1.5m clearance: 6.51738 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 38.2021 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2589946133
+Type: HIGHLANDS
+Highest point: 91.2224 m
+Lowest point: -38 m
+Land area: 3.1491e+06 m2
+Buildable estimate: 75.4603 %
+CPU generation: 329.303 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.74859 km2
+Largest continuous square: 594 x 594 m
+Square area: 352836 m2
+Center X: 252 Z: -319.5
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2589946133
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2589946133
+New seed: 4225970392
+
+========== CLIMATE ==========
+Profile: WET MEADOW
+Temperature: 21.732 C
+Humidity: 95.0156 %
+Variation: 0.675658
+=============================
+
+[WORLD REGENERATION]
+Generation number: 4
+Seed: 4225970392
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 450108
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.86037 km2
+Maximum elevation: 7.55546 m
+Water availability: 1.1
+Island size factor: 1.06965
+Evaporation factor: 0.00471871
+Freezing factor: 0
+Cross-channel chance: 47.1409 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 79.0636 %
+Required chance: 47.1409 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 4225970392
+River probability: 96 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 65.7976 - 64.4726 m
+Nominal depth: 17.416 - 18.3241 m
+Profile roll: 84.0034 %
+[HYDRAULICS]
+Catchment estimate: 0.05022 km2
+Discharge index: 1.30381
+Average grade: 0 %
+Channel depth: 17.416 - 18.3241 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1901.28 m
+Source X: 356.205 Y: -0.06 Z: -778.72
+End X: 162.263 Y: -0.06 Z: 1008
+Width: 100.075 - 73.7707 m
+
+[HYDROLOGY]
+Ocean connected samples: 455754
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 5646
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1147
+Minimum center depth: 0.443561 m
+Average center depth: 18.1916 m
+Maximum center depth: 26.3712 m
+Minimum sampled 12m corridor depth: 0.440728 m
+Shallowest center X: 162.263 Z: 1008
+Indicative draft with 1.5m clearance: 0 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.23 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 4225970392
+Type: COASTAL PLAINS
+Highest point: 7.55546 m
+Lowest point: -38 m
+Land area: 2.74604e+06 m2
+Buildable estimate: 93.625 %
+CPU generation: 338.695 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.36046 km2
+Largest continuous square: 796.5 x 796.5 m
+Square area: 634412 m2
+Center X: -339.75 Z: 105.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 4225970392
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 4225970392
+Frame samples: 257
+Average FPS: 85.09
+1% Low FPS: 3.94
+Average frame: 11.75 ms
+Fastest frame: 6.95 ms
+Slowest frame: 371.59 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.38 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 259
+Sky: 0.04 ms  (0.75%)
+Terrain: 4.60 ms  (84.84%)
+Ocean: 0.78 ms  (14.40%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 5.42 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 2
+Frames above 50.00 ms: 2
+Frames above 100.0 ms: 2
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 4225970392
+New seed: 277704288
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: 0.750566 C
+Humidity: 59.3186 %
+Variation: 0.889344
+=============================
+
+[WORLD REGENERATION]
+Generation number: 5
+Seed: 277704288
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 403532
+Isolated low samples: 45
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.80263 km2
+Maximum elevation: 7.78275 m
+Water availability: 0.736989
+Island size factor: 1.23331
+Evaporation factor: 0
+Freezing factor: 0.0154111
+Cross-channel chance: 46.5762 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 35.9364 %
+Required chance: 46.5762 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 277704288
+River probability: 82.3337 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 81.4021 - 82.8695 m
+Nominal depth: 19.5948 - 20.9951 m
+Profile roll: 74.7702 %
+[HYDRAULICS]
+Catchment estimate: 0.061236 km2
+Discharge index: 0.95018
+Average grade: 0 %
+Channel depth: 19.5948 - 20.9951 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1815.91 m
+Source X: 612.953 Y: -0.06 Z: -998.995
+End X: 713.316 Y: -0.06 Z: 727.918
+Width: 114.684 - 111.686 m
+
+[HYDROLOGY]
+Ocean connected samples: 410485
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 6953
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1093
+Minimum center depth: 0.491179 m
+Average center depth: 20.7413 m
+Maximum center depth: 32.0486 m
+Minimum sampled 12m corridor depth: 0.443154 m
+Shallowest center X: 612.953 Z: -998.995
+Indicative draft with 1.5m clearance: 0 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 40.9266 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 277704288
+Type: COASTAL PLAINS
+Highest point: 7.78275 m
+Lowest point: -38 m
+Land area: 3.66183e+06 m2
+Buildable estimate: 92.9641 %
+CPU generation: 338.514 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 3.15353 km2
+Largest continuous square: 1354.5 x 1354.5 m
+Square area: 1.83467e+06 m2
+Center X: -182.25 Z: -164.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 277704288
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 277704288
+New seed: 3867466624
+
+========== CLIMATE ==========
+Profile: COLD MEADOW
+Temperature: 11.0465 C
+Humidity: 75.2203 %
+Variation: 1.31763
+=============================
+
+[WORLD REGENERATION]
+Generation number: 6
+Seed: 3867466624
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 469266
+Isolated low samples: 182
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.46874 km2
+Maximum elevation: 11.6928 m
+Water availability: 0.91238
+Island size factor: 0.993728
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 45.5408 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 37.2477 %
+Required chance: 45.5408 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 3867466624
+River probability: 91.1764 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 73.1281 - 79.1621 m
+Nominal depth: 13.5485 - 13.1987 m
+Profile roll: 83.856 %
+[HYDRAULICS]
+Catchment estimate: 0.079704 km2
+Discharge index: 0.922763
+Average grade: 0 %
+Channel depth: 13.5485 - 13.1987 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2043.19 m
+Source X: 410.573 Y: -0.06 Z: -799.07
+End X: -403.962 Y: -0.06 Z: 685.576
+Width: 90.2631 - 103.933 m
+
+[HYDROLOGY]
+Ocean connected samples: 476191
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 6925
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1204
+Minimum center depth: 8.06337 m
+Average center depth: 13.7649 m
+Maximum center depth: 35.1256 m
+Minimum sampled 12m corridor depth: 8.04165 m
+Shallowest center X: -396.131 Z: 690.01
+Indicative draft with 1.5m clearance: 6.54165 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.6067 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 3867466624
+Type: LOWLANDS
+Highest point: 11.6928 m
+Lowest point: -38 m
+Land area: 2.32851e+06 m2
+Buildable estimate: 89.8711 %
+CPU generation: 323.079 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.80018 km2
+Largest continuous square: 715.5 x 715.5 m
+Square area: 511940 m2
+Center X: -249.75 Z: -407.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 3867466624
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 3867466624
+New seed: 1343902955
+
+========== CLIMATE ==========
+Profile: COLD MEADOW
+Temperature: 8.08123 C
+Humidity: 62.9393 %
+Variation: 1.02352
+=============================
+
+[WORLD REGENERATION]
+Generation number: 7
+Seed: 1343902955
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 413093
+Isolated low samples: 181
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.60626 km2
+Maximum elevation: 36.5621 m
+Water availability: 0.779745
+Island size factor: 1.20104
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 46.4645 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 38.3717 %
+Required chance: 46.4645 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 1343902955
+River probability: 85.4556 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 83.0696 - 86.7993 m
+Nominal depth: 19.6847 - 21.2414 m
+Profile roll: 89.4437 %
+[HYDRAULICS]
+Catchment estimate: 0.235872 km2
+Discharge index: 1.41003
+Average grade: 0 %
+Channel depth: 19.6847 - 21.2414 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1901.32 m
+Source X: -918 Y: -0.06 Z: -414.256
+End X: 889.861 Y: -0.06 Z: -474.074
+Width: 91.443 - 136.871 m
+
+[HYDROLOGY]
+Ocean connected samples: 420507
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 7414
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1120
+Minimum center depth: 0.527764 m
+Average center depth: 21.0087 m
+Maximum center depth: 26.0904 m
+Minimum sampled 12m corridor depth: 0.527764 m
+Shallowest center X: -918 Z: -414.256
+Indicative draft with 1.5m clearance: 0 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.6304 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 1343902955
+Type: ROLLING HILLS
+Highest point: 36.5621 m
+Lowest point: -38 m
+Land area: 3.45613e+06 m2
+Buildable estimate: 79.8791 %
+CPU generation: 335.677 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.04037 km2
+Largest continuous square: 400.5 x 400.5 m
+Square area: 160400 m2
+Center X: 249.75 Z: 560.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 1343902955
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 1343902955
+New seed: 2668860685
+
+========== CLIMATE ==========
+Profile: TEMPERATE MEADOW
+Temperature: 20.812 C
+Humidity: 61.6812 %
+Variation: 0.766629
+=============================
+
+[WORLD REGENERATION]
+Generation number: 8
+Seed: 2668860685
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 482896
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.19642 km2
+Maximum elevation: 7.27734 m
+Water availability: 0.735567
+Island size factor: 0.937319
+Evaporation factor: 0.03059
+Freezing factor: 0
+Cross-channel chance: 44.324 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 68.0268 %
+Required chance: 44.324 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2668860685
+River probability: 74.3271 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: MAJOR NATURAL STRAIT
+Nominal width: 88.5954 - 93.4634 m
+Nominal depth: 18.846 - 18.6448 m
+Profile roll: 96.5973 %
+[HYDRAULICS]
+Catchment estimate: 0.124092 km2
+Discharge index: 0.803925
+Average grade: 0 %
+Channel depth: 18.846 - 18.6448 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2050.61 m
+Source X: -917.943 Y: -0.06 Z: -157.055
+End X: 1006.67 Y: -0.06 Z: -446.527
+Width: 126.662 - 102.885 m
+
+[HYDROLOGY]
+Ocean connected samples: 490427
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 7531
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1242
+Minimum center depth: 5.55306 m
+Average center depth: 19.1769 m
+Maximum center depth: 24.4637 m
+Minimum sampled 12m corridor depth: 5.53238 m
+Shallowest center X: -917.943 Z: -157.055
+Indicative draft with 1.5m clearance: 4.03238 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 44.7649 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2668860685
+Type: COASTAL PLAINS
+Highest point: 7.13123 m
+Lowest point: -38 m
+Land area: 2.04391e+06 m2
+Buildable estimate: 88.0843 %
+CPU generation: 336.064 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.6165 km2
+Largest continuous square: 616.5 x 616.5 m
+Square area: 380072 m2
+Center X: 2.25 Z: 249.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2668860685
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2668860685
+Frame samples: 210
+Average FPS: 69.92
+1% Low FPS: 2.71
+Average frame: 14.30 ms
+Fastest frame: 6.25 ms
+Slowest frame: 372.76 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.61 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 210
+Sky: 0.05 ms  (1.32%)
+Terrain: 2.90 ms  (82.53%)
+Ocean: 0.57 ms  (16.14%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.51 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 4
+Frames above 50.00 ms: 4
+Frames above 100.0 ms: 4
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2668860685
+New seed: 2439782713
+
+========== CLIMATE ==========
+Profile: ARID
+Temperature: 30.5862 C
+Humidity: 11.5373 %
+Variation: 0.896832
+=============================
+
+[WORLD REGENERATION]
+Generation number: 9
+Seed: 2439782713
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 401038
+Isolated low samples: 200
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.84999 km2
+Maximum elevation: 300.537 m
+Water availability: 0.035
+Island size factor: 1.24097
+Evaporation factor: 0.22164
+Freezing factor: 0
+Cross-channel chance: 16.4038 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 81.3133 %
+Required chance: 16.4038 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2439782713
+River probability: 16.3139 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 69.1712 - 74.3407 m
+Nominal depth: 12.2498 - 12.8082 m
+Profile roll: 13.4007 %
+[HYDRAULICS]
+Catchment estimate: 0.128952 km2
+Discharge index: 0.0523717
+Average grade: 0 %
+Channel depth: 12.2498 - 12.8082 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1945.77 m
+Source X: -837 Y: -0.06 Z: 539.965
+End X: 966.989 Y: -0.06 Z: 958.717
+Width: 100.583 - 85.4671 m
+
+[HYDROLOGY]
+Ocean connected samples: 407290
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 6252
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1141
+Minimum center depth: 0.440019 m
+Average center depth: 13.1196 m
+Maximum center depth: 37.7116 m
+Minimum sampled 12m corridor depth: 0.440019 m
+Shallowest center X: -837 Z: 539.965
+Indicative draft with 1.5m clearance: 0 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 38.8931 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2439782713
+Type: MOUNTAINOUS
+Highest point: 300.537 m
+Lowest point: -38 m
+Land area: 3.72339e+06 m2
+Buildable estimate: 58.4905 %
+CPU generation: 340.982 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.77416 km2
+Largest continuous square: 544.5 x 544.5 m
+Square area: 296480 m2
+Center X: 546.75 Z: -411.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2439782713
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2439782713
+New seed: 2565337339
+
+========== CLIMATE ==========
+Profile: SAVANNA
+Temperature: 34.2836 C
+Humidity: 27.8362 %
+Variation: 0.993945
+=============================
+
+[WORLD REGENERATION]
+Generation number: 10
+Seed: 2565337339
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 412505
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.62183 km2
+Maximum elevation: 163.174 m
+Water availability: 0.181779
+Island size factor: 1.20363
+Evaporation factor: 0.218852
+Freezing factor: 0
+Cross-channel chance: 25.2907 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 35.0666 %
+Required chance: 25.2907 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2565337339
+River probability: 29.7972 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 66.2753 - 70.7516 m
+Nominal depth: 11.9495 - 12.4515 m
+Profile roll: 2.99969 %
+[HYDRAULICS]
+Catchment estimate: 0.131544 km2
+Discharge index: 0.310136
+Average grade: 0 %
+Channel depth: 11.9495 - 12.4515 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2054.11 m
+Source X: -792.593 Y: -0.06 Z: -960.696
+End X: 853.266 Y: -0.06 Z: -903.161
+Width: 92.8092 - 98.2859 m
+
+[HYDROLOGY]
+Ocean connected samples: 418130
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 5625
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1242
+Minimum center depth: 10.9061 m
+Average center depth: 12.8985 m
+Maximum center depth: 30.9244 m
+Minimum sampled 12m corridor depth: 10.9041 m
+Shallowest center X: -755.314 Z: -730.093
+Indicative draft with 1.5m clearance: 9.40411 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 38.6369 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2565337339
+Type: VOLCANIC
+Highest point: 163.174 m
+Lowest point: -38 m
+Land area: 3.50793e+06 m2
+Buildable estimate: 55.2442 %
+CPU generation: 343.722 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.53149 km2
+Largest continuous square: 418.5 x 418.5 m
+Square area: 175142 m2
+Center X: -983.25 Z: 56.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2565337339
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2565337339
+New seed: 1957116488
+
+========== CLIMATE ==========
+Profile: TEMPERATE MEADOW
+Temperature: 30.5185 C
+Humidity: 55.2578 %
+Variation: 0.792629
+=============================
+
+[WORLD REGENERATION]
+Generation number: 11
+Seed: 1957116488
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 472408
+Isolated low samples: 12
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.40856 km2
+Maximum elevation: 11.5573 m
+Water availability: 0.585178
+Island size factor: 0.981541
+Evaporation factor: 0.111606
+Freezing factor: 0
+Cross-channel chance: 44.6833 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 25.3194 %
+Required chance: 44.6833 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 1957116488
+River probability: 62.5041 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 52.3255 - 54.885 m
+Nominal depth: 11.5757 - 12.3763 m
+Profile roll: 21.6819 %
+[HYDRAULICS]
+Catchment estimate: 0.051192 km2
+Discharge index: 0.71147
+Average grade: 0 %
+Channel depth: 11.5757 - 12.3763 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2038.11 m
+Source X: -507.634 Y: -0.06 Z: -1006.91
+End X: -570.839 Y: -0.06 Z: 856.62
+Width: 78.9149 - 68.4806 m
+
+[HYDROLOGY]
+Ocean connected samples: 476765
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4357
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1225
+Minimum center depth: 10.6589 m
+Average center depth: 12.4448 m
+Maximum center depth: 25.1081 m
+Minimum sampled 12m corridor depth: 10.6577 m
+Shallowest center X: -421.06 Z: -658.938
+Indicative draft with 1.5m clearance: 9.15767 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 37.4808 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 1957116488
+Type: LOWLANDS
+Highest point: 11.5573 m
+Lowest point: -38 m
+Land area: 2.32033e+06 m2
+Buildable estimate: 90.8321 %
+CPU generation: 322.964 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.90599 km2
+Largest continuous square: 814.5 x 814.5 m
+Square area: 663410 m2
+Center X: 164.25 Z: -78.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 1957116488
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 1957116488
+New seed: 2897732362
+
+========== CLIMATE ==========
+Profile: WET MEADOW
+Temperature: 20.2932 C
+Humidity: 96.5192 %
+Variation: 1.0734
+=============================
+
+[WORLD REGENERATION]
+Generation number: 12
+Seed: 2897732362
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 446290
+Isolated low samples: 171
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.93423 km2
+Maximum elevation: 35.9211 m
+Water availability: 1.1
+Island size factor: 1.08337
+Evaporation factor: 0.0024996
+Freezing factor: 0
+Cross-channel chance: 47.1187 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 26.7178 %
+Required chance: 47.1187 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2897732362
+River probability: 96 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 52.5837 - 52.4895 m
+Nominal depth: 10.3889 - 10.5009 m
+Profile roll: 17.0093 %
+[HYDRAULICS]
+Catchment estimate: 0.195696 km2
+Discharge index: 1.55779
+Average grade: 0 %
+Channel depth: 10.3889 - 10.5009 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2003.09 m
+Source X: -564.5 Y: -0.06 Z: -844.122
+End X: 30.0528 Y: -0.06 Z: 916.638
+Width: 70.3326 - 63.4119 m
+
+[HYDROLOGY]
+Ocean connected samples: 450799
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4509
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1184
+Minimum center depth: 9.39767 m
+Average center depth: 11.3537 m
+Maximum center depth: 24.6624 m
+Minimum sampled 12m corridor depth: 9.35434 m
+Shallowest center X: -274.093 Z: -548.355
+Indicative draft with 1.5m clearance: 7.85434 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 37.8083 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2897732362
+Type: ROLLING HILLS
+Highest point: 35.9211 m
+Lowest point: -38 m
+Land area: 2.84292e+06 m2
+Buildable estimate: 81.9005 %
+CPU generation: 333.892 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.74834 km2
+Largest continuous square: 324 x 324 m
+Square area: 104976 m2
+Center X: 243 Z: 252
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2897732362
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2897732362
+New seed: 728616681
+
+========== CLIMATE ==========
+Profile: COLD MEADOW
+Temperature: 4.62617 C
+Humidity: 80.457 %
+Variation: 1.1835
+=============================
+
+[WORLD REGENERATION]
+Generation number: 13
+Seed: 728616681
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 371446
+Isolated low samples: 120
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 4.45085 km2
+Maximum elevation: 236.073 m
+Water availability: 0.968936
+Island size factor: 1.33429
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 18.8442 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 4.3221 %
+Required chance: 18.8442 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 728616681
+River probability: 96 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 101.021 - 111.177 m
+Nominal depth: 15.444 - 14.9634 m
+Profile roll: 64.5241 %
+[HYDRAULICS]
+Catchment estimate: 0.131868 km2
+Discharge index: 1.65
+Average grade: 0 %
+Channel depth: 15.444 - 14.9634 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2015.21 m
+Source X: -1095.14 Y: -0.06 Z: 576.646
+End X: 755.423 Y: -0.06 Z: 909.764
+Width: 148.875 - 135.474 m
+
+[HYDROLOGY]
+Ocean connected samples: 380924
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 9478
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1207
+Minimum center depth: 13.5417 m
+Average center depth: 15.8042 m
+Maximum center depth: 37.4903 m
+Minimum sampled 12m corridor depth: 13.5417 m
+Shallowest center X: 414 Z: 805.596
+Indicative draft with 1.5m clearance: 12.0417 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 45.9107 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 728616681
+Type: MOUNTAINOUS
+Highest point: 236.073 m
+Lowest point: -38 m
+Land area: 4.25892e+06 m2
+Buildable estimate: 64.5269 %
+CPU generation: 362.611 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.27373 km2
+Largest continuous square: 774 x 774 m
+Square area: 599076 m2
+Center X: -769.5 Z: -99
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 728616681
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 728616681
+New seed: 3270096085
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: 0.393109 C
+Humidity: 61.2016 %
+Variation: 0.857004
+=============================
+
+[WORLD REGENERATION]
+Generation number: 14
+Seed: 3270096085
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 407395
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.72531 km2
+Maximum elevation: 7.69155 m
+Water availability: 0.754862
+Island size factor: 1.22071
+Evaporation factor: 0
+Freezing factor: 0.0251147
+Cross-channel chance: 46.6421 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 19.2115 %
+Required chance: 46.6421 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 3270096085
+River probability: 83.673 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 56.7206 - 55.3703 m
+Nominal depth: 12.5842 - 13.3277 m
+Profile roll: 37.3015 %
+[HYDRAULICS]
+Catchment estimate: 0.13284 km2
+Discharge index: 0.95224
+Average grade: 0 %
+Channel depth: 12.5842 - 13.3277 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2042.31 m
+Source X: -904.061 Y: -0.06 Z: 593.07
+End X: 1017 Y: -0.06 Z: 305.796
+Width: 78.9585 - 77.2744 m
+
+[HYDROLOGY]
+Ocean connected samples: 412574
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 5179
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1223
+Minimum center depth: 11.5641 m
+Average center depth: 13.7244 m
+Maximum center depth: 26.8142 m
+Minimum sampled 12m corridor depth: 11.559 m
+Shallowest center X: -633.904 Z: 374.168
+Indicative draft with 1.5m clearance: 10.059 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.338 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 3270096085
+Type: COASTAL PLAINS
+Highest point: 7.69155 m
+Lowest point: -38 m
+Land area: 3.62044e+06 m2
+Buildable estimate: 94.8167 %
+CPU generation: 343.216 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 3.24079 km2
+Largest continuous square: 1084.5 x 1084.5 m
+Square area: 1.17614e+06 m2
+Center X: -155.25 Z: -312.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 3270096085
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 3270096085
+Frame samples: 146
+Average FPS: 43.95
+1% Low FPS: 2.59
+Average frame: 22.75 ms
+Fastest frame: 6.95 ms
+Slowest frame: 393.45 ms
+
+[CPU / PRESENTATION]
+Render submission: 1.08 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 146
+Sky: 0.05 ms  (1.31%)
+Terrain: 3.21 ms  (82.77%)
+Ocean: 0.62 ms  (15.91%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 3.88 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 6
+Frames above 50.00 ms: 6
+Frames above 100.0 ms: 6
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 3270096085
+New seed: 2830063995
+
+========== CLIMATE ==========
+Profile: TROPICAL
+Temperature: 27.4184 C
+Humidity: 78.0374 %
+Variation: 0.918671
+=============================
+
+[WORLD REGENERATION]
+Generation number: 15
+Seed: 2830063995
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 500930
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 1.83123 km2
+Maximum elevation: 78.6772 m
+Water availability: 0.899813
+Island size factor: 0.855857
+Evaporation factor: 0.0429911
+Freezing factor: 0
+Cross-channel chance: 39.4214 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 63.4966 %
+Required chance: 39.4214 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2830063995
+River probability: 85.7289 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 46.2541 - 48.8776 m
+Nominal depth: 8.9804 - 8.99289 m
+Profile roll: 48.1373 %
+[HYDRAULICS]
+Catchment estimate: 0.123768 km2
+Discharge index: 0.793152
+Average grade: 0 %
+Channel depth: 8.9804 - 8.99289 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1693.57 m
+Source X: -669.201 Y: -0.06 Z: -517.646
+End X: 932.101 Y: -0.06 Z: -391.147
+Width: 50.9165 - 62.0843 m
+
+[HYDROLOGY]
+Ocean connected samples: 503866
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 2936
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1024
+Minimum center depth: 8.10044 m
+Average center depth: 10.5506 m
+Maximum center depth: 26.4928 m
+Minimum sampled 12m corridor depth: 7.86825 m
+Shallowest center X: -409.04 Z: -471.101
+Indicative draft with 1.5m clearance: 6.36825 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 36.3502 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2830063995
+Type: HIGHLANDS
+Highest point: 78.6772 m
+Lowest point: -38 m
+Land area: 1.77177e+06 m2
+Buildable estimate: 75.6683 %
+CPU generation: 318.79 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 0.995206 km2
+Largest continuous square: 486 x 486 m
+Square area: 236196 m2
+Center X: 261 Z: 180
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2830063995
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2830063995
+New seed: 3253805939
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: -6.88269 C
+Humidity: 82.367 %
+Variation: 1.08335
+=============================
+
+[WORLD REGENERATION]
+Generation number: 16
+Seed: 3253805939
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 455378
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.75366 km2
+Maximum elevation: 7.37536 m
+Water availability: 0.820548
+Island size factor: 1.04951
+Evaporation factor: 0
+Freezing factor: 0.533744
+Cross-channel chance: 46.4775 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 33.1765 %
+Required chance: 46.4775 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 3253805939
+River probability: 84.8325 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 50.5811 - 50.3066 m
+Nominal depth: 10.0213 - 10.0609 m
+Profile roll: 5.29892 %
+[HYDRAULICS]
+Catchment estimate: 0.058968 km2
+Discharge index: 1.10489
+Average grade: 0 %
+Channel depth: 10.0213 - 10.0609 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1793.13 m
+Source X: -805.513 Y: -0.06 Z: 653.514
+End X: 725.786 Y: -0.06 Z: 711.269
+Width: 71.9897 - 69.2606 m
+
+[HYDROLOGY]
+Ocean connected samples: 459352
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3974
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1050
+Minimum center depth: 9.04867 m
+Average center depth: 10.6068 m
+Maximum center depth: 25.898 m
+Minimum sampled 12m corridor depth: 8.9723 m
+Shallowest center X: -390.6 Z: 393.979
+Indicative draft with 1.5m clearance: 7.4723 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 36.0451 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 3253805939
+Type: COASTAL PLAINS
+Highest point: 7.37536 m
+Lowest point: -38 m
+Land area: 2.67318e+06 m2
+Buildable estimate: 91.8589 %
+CPU generation: 330.71 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.27215 km2
+Largest continuous square: 994.5 x 994.5 m
+Square area: 989030 m2
+Center X: -213.75 Z: -177.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 3253805939
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 3253805939
+New seed: 586258217
+
+========== CLIMATE ==========
+Profile: DRY GRASSLAND
+Temperature: 13.6603 C
+Humidity: 27.454 %
+Variation: 1.24295
+=============================
+
+[WORLD REGENERATION]
+Generation number: 17
+Seed: 586258217
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 436315
+Isolated low samples: 9
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.1395 km2
+Maximum elevation: 35.8447 m
+Water availability: 0.394004
+Island size factor: 1.12062
+Evaporation factor: 0.00249897
+Freezing factor: 0
+Cross-channel chance: 45.0168 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 76.83 %
+Required chance: 45.0168 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 586258217
+River probability: 48.2322 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 53.6188 - 53.1297 m
+Nominal depth: 12.1147 - 12.853 m
+Profile roll: 34.7189 %
+[HYDRAULICS]
+Catchment estimate: 0.195372 km2
+Discharge index: 0.482361
+Average grade: 0 %
+Channel depth: 12.1147 - 12.853 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 2101.28 m
+Source X: -997.134 Y: -0.06 Z: 202.37
+End X: 1001.41 Y: -0.06 Z: 455.573
+Width: 76.2887 - 80.0344 m
+
+[HYDROLOGY]
+Ocean connected samples: 440980
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4665
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1270
+Minimum center depth: 11.104 m
+Average center depth: 13.193 m
+Maximum center depth: 27.6796 m
+Minimum sampled 12m corridor depth: 11.0957 m
+Shallowest center X: -644.4 Z: 156.775
+Indicative draft with 1.5m clearance: 9.59569 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 37.3039 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 586258217
+Type: ROLLING HILLS
+Highest point: 35.8447 m
+Lowest point: -38 m
+Land area: 3.04503e+06 m2
+Buildable estimate: 83.8813 %
+CPU generation: 336.893 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.10792 km2
+Largest continuous square: 706.5 x 706.5 m
+Square area: 499142 m2
+Center X: 249.75 Z: -407.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 586258217
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 586258217
+New seed: 373812974
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: -4.75091 C
+Humidity: 66.8231 %
+Variation: 1.10097
+=============================
+
+[WORLD REGENERATION]
+Generation number: 18
+Seed: 373812974
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 448625
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.8904 km2
+Maximum elevation: 7.59397 m
+Water availability: 0.730226
+Island size factor: 1.07525
+Evaporation factor: 0
+Freezing factor: 0.347847
+Cross-channel chance: 46.2119 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 87.7609 %
+Required chance: 46.2119 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 373812974
+River probability: 77.519 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 48.3857 - 46.4803 m
+Nominal depth: 10.1428 - 10.1827 m
+Profile roll: 32.8086 %
+[HYDRAULICS]
+Catchment estimate: 0.149364 km2
+Discharge index: 0.802511
+Average grade: 0 %
+Channel depth: 10.1428 - 10.1827 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1925.67 m
+Source X: -36.2989 Y: -0.06 Z: -918
+End X: 44.9175 Y: -0.06 Z: 943.738
+Width: 63.9653 - 61.4866 m
+
+[HYDROLOGY]
+Ocean connected samples: 452402
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3777
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1169
+Minimum center depth: 9.15656 m
+Average center depth: 11.197 m
+Maximum center depth: 28.505 m
+Minimum sampled 12m corridor depth: 8.92662 m
+Shallowest center X: -24.2009 Z: -574.2
+Indicative draft with 1.5m clearance: 7.42662 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 36.5208 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 373812974
+Type: COASTAL PLAINS
+Highest point: 7.59397 m
+Lowest point: -38 m
+Land area: 2.81392e+06 m2
+Buildable estimate: 92.7324 %
+CPU generation: 328.487 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.44448 km2
+Largest continuous square: 814.5 x 814.5 m
+Square area: 663410 m2
+Center X: -519.75 Z: 312.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 373812974
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 373812974
+New seed: 388696728
+
+========== CLIMATE ==========
+Profile: TEMPERATE MEADOW
+Temperature: 34.155 C
+Humidity: 68.1762 %
+Variation: 0.933155
+=============================
+
+[WORLD REGENERATION]
+Generation number: 19
+Seed: 388696728
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 461385
+Isolated low samples: 29
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.63143 km2
+Maximum elevation: 83.774 m
+Water availability: 0.740279
+Island size factor: 1.02595
+Evaporation factor: 0.0960245
+Freezing factor: 0
+Cross-channel chance: 40.4766 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 14.9714 %
+Required chance: 40.4766 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 388696728
+River probability: 77.0981 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 50.0518 - 50.0943 m
+Nominal depth: 9.28999 - 9.13235 m
+Profile roll: 26.3223 %
+[HYDRAULICS]
+Catchment estimate: 0.073548 km2
+Discharge index: 0.835805
+Average grade: 0 %
+Channel depth: 9.28999 - 9.13235 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1677.96 m
+Source X: 449.385 Y: -0.06 Z: -809.998
+End X: 912.115 Y: -0.06 Z: 667.828
+Width: 66.6764 - 76.7904 m
+
+[HYDROLOGY]
+Ocean connected samples: 464744
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3359
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1009
+Minimum center depth: 2.64761 m
+Average center depth: 9.55693 m
+Maximum center depth: 25.4745 m
+Minimum sampled 12m corridor depth: 2.63834 m
+Shallowest center X: 912.115 Z: 667.828
+Indicative draft with 1.5m clearance: 1.13834 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 36.3209 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 388696728
+Type: HIGHLANDS
+Highest point: 83.774 m
+Lowest point: -38 m
+Land area: 2.56341e+06 m2
+Buildable estimate: 68.3651 %
+CPU generation: 334.021 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.34229 km2
+Largest continuous square: 409.5 x 409.5 m
+Square area: 167690 m2
+Center X: 204.75 Z: 209.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 388696728
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 388696728
+New seed: 2905016877
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: -3.57284 C
+Humidity: 61.4637 %
+Variation: 1.34122
+=============================
+
+[WORLD REGENERATION]
+Generation number: 20
+Seed: 2905016877
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 481082
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.23315 km2
+Maximum elevation: 247.097 m
+Water availability: 0.702232
+Island size factor: 0.945124
+Evaporation factor: 0
+Freezing factor: 0.251931
+Cross-channel chance: 15.9195 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 73.2434 %
+Required chance: 15.9195 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2905016877
+River probability: 71.6903 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 44.7077 - 44.0416 m
+Nominal depth: 9.98896 - 10.1973 m
+Profile roll: 2.46131 %
+[HYDRAULICS]
+Catchment estimate: 0.049896 km2
+Discharge index: 0.782893
+Average grade: 0 %
+Channel depth: 9.98896 - 10.1973 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1515.37 m
+Source X: -753.019 Y: -0.06 Z: 579.374
+End X: 638.999 Y: -0.06 Z: 665.591
+Width: 68.145 - 56.8008 m
+
+[HYDROLOGY]
+Ocean connected samples: 483504
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 2422
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 906
+Minimum center depth: 9.07362 m
+Average center depth: 10.6758 m
+Maximum center depth: 28.2713 m
+Minimum sampled 12m corridor depth: 8.8427 m
+Shallowest center X: -412.284 Z: 682.866
+Indicative draft with 1.5m clearance: 7.3427 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 35.9811 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2905016877
+Type: MOUNTAINOUS
+Highest point: 247.097 m
+Lowest point: -38 m
+Land area: 2.1841e+06 m2
+Buildable estimate: 48.4697 %
+CPU generation: 316.903 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 0.724059 km2
+Largest continuous square: 292.5 x 292.5 m
+Square area: 85556.2 m2
+Center X: 434.25 Z: 402.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2905016877
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2905016877
+Frame samples: 131
+Average FPS: 41.81
+1% Low FPS: 2.73
+Average frame: 23.92 ms
+Fastest frame: 6.69 ms
+Slowest frame: 369.16 ms
+
+[CPU / PRESENTATION]
+Render submission: 1.13 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 131
+Sky: 0.05 ms  (1.30%)
+Terrain: 3.20 ms  (81.94%)
+Ocean: 0.65 ms  (16.74%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 6
+Frames above 50.00 ms: 6
+Frames above 100.0 ms: 6
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2905016877
+New seed: 426072496
+
+========== CLIMATE ==========
+Profile: SAVANNA
+Temperature: 27.6318 C
+Humidity: 34.5677 %
+Variation: 1.07682
+=============================
+
+[WORLD REGENERATION]
+Generation number: 21
+Seed: 426072496
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 396308
+Isolated low samples: 57
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.94867 km2
+Maximum elevation: 82.4028 m
+Water availability: 0.342736
+Island size factor: 1.25677
+Evaporation factor: 0.130595
+Freezing factor: 0
+Cross-channel chance: 40.7 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 52.6339 %
+Required chance: 40.7 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 426072496
+River probability: 45.5762 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 68.7449 - 73.123 m
+Nominal depth: 10.4089 - 10.2726 m
+Profile roll: 48.9803 %
+[HYDRAULICS]
+Catchment estimate: 0.291276 km2
+Discharge index: 0.520551
+Average grade: 0 %
+Channel depth: 10.4089 - 10.2726 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1928.98 m
+Source X: -660.026 Y: -0.06 Z: -934.644
+End X: -720.153 Y: -0.06 Z: 945
+Width: 102.953 - 83.0654 m
+
+[HYDROLOGY]
+Ocean connected samples: 402394
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 6086
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1161
+Minimum center depth: 9.28502 m
+Average center depth: 11.3129 m
+Maximum center depth: 37.8458 m
+Minimum sampled 12m corridor depth: 9.28502 m
+Shallowest center X: -722.004 Z: 594
+Indicative draft with 1.5m clearance: 7.78502 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 38.4408 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 426072496
+Type: HIGHLANDS
+Highest point: 82.4028 m
+Lowest point: -38 m
+Land area: 3.82543e+06 m2
+Buildable estimate: 77.1134 %
+CPU generation: 351.046 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.19148 km2
+Largest continuous square: 450 x 450 m
+Square area: 202500 m2
+Center X: 639 Z: 207
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 426072496
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 426072496
+New seed: 2884809002
+
+========== CLIMATE ==========
+Profile: ARID
+Temperature: 11.0818 C
+Humidity: 9.436 %
+Variation: 0.654946
+=============================
+
+[WORLD REGENERATION]
+Generation number: 22
+Seed: 2884809002
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 410019
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.67218 km2
+Maximum elevation: 11.489 m
+Water availability: 0.201909
+Island size factor: 1.21197
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 44.8303 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 46.6784 %
+Required chance: 44.8303 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2884809002
+River probability: 31.7596 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 86.1246 - 91.3802 m
+Nominal depth: 17.9531 - 18.6603 m
+Profile roll: 88.4756 %
+[HYDRAULICS]
+Catchment estimate: 0.140292 km2
+Discharge index: 0.283594
+Average grade: 0 %
+Channel depth: 17.9531 - 18.6603 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1914.53 m
+Source X: -770.002 Y: -0.06 Z: -895.445
+End X: -449.553 Y: -0.06 Z: 845.998
+Width: 121.848 - 107.268 m
+
+[HYDROLOGY]
+Ocean connected samples: 418010
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 7991
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1132
+Minimum center depth: 16.4336 m
+Average center depth: 19.3968 m
+Maximum center depth: 38.0597 m
+Minimum sampled 12m corridor depth: 16.4113 m
+Shallowest center X: -546.669 Z: -551.351
+Indicative draft with 1.5m clearance: 14.9113 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 40.574 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2884809002
+Type: LOWLANDS
+Highest point: 11.489 m
+Lowest point: -38.06 m
+Land area: 3.51036e+06 m2
+Buildable estimate: 92.7996 %
+CPU generation: 343.864 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.93607 km2
+Largest continuous square: 1147.5 x 1147.5 m
+Square area: 1.31676e+06 m2
+Center X: 245.25 Z: 128.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2884809002
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2884809002
+New seed: 2207008394
+
+========== CLIMATE ==========
+Profile: COLD MEADOW
+Temperature: 11.3794 C
+Humidity: 53.0081 %
+Variation: 1.14065
+=============================
+
+[WORLD REGENERATION]
+Generation number: 23
+Seed: 2207008394
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 426501
+Isolated low samples: 11
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.33819 km2
+Maximum elevation: 11.8242 m
+Water availability: 0.672487
+Island size factor: 1.15554
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 46.3058 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 31.6535 %
+Required chance: 46.3058 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2207008394
+River probability: 74.3447 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 55.3209 - 54.8321 m
+Nominal depth: 12.1688 - 12.8588 m
+Profile roll: 40.441 %
+[HYDRAULICS]
+Catchment estimate: 0.185652 km2
+Discharge index: 0.92607
+Average grade: 0 %
+Channel depth: 12.1688 - 12.8588 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1598.05 m
+Source X: -544.449 Y: -0.06 Z: -796.865
+End X: -431.623 Y: -0.06 Z: 737.999
+Width: 61.622 - 72.6609 m
+
+[HYDROLOGY]
+Ocean connected samples: 430541
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4040
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 957
+Minimum center depth: 0.499575 m
+Average center depth: 12.9273 m
+Maximum center depth: 27.7645 m
+Minimum sampled 12m corridor depth: 0.499575 m
+Shallowest center X: -544.449 Z: -796.865
+Indicative draft with 1.5m clearance: 0 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.6184 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2207008394
+Type: LOWLANDS
+Highest point: 11.8242 m
+Lowest point: -38 m
+Land area: 3.25638e+06 m2
+Buildable estimate: 91.6634 %
+CPU generation: 338.05 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.77885 km2
+Largest continuous square: 1125 x 1125 m
+Square area: 1.26562e+06 m2
+Center X: 216 Z: 4.5
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 2207008394
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 2207008394
+New seed: 1210645967
+
+========== CLIMATE ==========
+Profile: COLD MEADOW
+Temperature: 2.86443 C
+Humidity: 48.7441 %
+Variation: 1.32219
+=============================
+
+[WORLD REGENERATION]
+Generation number: 24
+Seed: 1210645967
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 415565
+Isolated low samples: 497
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.5498 km2
+Maximum elevation: 94.294 m
+Water availability: 0.626437
+Island size factor: 1.1916
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 39.233 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 65.6608 %
+Required chance: 39.233 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 1210645967
+River probability: 70.9596 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 54.0364 - 52.1082 m
+Nominal depth: 11.001 - 11.156 m
+Profile roll: 57.5765 %
+[HYDRAULICS]
+Catchment estimate: 0.220968 km2
+Discharge index: 0.932111
+Average grade: 0 %
+Channel depth: 11.001 - 11.156 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1648.62 m
+Source X: -783.532 Y: -0.06 Z: -975.925
+End X: 727.878 Y: -0.06 Z: -697.433
+Width: 60.4564 - 76.9848 m
+
+[HYDROLOGY]
+Ocean connected samples: 419400
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3835
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 980
+Minimum center depth: 9.96912 m
+Average center depth: 11.7366 m
+Maximum center depth: 25.5274 m
+Minimum sampled 12m corridor depth: 9.83334 m
+Shallowest center X: -578.835 Z: -753.236
+Indicative draft with 1.5m clearance: 8.33334 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 42.4641 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 1210645967
+Type: HIGHLANDS
+Highest point: 94.294 m
+Lowest point: -38 m
+Land area: 3.47215e+06 m2
+Buildable estimate: 74.9743 %
+CPU generation: 341.516 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.00969 km2
+Largest continuous square: 504 x 504 m
+Square area: 254016 m2
+Center X: -225 Z: -346.5
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 1210645967
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 1210645967
+New seed: 1175349878
+
+========== CLIMATE ==========
+Profile: DRY GRASSLAND
+Temperature: 21.1503 C
+Humidity: 37.0112 %
+Variation: 1.08317
+=============================
+
+[WORLD REGENERATION]
+Generation number: 25
+Seed: 1175349878
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 482167
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.21118 km2
+Maximum elevation: 83.6112 m
+Water availability: 0.446055
+Island size factor: 0.940463
+Evaporation factor: 0.0536661
+Freezing factor: 0
+Cross-channel chance: 38.3028 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 29.8413 %
+Required chance: 38.3028 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 1175349878
+River probability: 49.7481 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 59.9432 - 59.8696 m
+Nominal depth: 16.6781 - 17.6913 m
+Profile roll: 69.5452 %
+[HYDRAULICS]
+Catchment estimate: 0.09234 km2
+Discharge index: 0.553822
+Average grade: 0 %
+Channel depth: 16.6781 - 17.6913 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1736.25 m
+Source X: 395.821 Y: -0.06 Z: -900
+End X: 416.421 Y: -0.06 Z: 809.986
+Width: 65.9855 - 71.0645 m
+
+[HYDROLOGY]
+Ocean connected samples: 485975
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3808
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1068
+Minimum center depth: 6.34966 m
+Average center depth: 17.3956 m
+Maximum center depth: 22.8094 m
+Minimum sampled 12m corridor depth: 6.34765 m
+Shallowest center X: 416.32 Z: 800.987
+Indicative draft with 1.5m clearance: 4.84765 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 37.3264 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 1175349878
+Type: HIGHLANDS
+Highest point: 83.6112 m
+Lowest point: -38 m
+Land area: 2.13407e+06 m2
+Buildable estimate: 67.5991 %
+CPU generation: 310.602 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.05962 km2
+Largest continuous square: 364.5 x 364.5 m
+Square area: 132860 m2
+Center X: -339.75 Z: -303.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 1175349878
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 1175349878
+New seed: 758893585
+
+========== CLIMATE ==========
+Profile: SAVANNA
+Temperature: 23.0371 C
+Humidity: 35.6885 %
+Variation: 0.931861
+=============================
+
+[WORLD REGENERATION]
+Generation number: 26
+Seed: 758893585
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 465310
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.55253 km2
+Maximum elevation: 10.6122 m
+Water availability: 0.410295
+Island size factor: 1.01045
+Evaporation factor: 0.0751406
+Freezing factor: 0
+Cross-channel chance: 44.3715 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 97.7071 %
+Required chance: 44.3715 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 758893585
+River probability: 47.8701 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 45.0944 - 43.1405 m
+Nominal depth: 8.76379 - 8.47885 m
+Profile roll: 57.4579 %
+[HYDRAULICS]
+Catchment estimate: 0.118908 km2
+Discharge index: 0.584212
+Average grade: 0 %
+Channel depth: 8.76379 - 8.47885 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1498.07 m
+Source X: -532.64 Y: -0.06 Z: -909.216
+End X: 816.078 Y: -0.06 Z: -718.768
+Width: 60.1469 - 51.6425 m
+
+[HYDROLOGY]
+Ocean connected samples: 467947
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 2637
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 898
+Minimum center depth: 7.68423 m
+Average center depth: 9.83401 m
+Maximum center depth: 27.2104 m
+Minimum sampled 12m corridor depth: 7.51454 m
+Shallowest center X: 594.109 Z: -641.796
+Indicative draft with 1.5m clearance: 6.01454 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 38.6396 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 758893585
+Type: LOWLANDS
+Highest point: 10.6122 m
+Lowest point: -38 m
+Land area: 2.49913e+06 m2
+Buildable estimate: 90.8811 %
+CPU generation: 327.211 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.06327 km2
+Largest continuous square: 1089 x 1089 m
+Square area: 1.18592e+06 m2
+Center X: 9 Z: -4.5
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 758893585
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 758893585
+Frame samples: 155
+Average FPS: 46.15
+1% Low FPS: 2.63
+Average frame: 21.67 ms
+Fastest frame: 6.29 ms
+Slowest frame: 382.01 ms
+
+[CPU / PRESENTATION]
+Render submission: 1.01 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 155
+Sky: 0.05 ms  (1.30%)
+Terrain: 3.17 ms  (82.16%)
+Ocean: 0.64 ms  (16.52%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.86 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 6
+Frames above 50.00 ms: 6
+Frames above 100.0 ms: 6
+========================================
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 758893585
+New seed: 323798959
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: -6.55694 C
+Humidity: 29.9628 %
+Variation: 0.743479
+=============================
+
+[WORLD REGENERATION]
+Generation number: 27
+Seed: 323798959
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 472726
+Isolated low samples: 5
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.40226 km2
+Maximum elevation: 223.097 m
+Water availability: 0.355141
+Island size factor: 0.980257
+Evaporation factor: 0
+Freezing factor: 0.505024
+Cross-channel chance: 15.7818 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 58.8385 %
+Required chance: 15.7818 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 323798959
+River probability: 42.6009 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 52.3832 - 55.0171 m
+Nominal depth: 10.2964 - 10.5552 m
+Profile roll: 48.5308 %
+[HYDRAULICS]
+Catchment estimate: 0.125064 km2
+Discharge index: 0.453179
+Average grade: 0 %
+Channel depth: 10.2964 - 10.5552 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1933.08 m
+Source X: -765.146 Y: -0.06 Z: -761.776
+End X: 656.804 Y: -0.06 Z: -575.21
+Width: 57.6634 - 81.0495 m
+
+[HYDROLOGY]
+Ocean connected samples: 476911
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 4185
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1142
+Minimum center depth: 9.34713 m
+Average center depth: 11.1953 m
+Maximum center depth: 31.1163 m
+Minimum sampled 12m corridor depth: 9.21102 m
+Shallowest center X: -522.884 Z: -584.702
+Indicative draft with 1.5m clearance: 7.71102 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 35.737 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 323798959
+Type: MOUNTAINOUS
+Highest point: 223.097 m
+Lowest point: -38 m
+Land area: 2.31751e+06 m2
+Buildable estimate: 62.1268 %
+CPU generation: 321.842 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.09233 km2
+Largest continuous square: 522 x 522 m
+Square area: 272484 m2
+Center X: 396 Z: 603
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 323798959
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 323798959
+New seed: 944718126
+
+========== CLIMATE ==========
+Profile: SAVANNA
+Temperature: 29.5538 C
+Humidity: 21.811 %
+Variation: 0.870861
+=============================
+
+[WORLD REGENERATION]
+Generation number: 28
+Seed: 944718126
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 450256
+Isolated low samples: 270
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.85191 km2
+Maximum elevation: 35.8335 m
+Water availability: 0.153113
+Island size factor: 1.06807
+Evaporation factor: 0.182445
+Freezing factor: 0
+Cross-channel chance: 44.3523 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 60.9694 %
+Required chance: 44.3523 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 944718126
+River probability: 25.9241 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 59.606 - 64.1036 m
+Nominal depth: 8.84981 - 8.51499 m
+Profile roll: 55.4995 %
+[HYDRAULICS]
+Catchment estimate: 0.153576 km2
+Discharge index: 0.214714
+Average grade: 0 %
+Channel depth: 8.84981 - 8.51499 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1963.53 m
+Source X: 532.679 Y: -0.06 Z: -783.149
+End X: 596.353 Y: -0.06 Z: 917.418
+Width: 85.8658 - 84.529 m
+
+[HYDROLOGY]
+Ocean connected samples: 455427
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 5171
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1160
+Minimum center depth: 0.741399 m
+Average center depth: 8.80189 m
+Maximum center depth: 11.893 m
+Minimum sampled 12m corridor depth: 0.657625 m
+Shallowest center X: 532.679 Z: -783.149
+Indicative draft with 1.5m clearance: 0 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.4088 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 944718126
+Type: ROLLING HILLS
+Highest point: 35.8335 m
+Lowest point: -38 m
+Land area: 2.7472e+06 m2
+Buildable estimate: 75.1224 %
+CPU generation: 333.781 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.5665 km2
+Largest continuous square: 495 x 495 m
+Square area: 245025 m2
+Center X: -544.5 Z: -189
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 944718126
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 944718126
+New seed: 1644597934
+
+========== CLIMATE ==========
+Profile: TUNDRA
+Temperature: -3.94346 C
+Humidity: 39.6557 %
+Variation: 0.990286
+=============================
+
+[WORLD REGENERATION]
+Generation number: 29
+Seed: 1644597934
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 455938
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.74232 km2
+Maximum elevation: 35.8661 m
+Water availability: 0.480741
+Island size factor: 1.04734
+Evaporation factor: 0
+Freezing factor: 0.281225
+Cross-channel chance: 44.7468 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 6.2035 %
+Required chance: 44.7468 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 1644597934
+River probability: 54.7163 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: MAJOR NATURAL STRAIT
+Nominal width: 81.812 - 78.7013 m
+Nominal depth: 23.2947 - 24.5815 m
+Profile roll: 97.9184 %
+[HYDRAULICS]
+Catchment estimate: 0.0972 km2
+Discharge index: 0.522483
+Average grade: 0 %
+Channel depth: 23.2947 - 24.5815 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1513.5 m
+Source X: 398.561 Y: -0.06 Z: -703.803
+End X: 766.919 Y: -0.06 Z: 656.732
+Width: 112.933 - 96.7606 m
+
+[HYDROLOGY]
+Ocean connected samples: 461203
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 5265
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 887
+Minimum center depth: 21.1751 m
+Average center depth: 24.8819 m
+Maximum center depth: 36.9655 m
+Minimum sampled 12m corridor depth: 21.1751 m
+Shallowest center X: 377.995 Z: -683.641
+Indicative draft with 1.5m clearance: 19.6751 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 37.0845 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 1644597934
+Type: ROLLING HILLS
+Highest point: 35.8661 m
+Lowest point: -38 m
+Land area: 2.6357e+06 m2
+Buildable estimate: 80.3039 %
+CPU generation: 321.732 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.50131 km2
+Largest continuous square: 387 x 387 m
+Square area: 149769 m2
+Center X: -310.5 Z: 274.5
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 1644597934
+
+[WORLD SEED]
+Generation mode: RANDOM
+Previous seed: 1644597934
+New seed: 1646458558
+
+========== CLIMATE ==========
+Profile: TEMPERATE MEADOW
+Temperature: 33.9734 C
+Humidity: 61.0868 %
+Variation: 0.839525
+=============================
+
+[WORLD REGENERATION]
+Generation number: 30
+Seed: 1646458558
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 487344
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.10634 km2
+Maximum elevation: 11.313 m
+Water availability: 0.643181
+Island size factor: 0.917899
+Evaporation factor: 0.116556
+Freezing factor: 0
+Cross-channel chance: 44.0482 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 59.4446 %
+Required chance: 44.0482 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 1646458558
+River probability: 66.004 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 49.1028 - 51.6012 m
+Nominal depth: 9.29598 - 9.30751 m
+Profile roll: 5.02857 %
+[HYDRAULICS]
+Catchment estimate: 0.046332 km2
+Discharge index: 0.750574
+Average grade: 0 %
+Channel depth: 9.29598 - 9.30751 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1832.51 m
+Source X: -428.911 Y: -0.06 Z: -776.299
+End X: 162.01 Y: -0.06 Z: 855
+Width: 62.6774 - 58.8368 m
+
+[HYDROLOGY]
+Ocean connected samples: 491089
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3745
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1086
+Minimum center depth: 8.38709 m
+Average center depth: 10.2863 m
+Maximum center depth: 26.7612 m
+Minimum sampled 12m corridor depth: 8.31421 m
+Shallowest center X: -94.3662 Z: -92.0014
+Indicative draft with 1.5m clearance: 6.81421 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 39.3529 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 1646458558
+Type: LOWLANDS
+Highest point: 11.313 m
+Lowest point: -38 m
+Land area: 2.03051e+06 m2
+Buildable estimate: 91.1122 %
+CPU generation: 321.064 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 1.68188 km2
+Largest continuous square: 598.5 x 598.5 m
+Square area: 358202 m2
+Center X: -321.75 Z: 600.75
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+[World] New seed: 1646458558
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 202
+Average FPS: 66.29
+1% Low FPS: 2.80
+Average frame: 15.08 ms
+Fastest frame: 1.51 ms
+Slowest frame: 364.08 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.63 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 202
+Sky: 0.05 ms  (1.29%)
+Terrain: 3.19 ms  (81.72%)
+Ocean: 0.66 ms  (16.97%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.90 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 8
+Frames above 50.00 ms: 5
+Frames above 100.0 ms: 4
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 84
+Average FPS: 27.69
+1% Low FPS: 8.61
+Average frame: 36.11 ms
+Fastest frame: 32.06 ms
+Slowest frame: 116.16 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.00 ms
+Swap window: 0.14 ms
+
+[GPU RENDERING]
+GPU samples: 84
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.18 ms  (81.52%)
+Ocean: 0.67 ms  (17.18%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.90 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 80
+Frames above 50.00 ms: 3
+Frames above 100.0 ms: 2
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.15
+Average frame: 33.62 ms
+Fastest frame: 33.12 ms
+Slowest frame: 34.31 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.25 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.19 ms  (81.55%)
+Ocean: 0.67 ms  (17.14%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.79
+1% Low FPS: 29.21
+Average frame: 33.57 ms
+Fastest frame: 33.05 ms
+Slowest frame: 34.24 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.29%)
+Terrain: 3.19 ms  (81.44%)
+Ocean: 0.68 ms  (17.25%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.73
+1% Low FPS: 28.92
+Average frame: 33.64 ms
+Fastest frame: 33.38 ms
+Slowest frame: 34.58 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.21 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.19 ms  (81.46%)
+Ocean: 0.67 ms  (17.24%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.78
+1% Low FPS: 29.48
+Average frame: 33.58 ms
+Fastest frame: 33.33 ms
+Slowest frame: 33.92 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.20 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.19 ms  (81.55%)
+Ocean: 0.67 ms  (17.15%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 29.38
+Average frame: 33.61 ms
+Fastest frame: 33.35 ms
+Slowest frame: 34.04 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.19 ms  (81.51%)
+Ocean: 0.67 ms  (17.17%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 29.36
+Average frame: 33.61 ms
+Fastest frame: 33.35 ms
+Slowest frame: 34.06 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.29%)
+Terrain: 3.19 ms  (81.65%)
+Ocean: 0.67 ms  (17.04%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.78
+1% Low FPS: 29.28
+Average frame: 33.58 ms
+Fastest frame: 32.94 ms
+Slowest frame: 34.15 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.29%)
+Terrain: 3.19 ms  (81.59%)
+Ocean: 0.67 ms  (17.09%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.02
+Average frame: 33.61 ms
+Fastest frame: 33.16 ms
+Slowest frame: 34.46 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.21 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.19 ms  (81.50%)
+Ocean: 0.67 ms  (17.19%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.77
+1% Low FPS: 29.31
+Average frame: 33.59 ms
+Fastest frame: 33.36 ms
+Slowest frame: 34.11 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.21 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.29%)
+Terrain: 3.19 ms  (81.57%)
+Ocean: 0.67 ms  (17.12%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 28.66
+Average frame: 33.61 ms
+Fastest frame: 33.28 ms
+Slowest frame: 34.89 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.05 ms  (1.28%)
+Terrain: 3.19 ms  (81.54%)
+Ocean: 0.67 ms  (17.14%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 3.91 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.29
+Average frame: 33.60 ms
+Fastest frame: 33.24 ms
+Slowest frame: 34.15 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.06 ms  (1.29%)
+Terrain: 3.55 ms  (81.52%)
+Ocean: 0.75 ms  (17.17%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 4.36 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.16
+Average frame: 33.62 ms
+Fastest frame: 33.33 ms
+Slowest frame: 34.29 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.08 ms  (1.30%)
+Terrain: 4.89 ms  (81.16%)
+Ocean: 1.06 ms  (17.52%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 6.03 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 89
+Average FPS: 29.57
+1% Low FPS: 19.87
+Average frame: 33.81 ms
+Fastest frame: 33.30 ms
+Slowest frame: 50.32 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 0.09 ms
+
+[GPU RENDERING]
+GPU samples: 89
+Sky: 0.15 ms  (1.44%)
+Terrain: 8.21 ms  (78.59%)
+Ocean: 2.08 ms  (19.96%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 10.44 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 1
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 89
+Average FPS: 29.57
+1% Low FPS: 23.68
+Average frame: 33.82 ms
+Fastest frame: 31.64 ms
+Slowest frame: 42.22 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.39 ms
+Swap window: 0.20 ms
+
+[GPU RENDERING]
+GPU samples: 89
+Sky: 0.16 ms  (1.46%)
+Terrain: 8.79 ms  (78.17%)
+Ocean: 2.29 ms  (20.36%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 11.24 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 86
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 89
+Average FPS: 29.52
+1% Low FPS: 26.03
+Average frame: 33.87 ms
+Fastest frame: 32.35 ms
+Slowest frame: 38.41 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.52 ms
+Swap window: 0.18 ms
+
+[GPU RENDERING]
+GPU samples: 89
+Sky: 0.14 ms  (1.43%)
+Terrain: 7.60 ms  (78.95%)
+Ocean: 1.89 ms  (19.62%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 9.63 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 88
+Average FPS: 29.25
+1% Low FPS: 16.34
+Average frame: 34.19 ms
+Fastest frame: 33.21 ms
+Slowest frame: 61.19 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.94 ms
+Swap window: 0.20 ms
+
+[GPU RENDERING]
+GPU samples: 88
+Sky: 0.08 ms  (1.30%)
+Terrain: 5.25 ms  (81.08%)
+Ocean: 1.14 ms  (17.60%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 6.48 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 1
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 90
+Average FPS: 29.68
+1% Low FPS: 28.67
+Average frame: 33.69 ms
+Fastest frame: 33.34 ms
+Slowest frame: 34.88 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.32 ms
+Swap window: 0.14 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.09 ms  (1.32%)
+Terrain: 5.25 ms  (81.15%)
+Ocean: 1.13 ms  (17.52%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 6.48 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 235
+Average FPS: 78.20
+1% Low FPS: 26.29
+Average frame: 12.79 ms
+Fastest frame: 1.74 ms
+Slowest frame: 39.24 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.30 ms
+Swap window: 0.14 ms
+
+[GPU RENDERING]
+GPU samples: 235
+Sky: 0.06 ms  (1.40%)
+Terrain: 3.50 ms  (82.21%)
+Ocean: 0.70 ms  (16.38%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 4.26 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 46
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 1646458558
+Frame samples: 416
+Average FPS: 138.50
+1% Low FPS: 121.25
+Average frame: 7.22 ms
+Fastest frame: 6.62 ms
+Slowest frame: 8.52 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.25 ms
+Swap window: 0.09 ms
+
+[GPU RENDERING]
+GPU samples: 416
+Sky: 0.08 ms  (2.60%)
+Terrain: 2.50 ms  (85.57%)
+Ocean: 0.35 ms  (11.80%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 2.93 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+[Engine] Shutdown complete.

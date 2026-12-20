@@ -1,0 +1,34 @@
+
+        void prepareVisibility(
+            const Pelagos::Frustum& frustum,
+            bool enabled,
+            bool water)
+        {
+            visibility.prepare(
+                chunkGrid,
+                frustum,
+                enabled,
+                water
+            );
+        }
+
+        void drawVisible() const
+        {
+            visibility.draw(vao);
+        }
+
+        void reportVisibility(const char* name)
+        {
+            visibility.report(name);
+        }
+
+        void resetVisibilityTiming()
+        {
+            visibility.resetTiming();
+        }
+
+        std::uint32_t submittedTriangles() const
+        {
+            return visibility.submittedTriangles();
+        }
+

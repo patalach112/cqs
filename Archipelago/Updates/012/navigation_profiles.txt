@@ -1,0 +1,175 @@
+
+                // Navigable waterways V1.
+                // Independent deterministic hydraulic profile.
+
+                const std::uint32_t profileSeed =
+                    hash(
+                        seed
+                        ^ 0x63B81A27u
+                        ^ (
+                            static_cast<std::uint32_t>(river)
+                            * 0x9E3779B9u
+                        )
+                    );
+
+                const float profileRoll =
+                    static_cast<float>(profileSeed >> 8)
+                    / 16777216.0f;
+
+                const float sizeVariation =
+                    static_cast<float>(
+                        hash(profileSeed ^ 0xA51D82C3u) >> 8
+                    ) / 16777216.0f;
+
+                const float depthVariation =
+                    static_cast<float>(
+                        hash(profileSeed ^ 0x71E46259u) >> 8
+                    ) / 16777216.0f;
+
+                const bool wideFreshwater =
+                    !crossing
+                    && profileRoll < 0.30f
+                    && waterAvailability > 0.22f;
+
+                const bool deepChannel =
+                    crossing && profileRoll >= 0.60f;
+
+                const bool majorStrait =
+                    crossing && profileRoll >= 0.90f;
+
+                const char* navigationProfile =
+                    "FRESHWATER";
+
+                if (crossing)
+                {
+                    const float marineSize =
+                        std::clamp(
+                            islandFactor,
+                            0.72f,
+                            1.35f
+                        );
+
+                    if (majorStrait)
+                    {
+                        navigationProfile =
+                            "MAJOR NATURAL STRAIT";
+
+                        baseRadius =
+                            (38.0f + sizeVariation * 15.0f)
+                            * marineSize;
+
+                        baseDepth =
+                            (18.0f + depthVariation * 6.0f)
+                            * std::sqrt(marineSize);
+                    }
+                    else if (deepChannel)
+                    {
+                        navigationProfile =
+                            "DEEP SHIPPING CHANNEL";
+
+                        baseRadius =
+                            (29.0f + sizeVariation * 10.0f)
+                            * marineSize;
+
+                        baseDepth =
+                            (13.0f + depthVariation * 5.0f)
+                            * std::sqrt(marineSize);
+                    }
+                    else
+                    {
+                        navigationProfile =
+                            "NATURAL MARINE CHANNEL";
+
+                        baseRadius =
+                            (22.0f + sizeVariation * 8.0f)
+                            * marineSize;
+
+                        baseDepth =
+                            (8.5f + depthVariation * 3.5f)
+                            * std::sqrt(marineSize);
+                    }
+
+                    baseRadius = std::max(
+                        baseRadius,
+                        19.0f
+                    );
+
+                    baseDepth = std::max(
+                        baseDepth,
+                        7.5f
+                    );
+
+                    endRadius =
+                        baseRadius
+                        * (0.95f + sizeVariation * 0.17f);
+
+                    endDepth =
+                        baseDepth
+                        * (0.96f + depthVariation * 0.12f);
+                }
+                else
+                {
+                    // Freshwater retains climate and catchment influence.
+
+                    const float widthMultiplier =
+                        wideFreshwater
+                        ? 1.15f + sizeVariation * 0.16f
+                        : 1.0f + sizeVariation * 0.065f;
+
+                    const float depthMultiplier =
+                        1.40f
+                        + depthVariation * 0.38f
+                        + waterAvailability * 0.16f;
+
+                    baseRadius *= widthMultiplier;
+                    endRadius *= widthMultiplier;
+
+                    baseDepth *= depthMultiplier;
+                    endDepth *= depthMultiplier;
+
+                    baseDepth = std::clamp(
+                        baseDepth,
+                        0.90f,
+                        4.2f
+                    );
+
+                    endDepth = std::clamp(
+                        endDepth,
+                        1.60f,
+                        8.5f
+                    );
+
+                    if (wideFreshwater)
+                    {
+                        navigationProfile =
+                            "WIDE FRESHWATER RIVER";
+
+                        endDepth =
+                            std::min(
+                                endDepth * 1.12f,
+                                9.5f
+                            );
+                    }
+
+                    if (terminal)
+                    {
+                        navigationProfile =
+                            "INLAND RIVER AND BASIN";
+                    }
+                }
+
+                std::cout
+                    << "\n[WATERWAY PROFILE]\n"
+                    << "Class: "
+                    << navigationProfile << '\n'
+                    << "Nominal width: "
+                    << baseRadius * 2.0f
+                    << " - "
+                    << endRadius * 2.0f << " m\n"
+                    << "Nominal depth: "
+                    << baseDepth
+                    << " - "
+                    << endDepth << " m\n"
+                    << "Profile roll: "
+                    << profileRoll * 100.0f << " %\n";
+

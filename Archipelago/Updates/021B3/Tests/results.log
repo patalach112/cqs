@@ -1,0 +1,54 @@
+
+=============================
+ BOULDER PHYSICS V1 TESTS
+=============================
+[PASS] Elliptical shape
+[PASS] Direct impact
+[PASS] Surface sliding
+[PASS] Center recovery
+[PASS] Rotated boulder
+[PASS] Sprint at 120 Hz
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 64 x 64
+Terrain samples: 4225
+Cell spacing: 4 m
+Collision memory: 0.0161171 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[PLAYER WATER SURFACE]
+Ocean samples: 4225
+Freshwater triangles: 0
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[PASS] Negative coordinates
+[PASS] Generator consistency
+[PASS] Chunk boundary refresh
+[PASS] Unsafe spawn rejected
+[PASS] Boulder landing support
+[PASS] No automatic wall climbing
+[PASS] SpawnFinder integration
+[PASS] Seed change
+
+[PLAYER TERRAIN SURFACE]
+Revision: 2
+Resolution: 64 x 64
+Terrain samples: 4225
+Cell spacing: 4 m
+Collision memory: 0.0161171 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[PLAYER WATER SURFACE]
+Ocean samples: 4225
+Freshwater triangles: 0
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[PASS] World regeneration cleanup
+[PASS] Cache cleanup
+
+[BOULDER PHYSICS] ALL TESTS PASSED

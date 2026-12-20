@@ -1,0 +1,15 @@
+
+        Archipelago::PlayerController player;
+
+        std::cout
+            << "\n[ARCHIPELAGO PLAYER CONTROLLER]\n"
+            << "Version: 1.0\n"
+            << "Physics frequency: 120 Hz\n"
+            << "Gravity: 9.81 m/s2\n"
+            << "Walking speed: 1.80 m/s\n"
+            << "Running speed: 5.70 m/s\n"
+            << "Eye height: 1.68 m\n"
+            << "F8: Player / Free flight\n"
+            << "F9: Respawn on island\n"
+            << std::endl;
+

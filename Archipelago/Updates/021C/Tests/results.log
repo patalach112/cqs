@@ -1,0 +1,47 @@
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 64 x 64
+Terrain samples: 4225
+Cell spacing: 4 m
+Collision memory: 0.0161171 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[PLAYER WATER SURFACE]
+Ocean samples: 4225
+Freshwater triangles: 0
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+
+[MEADOW GENERATOR TESTS]
+Wet climate: 4374
+Dry climate: 476
+Frozen climate: 0
+White flowers: 1318
+Yellow flowers: 1252
+Purple flowers: 816
+Broadleaf plants: 988
+
+[PLAYER TERRAIN SURFACE]
+Revision: 2
+Resolution: 64 x 64
+Terrain samples: 4225
+Cell spacing: 4 m
+Collision memory: 0.0161171 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[PLAYER WATER SURFACE]
+Ocean samples: 4225
+Freshwater triangles: 0
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[PASS] Deterministic generation
+[PASS] Climate distribution
+[PASS] Four plant variants
+[PASS] Boulder exclusion
+[PASS] Underwater exclusion
+[MEADOW] ALL TESTS PASSED

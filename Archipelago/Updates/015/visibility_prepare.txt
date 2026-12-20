@@ -1,0 +1,35 @@
+
+            const bool cullingKey =
+                SDL_GetKeyboardState(nullptr)[SDL_SCANCODE_F4];
+
+            if (cullingKey && !previousCullingKey)
+            {
+                frustumCulling = !frustumCulling;
+
+                terrain.resetVisibilityTiming();
+                ocean.resetVisibilityTiming();
+
+                std::cout
+                    << "\n[VISIBILITY] Frustum culling: "
+                    << (frustumCulling ? "ON" : "OFF")
+                    << std::endl;
+            }
+
+            previousCullingKey = cullingKey;
+
+            cameraFrustum.update(
+                visibilityProjection * visibilityView
+            );
+
+            terrain.prepareVisibility(
+                cameraFrustum,
+                frustumCulling,
+                false
+            );
+
+            ocean.prepareVisibility(
+                cameraFrustum,
+                frustumCulling,
+                true
+            );
+

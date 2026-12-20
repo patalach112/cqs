@@ -1,0 +1,53 @@
+
+        const bool meadowLoaded =
+            meadowTexture.load(
+                "Assets/Textures/Terrain/Grass/Meadow.jpg",
+                true
+            );
+
+        const bool wildLoaded =
+            wildTexture.load(
+                "Assets/Textures/Terrain/Grass/Wild.jpg",
+                true
+            );
+
+        const bool dryLoaded =
+            dryTexture.load(
+                "Assets/Textures/Terrain/Grass/Dry.jpg",
+                true
+            );
+
+        if (meadowLoaded)
+            meadowTexture.bind(5);
+        else
+            grassTexture.bind(5);
+
+        if (wildLoaded)
+            wildTexture.bind(6);
+        else if (meadowLoaded)
+            meadowTexture.bind(6);
+        else
+            grassTexture.bind(6);
+
+        if (dryLoaded)
+            dryTexture.bind(7);
+        else
+            grassTexture.bind(7);
+
+        worldShader.setInt("uMeadowTexture", 5);
+        worldShader.setInt("uWildTexture", 6);
+        worldShader.setInt("uDryTexture", 7);
+
+        glActiveTexture(GL_TEXTURE0);
+
+        std::cout
+            << "[CLIMATE] Meadow: "
+            << (meadowLoaded ? "OK" : "FALLBACK")
+            << '\n'
+            << "[CLIMATE] Wild: "
+            << (wildLoaded ? "OK" : "FALLBACK")
+            << '\n'
+            << "[CLIMATE] Dry: "
+            << (dryLoaded ? "OK" : "FALLBACK")
+            << '\n';
+

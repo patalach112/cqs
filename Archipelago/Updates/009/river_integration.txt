@@ -1,0 +1,122 @@
+
+        // Determine ocean connectivity BEFORE carving rivers.
+        // Freshwater channels must not become ocean flood-fill paths.
+        std::vector<std::uint8_t> oceanMask;
+
+        if (!ocean)
+        {
+            std::vector<float> originalHeights;
+
+            originalHeights.reserve(vertices.size());
+
+            for (const auto& vertex : vertices)
+            {
+                originalHeights.push_back(
+                    vertex.position.y
+                );
+            }
+
+            oceanMask = OceanConnectivity::generate(
+                originalHeights,
+                row,
+                row,
+                0.0f
+            );
+
+            const auto riverStart =
+                std::chrono::steady_clock::now();
+
+            const auto rivers =
+                RiverGenerator::generate(
+                    vertices,
+                    oceanMask,
+                    row,
+                    step,
+                    seed
+                );
+
+            riverIndexCount =
+                static_cast<GLsizei>(
+                    rivers.indices.size()
+                );
+
+            if (riverIndexCount > 0)
+            {
+                if (riverVAO == 0)
+                {
+                    glGenVertexArrays(1, &riverVAO);
+                    glGenBuffers(1, &riverVBO);
+                    glGenBuffers(1, &riverEBO);
+                }
+
+                glBindVertexArray(riverVAO);
+
+                glBindBuffer(
+                    GL_ARRAY_BUFFER,
+                    riverVBO
+                );
+
+                glBufferData(
+                    GL_ARRAY_BUFFER,
+                    rivers.vertices.size() * sizeof(Vertex),
+                    rivers.vertices.data(),
+                    GL_STATIC_DRAW
+                );
+
+                glBindBuffer(
+                    GL_ELEMENT_ARRAY_BUFFER,
+                    riverEBO
+                );
+
+                glBufferData(
+                    GL_ELEMENT_ARRAY_BUFFER,
+                    rivers.indices.size()
+                        * sizeof(std::uint32_t),
+                    rivers.indices.data(),
+                    GL_STATIC_DRAW
+                );
+
+                glEnableVertexAttribArray(0);
+
+                glVertexAttribPointer(
+                    0, 3, GL_FLOAT, GL_FALSE,
+                    sizeof(Vertex),
+                    reinterpret_cast<void*>(
+                        offsetof(Vertex, position)
+                    )
+                );
+
+                glEnableVertexAttribArray(1);
+
+                glVertexAttribPointer(
+                    1, 3, GL_FLOAT, GL_FALSE,
+                    sizeof(Vertex),
+                    reinterpret_cast<void*>(
+                        offsetof(Vertex, normal)
+                    )
+                );
+
+                glEnableVertexAttribArray(2);
+
+                glVertexAttribPointer(
+                    2, 3, GL_FLOAT, GL_FALSE,
+                    sizeof(Vertex),
+                    reinterpret_cast<void*>(
+                        offsetof(Vertex, color)
+                    )
+                );
+
+                glBindVertexArray(0);
+            }
+
+            const auto riverEnd =
+                std::chrono::steady_clock::now();
+
+            std::cout
+                << "River generation + upload: "
+                << std::chrono::duration<double, std::milli>(
+                    riverEnd - riverStart
+                ).count()
+                << " ms\n";
+        }
+

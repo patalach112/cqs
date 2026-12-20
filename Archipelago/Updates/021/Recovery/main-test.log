@@ -1,0 +1,9 @@
+In file included from ./Game/Player/PlayerController.hpp:4,
+                 from Updates/021/Main-new.cpp:1:
+./Game/Player/SpawnFinder.hpp: In static member function 'static Archipelago::SpawnFinder::Result Archipelago::SpawnFinder::find(const Archipelago::TerrainSurface&, uint32_t)':
+./Game/Player/SpawnFinder.hpp:160:17: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  160 |                 if (surface.waterAt(x, z).present)
+      |                 ^~
+./Game/Player/SpawnFinder.hpp:163:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  163 |                     if (h < 1.2f)
+      |                     ^~

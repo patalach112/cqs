@@ -1,0 +1,21 @@
+
+                // Wider deep-water corridor for ship hulls.
+                // Keep gradual bank transitions.
+
+                const float deepCore =
+                    sample.tidal
+                    ? 0.34f
+                    : 0.16f;
+
+                const float bankEdge =
+                    sample.tidal
+                    ? 1.035f
+                    : 1.05f;
+
+                const float bedShape =
+                    glm::smoothstep(
+                        deepCore,
+                        bankEdge,
+                        d
+                    );
+

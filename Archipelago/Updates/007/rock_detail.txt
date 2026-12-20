@@ -1,0 +1,47 @@
+
+        vec3 macroWeights =
+            pow(abs(normal), vec3(4.0));
+
+        macroWeights /= max(
+            macroWeights.x
+            + macroWeights.y
+            + macroWeights.z,
+            0.0001
+        );
+
+        vec3 distantRockX = textureGrad(
+            uRockTexture,
+            world.zy / 27.0,
+            worldDx.zy / 27.0,
+            worldDy.zy / 27.0
+        ).rgb;
+
+        vec3 distantRockY = textureGrad(
+            uRockTexture,
+            world.xz / 27.0,
+            worldDx.xz / 27.0,
+            worldDy.xz / 27.0
+        ).rgb;
+
+        vec3 distantRockZ = textureGrad(
+            uRockTexture,
+            world.xy / 27.0,
+            worldDx.xy / 27.0,
+            worldDy.xy / 27.0
+        ).rgb;
+
+        vec3 distantRock =
+            distantRockX * macroWeights.x
+            + distantRockY * macroWeights.y
+            + distantRockZ * macroWeights.z;
+
+        rock = mix(
+            rock,
+            distantRock,
+            0.78
+        );
+
+        rock *=
+            0.85
+            + patches * 0.30;
+

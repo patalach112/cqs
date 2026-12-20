@@ -1,0 +1,592 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.3-dev.7A
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[ANTI-ALIASING] Requested MSAA: 2x
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 2.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[ARCHIPELAGO GRASS REALISM V3]
+Version: 2.0
+Physics frequency: 120 Hz
+Gravity: 9.81 m/s2
+Walking speed: 3.40 m/s
+Running speed: 7.20 m/s
+Swimming speed: 2.25 m/s
+Fast swimming: 3.65 m/s
+Water movement: ENABLED
+Diving: ENABLED
+Movement interpolation: ENABLED
+Eye height: 1.68 m
+F8: Player / Free flight
+F9: Respawn on island
+
+[GEOMETRY LOD] Adaptive terrain LOD enabled.
+[GEOMETRY LOD] F7: Toggle geometry LOD.
+
+[PELAGOS VISIBILITY SYSTEM]
+Version: 1.0
+Terrain frustum culling: ENABLED
+Ocean frustum culling: ENABLED
+Multi-draw elements: ENABLED
+Index range merging: ENABLED
+F4: Toggle frustum culling
+
+
+[ANTI-ALIASING SYSTEM V1]
+Multisample buffers: 1
+Actual samples: 2
+MSAA: ENABLED
+[VEGETATION SYSTEM V3]
+Grass streaming: CPU ONLY
+Shared GPU instance buffer: ENABLED
+LOD batching: ENABLED
+Redundant upload suppression: ENABLED
+Maximum draw calls: 3
+Micro grass: ENABLED
+Medium grass: ENABLED
+Wild grass: ENABLED
+Near blades per instance: 125
+Middle blades per instance: 25
+Far blades per instance: 5
+Maximum distance: 70 m
+Streaming budget: 1.25 ms (soft)
+Toggle grass: F10
+
+[GEOLOGICAL ENVIRONMENT V2]
+Procedural stones: ENABLED
+Procedural boulders: ENABLED
+Cleavage rock geometry: ENABLED
+Contact and sun shadows: ENABLED
+Atmospheric rock haze: ENABLED
+LOD0/LOD1/LOD2: 512 / 128 / 32 triangles
+Maximum distance: 150 m (shadows up to 110 m)
+Toggle stones: F12
+
+
+[MEADOW SYSTEM V2.2]
+Procedural plants: ENABLED
+Plant variants: 9
+Geometry: GPU GENERATED
+Chunk size: 24 m
+Render distance: 55 m
+Toggle key: M
+[SHORELINE VEGETATION V1]
+Freshwater reeds: ENABLED
+Cattails: ENABLED
+Wet grass: ENABLED
+Dune grass: ENABLED
+Procedural geometry: ENABLED
+LOD levels: 3
+Shared GPU buffer: ENABLED
+Maximum draw calls: 3
+Chunk size: 16 m
+Render distance: 80 m
+Toggle shoreline vegetation: N
+
+[NATURAL COLOR PIPELINE V1]
+Fullscreen post-processing initialized.
+Texture format: RGBA8
+MSAA resolve: framebuffer blit
+Controls: B
+[NATURAL COLOR] Mode 2: Natural color + adaptive sharpening
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 84729521
+
+========== CLIMATE ==========
+Profile: TROPICAL
+Temperature: 25.1272 C
+Humidity: 92.5472 %
+Variation: 0.708226
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 84729521
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 468188
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.49425 km2
+Maximum elevation: 7.47735 m
+Water availability: 1.08802
+Island size factor: 0.99885
+Evaporation factor: 0.0114865
+Freezing factor: 0
+Cross-channel chance: 46.2134 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 33.1347 %
+Required chance: 46.2134 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 84729521
+River probability: 96 %
+Requested rivers: 2
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 46.4713 - 45.3944 m
+Nominal depth: 11.3232 - 11.9688 m
+Profile roll: 37.8093 %
+[HYDRAULICS]
+Catchment estimate: 0.081 km2
+Discharge index: 1.09482
+Average grade: 0 %
+Channel depth: 11.3232 - 11.9688 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1839.69 m
+Source X: -935.974 Y: -0.06 Z: -237.386
+End X: 660.842 Y: -0.06 Z: -684.935
+Width: 51.1556 - 57.1168 m
+
+[WATERWAY PROFILE]
+Class: FRESHWATER
+Nominal width: 25.2986 - 52.3365 m
+Nominal depth: 3.13443 - 7.93187 m
+Profile roll: 87.3502 %
+[HYDRAULICS]
+Catchment estimate: 0.159084 km2
+Discharge index: 1.31237
+Average grade: 0.993364 %
+Channel depth: 3.13443 - 7.93187 m
+
+[RIVER 2]
+Type: OCEAN OUTLET
+Length: 672.475 m
+Source X: 0 Y: 6.30013 Z: 144
+End X: -45.1431 Y: -0.65 Z: 784.573
+Width: 25.8909 - 44.0793 m
+
+[HYDROLOGY]
+Ocean connected samples: 471689
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3501
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1083
+Minimum center depth: 10.3614 m
+Average center depth: 12.3207 m
+Maximum center depth: 25.2519 m
+Minimum sampled 12m corridor depth: 10.1398 m
+Shallowest center X: -648.003 Z: -234.451
+Indicative draft with 1.5m clearance: 8.63976 m
+
+[RIVER SUMMARY]
+Generated rivers: 2
+Water vertices: 1929
+Water triangles: 3151
+
+[PLAYER WATER SURFACE]
+Ocean samples: 591361
+Freshwater triangles: 3151
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[WORLD CLEANUP] Current freshwater triangles: 3151
+River generation + upload: 50.683 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 84729521
+Type: COASTAL PLAINS
+Highest point: 7.47735 m
+Lowest point: -38 m
+Land area: 2.41441e+06 m2
+Buildable estimate: 90.8614 %
+CPU generation: 423.184 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.02457 km2
+Largest continuous square: 621 x 621 m
+Square area: 385641 m2
+Center X: -355.5 Z: 126
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 768 x 768
+Terrain samples: 591361
+Cell spacing: 4.5 m
+Collision memory: 2.25586 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[WORLD SURFACE] TERRAIN
+
+[ADAPTIVE TERRAIN LOD]
+Version: 1.0
+Full resolution chunks: 1024
+Reduced geometry available: 749
+Protected chunks: 275
+Additional LOD triangles: 161784
+Additional index memory: 1.85147 MiB
+LOD generation: 10.7328 ms
+Protected water depth: 4 m
+Shared border vertices: YES
+Source geometry preserved: YES
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 24 x 24
+Shared vertices: 591361
+Total indices: 3538944
+Total triangles: 1179648
+Land chunks: 149
+Sea-level crossing chunks: 105
+Submerged chunks: 770
+Chunk metadata: 100 KiB
+Chunk preparation: 30.2676 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+
+[WORLD SURFACE] OCEAN
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 16 x 16
+Shared vertices: 263169
+Total indices: 1572864
+Total triangles: 524288
+Land chunks: 0
+Sea-level crossing chunks: 1024
+Submerged chunks: 0
+Chunk metadata: 100 KiB
+Chunk preparation: 8.6481 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+[World] Seed: 84729521
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+[GRASS V3] Cache reset. Seed: 84729521
+[GEOLOGY] Environment cache reset. Seed: 84729521
+[MEADOW] World cache cleared. Seed: 84729521
+[SHORELINE] Cache reset. Seed: 84729521
+
+[NATURAL COLOR RESOURCES]
+Resolution: 1280 x 720
+Color texture: 3.51562 MiB
+Framebuffer: COMPLETE
+Fullscreen triangles: 1
+[NATURAL COLOR] First fullscreen pass submitted.
+[NATURAL COLOR] Mode 3: Split comparison
+[NATURAL COLOR] Mode 0: OFF - Original image
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 0
+Frustum rejected chunks: 0
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.0969378 ms
+Peak generation cost: 0.1225 ms
+
+[NATURAL COLOR] Mode 1: Natural color
+[NATURAL COLOR] Mode 2: Natural color + adaptive sharpening
+[NATURAL COLOR] Mode 3: Split comparison
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 4733
+Frustum rejected chunks: 186
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.11102 ms
+Peak generation cost: 0.8303 ms
+
+[NATURAL COLOR] Mode 0: OFF - Original image
+[NATURAL COLOR] Mode 1: Natural color
+[NATURAL COLOR] Mode 2: Natural color + adaptive sharpening
+[NATURAL COLOR] Mode 3: Split comparison
+[NATURAL COLOR] Mode 0: OFF - Original image
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 4774
+Frustum rejected chunks: 187
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.0823601 ms
+Peak generation cost: 0.8303 ms
+
+[BOULDER PHYSICS V1] Chunks: 9 | Local boulders: 7 | Player radius: 0.3 m | 120 Hz
+
+================================
+[PLAYER SPAWN V2]
+Seed: 84729521
+Terrain revision: 1
+Position X: -307.748
+Ground Y: 4.70579
+Position Z: -332.659
+Eye height: 1.68 m
+Spawn search: 9.035 ms
+================================
+
+[PLAYER MODE] FIRST PERSON
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 8
+Pending chunks: 305
+Cached instances: 3123
+LOD0 chunks: 7
+LOD1 chunks: 0
+LOD2 chunks: 0
+Rejected nonempty chunks: 1
+Submitted instances: 2727
+Submitted blades: 340875
+Draw calls: 1
+Instance accounting: PASSED
+CPU cached instance payload: 0.14296 MiB
+Packed instance payload: 0.124832 MiB
+Rendered frames: 1
+GPU buffer uploads: 1
+Reused buffer frames: 0
+Buffer reuse: 0 %
+Uploaded this interval: 0.124832 MiB
+Average visibility CPU: 0.0076 ms
+Average packing CPU: 0.1573 ms
+Average upload CPU: 0.049 ms
+Average submission CPU: 0.7711 ms
+Peak visibility CPU: 0.0076 ms
+Peak packing CPU: 0.1573 ms
+Peak upload CPU: 0.049 ms
+Peak submission CPU: 0.7711 ms
+Peak queue refresh: 0.0132 ms
+Peak chunk generation: 0.1088 ms
+Peak streaming cost since reset: 0.7924 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 1
+Pending chunks: 48
+Cached plants: 149
+Visible plants: 26
+Visible shrubs: 0
+Other visible plants: 26
+Rejected chunks: 0
+Individually rejected plants: 123
+Draw calls: 1
+Submitted triangles: 936
+CPU instance payload: 6.98438 KiB
+Current GPU upload: 1.21875 KiB
+Average visibility CPU: 0.0028 ms
+Average upload CPU: 0.0271 ms
+Average submission CPU: 0.4083 ms
+Peak upload CPU: 0.0271 ms
+Peak submission CPU: 0.4083 ms
+Peak geology lookup: 0.1185 ms
+Peak plant generation: 0.075 ms
+Peak complete chunk CPU: 0.1955 ms
+Peak queue refresh: 0.0259 ms
+[SHORELINE DIAGNOSTICS V1]
+Cached chunks: 1
+Pending chunks: 120
+Cached clusters: 0
+Visible clusters: 0
+Reeds: 0
+Cattails: 0
+Wet grass: 0
+Dune grass: 0
+LOD0 instances: 0
+LOD1 instances: 0
+LOD2 instances: 0
+Draw calls: 0
+Submitted triangles: 0
+Average generation CPU: 0.9075 ms
+Peak generation CPU: 0.9075 ms
+Peak queue CPU: 0.0048 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.0001 ms
+Buffer uploads: 0
+Buffer reuse frames: 0
+CPU instance payload: 0 KiB
+[GRASS STREAMING V3]
+Initial local streaming complete.
+Cached chunks: 313
+Generated chunks: 313
+Cached instances: 104088
+Total streaming CPU time: 31.6927 ms
+Maximum streaming frame cost: 1.1767 ms
+Average chunk generation: 0.100679 ms
+Peak chunk generation: 0.4791 ms
+Peak queue refresh: 0.0132 ms
+Streaming spikes above 4 ms: 0
+OpenGL operations inside streaming: 0
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 4804 | Peak: 0.1955 ms
+[NATURAL COLOR] Mode 1: Natural color
+[SHORELINE STREAMING] Ready. Chunks: 121 | Peak generation: 1.1558 ms
+[NATURAL COLOR] Mode 2: Natural color + adaptive sharpening
+[NATURAL COLOR] Mode 3: Split comparison
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5343
+Frustum rejected chunks: 116
+Visible stones and boulders: 66
+Visible boulders: 18
+Shadow quads: 56
+LOD0/1/2: 2 / 12 / 52
+Submitted triangles: 4224
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.192607 ms
+Peak generation cost: 0.8303 ms
+
+[NATURAL COLOR] Mode 0: OFF - Original image
+[GRASS V3 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+Cached instances: 104088
+LOD0 chunks: 10
+LOD1 chunks: 25
+LOD2 chunks: 69
+Rejected nonempty chunks: 179
+Submitted instances: 40208
+Submitted blades: 862060
+Draw calls: 3
+Instance accounting: PASSED
+CPU cached instance payload: 4.76477 MiB
+Packed instance payload: 1.84058 MiB
+Rendered frames: 326
+GPU buffer uploads: 35
+Reused buffer frames: 291
+Buffer reuse: 89.2638 %
+Uploaded this interval: 54.1295 MiB
+Average visibility CPU: 0.0366675 ms
+Average packing CPU: 0.529006 ms
+Average upload CPU: 0.788894 ms
+Average submission CPU: 0.280347 ms
+Peak visibility CPU: 0.5011 ms
+Peak packing CPU: 1.2318 ms
+Peak upload CPU: 1.3552 ms
+Peak submission CPU: 2.4694 ms
+Peak queue refresh: 0.0132 ms
+Peak chunk generation: 0.4791 ms
+Peak streaming cost since reset: 1.1767 ms
+Streaming spikes above 4 ms: 0
+
+[MEADOW DIAGNOSTICS V2.2]
+Cached chunks: 49
+Pending chunks: 0
+Cached plants: 4804
+Visible plants: 722
+Visible shrubs: 14
+Other visible plants: 708
+Rejected chunks: 25
+Individually rejected plants: 1334
+Draw calls: 2
+Submitted triangles: 51920
+CPU instance payload: 225.188 KiB
+Current GPU upload: 33.8438 KiB
+Average visibility CPU: 0.0385785 ms
+Average upload CPU: 0.00447761 ms
+Average submission CPU: 0.324882 ms
+Peak upload CPU: 0.0708 ms
+Peak submission CPU: 1.482 ms
+Peak geology lookup: 0.1185 ms
+Peak plant generation: 0.075 ms
+Peak complete chunk CPU: 0.1955 ms
+Peak queue refresh: 0.0259 ms
+[SHORELINE DIAGNOSTICS V1]
+Cached chunks: 121
+Pending chunks: 0
+Cached clusters: 146
+Visible clusters: 0
+Reeds: 0
+Cattails: 0
+Wet grass: 0
+Dune grass: 0
+LOD0 instances: 0
+LOD1 instances: 0
+LOD2 instances: 0
+Draw calls: 0
+Submitted triangles: 0
+Average generation CPU: 0.715145 ms
+Peak generation CPU: 1.1558 ms
+Peak queue CPU: 0.0048 ms
+Peak upload CPU: 0 ms
+Peak submission CPU: 0.0262 ms
+Buffer uploads: 0
+Buffer reuse frames: 326
+CPU instance payload: 6.84375 KiB
+[Engine] Shutdown complete.

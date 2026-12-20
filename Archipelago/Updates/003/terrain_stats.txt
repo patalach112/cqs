@@ -1,0 +1,67 @@
+        if (!ocean)
+        {
+            float highest = -10000.0f;
+            float lowest = 10000.0f;
+
+            std::size_t landCount = 0;
+            std::size_t flatCount = 0;
+
+            for (const auto& vertex : vertices)
+            {
+                const float h = vertex.position.y;
+
+                highest = std::max(highest, h);
+                lowest = std::min(lowest, h);
+
+                if (h > 0.0f)
+                {
+                    ++landCount;
+
+                    if (
+                        h > 1.5f
+                        && vertex.normal.y > 0.9848f
+                    )
+                    {
+                        ++flatCount;
+                    }
+                }
+            }
+
+            const double flatPercent =
+                landCount > 0
+                ? 100.0
+                    * static_cast<double>(flatCount)
+                    / static_cast<double>(landCount)
+                : 0.0;
+
+            const double area =
+                static_cast<double>(landCount)
+                * step * step;
+
+            const auto generationEnd =
+                std::chrono::steady_clock::now();
+
+            const double generationMs =
+                std::chrono::duration<
+                    double,
+                    std::milli
+                >(
+                    generationEnd - generationStart
+                ).count();
+
+            std::cout
+                << "\n================================\n"
+                << "[ISLAND GENERATOR V3]\n"
+                << "Seed: " << seed << '\n'
+                << "Type: " << generator.typeName() << '\n'
+                << "Highest point: " << highest << " m\n"
+                << "Lowest point: " << lowest << " m\n"
+                << "Land area: " << area << " m2\n"
+                << "Buildable estimate: "
+                << flatPercent << " %\n"
+                << "CPU generation: "
+                << generationMs << " ms\n"
+                << "================================\n"
+                << std::flush;
+        }
+

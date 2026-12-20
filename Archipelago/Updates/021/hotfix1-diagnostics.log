@@ -1,0 +1,285 @@
+
+========== 1. ORIGINAL MAIN INCLUDES ==========
+#include "Game/Player/PlayerController.hpp"
+#include "Game/World/Vegetation/GrassRenderer.hpp"
+
+#include "Engine/Diagnostics/PerformanceMonitor.hpp"
+
+#include "Game/World/Generation/WorldSeed.hpp"
+#include "Game/World/Climate/Climate.hpp"
+#include "Engine/Resources/Texture.hpp"
+#include <GL/glew.h>
+
+#include <SDL3/SDL.h>
+
+#include <glm/glm.hpp>
+
+#include "Engine/Renderer/Camera.hpp"
+#include "Engine/Renderer/Shader.hpp"
+#include "Game/World/Terrain.hpp"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <iostream>
+#include <stdexcept>
+
+namespace
+{
+    constexpr int WINDOW_WIDTH = 1280;
+    constexpr int WINDOW_HEIGHT = 720;
+
+    using Clock = std::chrono::steady_clock;
+
+    int runGame(SDL_Window* window)
+    {
+        Pelagos::Camera camera;
+
+        Pelagos::PerformanceMonitor performance;
+
+        Archipelago::PlayerController player;
+
+        std::cout
+            << "\n[ARCHIPELAGO GRASS OVERHAUL V2]\n"
+            << "Version: 2.0\n"
+            << "Physics frequency: 120 Hz\n"
+            << "Gravity: 9.81 m/s2\n"
+
+========== 2. GENERATED MAIN INCLUDES ==========
+#include "Game/Player/PlayerController.hpp"
+#include "Game/World/Vegetation/GrassRenderer.hpp"
+#include "Game/World/Environment/Geology/StoneRenderer.hpp"
+
+#include "Engine/Diagnostics/PerformanceMonitor.hpp"
+
+#include "Game/World/Generation/WorldSeed.hpp"
+#include "Game/World/Climate/Climate.hpp"
+#include "Engine/Resources/Texture.hpp"
+#include <GL/glew.h>
+
+#include <SDL3/SDL.h>
+
+#include <glm/glm.hpp>
+
+#include "Engine/Renderer/Camera.hpp"
+#include "Engine/Renderer/Shader.hpp"
+#include "Game/World/Terrain.hpp"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <iostream>
+#include <stdexcept>
+
+namespace
+{
+    constexpr int WINDOW_WIDTH = 1280;
+    constexpr int WINDOW_HEIGHT = 720;
+
+    using Clock = std::chrono::steady_clock;
+
+    int runGame(SDL_Window* window)
+    {
+        Pelagos::Camera camera;
+
+        Pelagos::PerformanceMonitor performance;
+
+        Archipelago::PlayerController player;
+
+        std::cout
+            << "\n[ARCHIPELAGO NATURAL ENVIRONMENT V1]\n"
+            << "Version: 2.0\n"
+            << "Physics frequency: 120 Hz\n"
+
+========== 3. BACKUP MAIN INCLUDES ==========
+#include "Game/Player/PlayerController.hpp"
+#include "Game/World/Vegetation/GrassRenderer.hpp"
+
+#include "Engine/Diagnostics/PerformanceMonitor.hpp"
+
+#include "Game/World/Generation/WorldSeed.hpp"
+#include "Game/World/Climate/Climate.hpp"
+#include "Engine/Resources/Texture.hpp"
+#include <GL/glew.h>
+
+#include <SDL3/SDL.h>
+
+#include <glm/glm.hpp>
+
+#include "Engine/Renderer/Camera.hpp"
+#include "Engine/Renderer/Shader.hpp"
+#include "Game/World/Terrain.hpp"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <iostream>
+#include <stdexcept>
+
+
+========== 4. GRASS RENDERER FILES ==========
+-rw-r--r-- 1 lcal Brak   0 Dec 20 15:16 Game/World/Vegetation/GrassRenderer.hpp
+-rw-r--r-- 1 lcal Brak 22K Dec 20 15:02 Updates/020/GrassRenderer.hpp
+-rw-r--r-- 1 lcal Brak 22K Dec 20 15:12 Updates/021/Backup/GrassRenderer.hpp
+
+========== 5. GRASS RENDERER SOURCE ==========
+
+========== 6. GRASS RENDERER END ==========
+
+========== 7. GRASS CLASS DEFINITIONS ==========
+
+========== 8. ALL GRASS RENDERER FILES ==========
+Game/World/Vegetation/GrassRenderer.hpp
+Updates/020/Backup/GrassRenderer.hpp
+Updates/020/GrassRenderer.hpp
+Updates/021/Backup/GrassRenderer.hpp
+
+========== 9. BACKUP COMPARISON ==========
+CURRENT != UPDATE 021 BACKUP
+CURRENT != ORIGINAL GRASS V2
+
+========== 10. PREPROCESSOR CLASS CHECK ==========
+204317:    class StoneRenderer
+217036:        Archipelago::GrassRenderer grassRenderer;
+217038:        Archipelago::StoneRenderer stoneRenderer;
+
+========== 11. INCLUDE TREE ==========
+. ./Game/World/Vegetation/GrassRenderer.hpp
+. ./Game/World/Environment/Geology/StoneRenderer.hpp
+.. ./Game/World/Environment/Geology/StoneGenerator.hpp
+Updates/021/Main-new.cpp:95:22: error: 'GrassRenderer' is not a member of 'Archipelago'
+   95 |         Archipelago::GrassRenderer grassRenderer;
+Updates/021/Main-new.cpp:494:13: error: 'grassRenderer' was not declared in this scope
+./Game/World/Vegetation/GrassRenderer.hpp
+
+========== 12. SPAWN FINDER ==========
+   138	
+   139	                if (score > bestScore)
+   140	                {
+   141	                    bestScore = score;
+   142	
+   143	                    best.position =
+   144	                        glm::vec3(x, h, z);
+   145	
+   146	                    best.score = score;
+   147	                    best.found = true;
+   148	                }
+   149	            }
+   150	
+   151	            if (best.found)
+   152	                return best;
+   153	
+   154	            for (float z = -range; z < range; z += 9.0f)
+   155	            {
+   156	                for (float x = -range; x < range; x += 9.0f)
+   157	                {
+   158	                    const float h = surface.heightAt(x, z);
+   159	
+   160	                if (surface.waterAt(x, z).present)
+   161	                    continue;
+   162	
+   163	                    if (h < 1.2f)
+   164	                        continue;
+   165	
+   166	                    const auto normal =
+   167	                        surface.normalAt(x, z);
+   168	
+   169	                    if (normal.y > 0.90f)
+   170	                    {
+   171	                        best.position = glm::vec3(x, h, z);
+   172	                        best.found = true;
+   173	                        return best;
+   174	                    }
+   175	                }
+   176	            }
+   177	
+   178	            return best;
+   179	        }
+   180	    };
+   181	}
+
+========== 13. MAIN DIFF ==========
+--- Updates/021/Backup/Main.cpp	2026-12-20 15:12:34.385763600 +0100
++++ Updates/021/Main-new.cpp	2026-12-20 15:17:56.636680900 +0100
+@@ -1,5 +1,6 @@
+ #include "Game/Player/PlayerController.hpp"
+ #include "Game/World/Vegetation/GrassRenderer.hpp"
++#include "Game/World/Environment/Geology/StoneRenderer.hpp"
+ 
+ #include "Engine/Diagnostics/PerformanceMonitor.hpp"
+ 
+@@ -39,7 +40,7 @@
+         Archipelago::PlayerController player;
+ 
+         std::cout
+-            << "\n[ARCHIPELAGO GRASS OVERHAUL V2]\n"
++            << "\n[ARCHIPELAGO NATURAL ENVIRONMENT V1]\n"
+             << "Version: 2.0\n"
+             << "Physics frequency: 120 Hz\n"
+             << "Gravity: 9.81 m/s2\n"
+@@ -93,6 +94,8 @@
+ 
+         Archipelago::GrassRenderer grassRenderer;
+ 
++        Archipelago::StoneRenderer stoneRenderer;
++
+         Archipelago::Terrain ocean;
+ 
+         std::uint32_t seed =
+@@ -496,6 +499,12 @@
+                 camera.position
+             );
+ 
++            stoneRenderer.update(
++                terrain.surface(),
++                seed,
++                camera.position
++            );
++
+             performance.beginFrame();
+ 
+             glViewport(0, 0, width, height);
+@@ -680,6 +689,20 @@
+ 
+             terrain.drawVisible();
+ 
++            // PELAGOS GEOLOGICAL ENVIRONMENT V1
++            if (!wireframe)
++            {
++                stoneRenderer.draw(
++                    visibilityView,
++                    visibilityProjection,
++                    camera.position,
++                    cameraFrustum
++                );
++
++                worldShader.use();
++            }
++
++
+             // PELAGOS PROCEDURAL VEGETATION V1
+             if (!wireframe)
+             {
+@@ -792,7 +815,7 @@
+                     title,
+                     sizeof(title),
+ 
+-                    "ARCHIPELAGO | v0.0.3-dev.4"
++                    "ARCHIPELAGO | v0.0.3-dev.5A"
+                     " | %.0f FPS | %.2f ms"
+                     " | Seed: %u"
+                     " | XYZ: %.1f %.1f %.1f"
+@@ -830,7 +853,7 @@
+     std::cout
+         << "====================================\n"
+         << " ARCHIPELAGO\n"
+-        << " PELAGOS ENGINE v0.0.3-dev.4\n"
++        << " PELAGOS ENGINE v0.0.3-dev.5A\n"
+         << " SINGLEPLAYER DEVELOPMENT BUILD\n"
+         << "====================================\n";
+ 
+
+========== DIAGNOSTICS COMPLETE ==========

@@ -1,0 +1,10 @@
+
+        Archipelago::Climate climate =
+            Archipelago::Climate::generate(seed);
+
+        climate.print();
+
+        Pelagos::Texture meadowTexture;
+        Pelagos::Texture wildTexture;
+        Pelagos::Texture dryTexture;
+

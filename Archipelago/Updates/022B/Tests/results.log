@@ -1,0 +1,12 @@
+
+[ATMOSPHERE NOISE TEST]
+Resolution: 512 x 512
+Pixels: 262144
+Minimum: 25
+Maximum: 231
+Average: 130.3
+Maximum seam error: 0
+Generation CPU: 58.6627 ms
+Determinism: PASSED
+Seamless periodicity: PASSED
+[ATMOSPHERE TEST] ALL TESTS PASSED

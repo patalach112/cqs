@@ -1,0 +1,66 @@
+
+        const unsigned int workers =
+            ocean
+            ? 1u
+            : std::clamp(
+                std::thread::hardware_concurrency(),
+                1u,
+                4u
+            );
+
+        auto generateRows =
+            [&](unsigned int worker)
+        {
+            for (
+                int z = static_cast<int>(worker);
+                z <= resolution;
+                z += static_cast<int>(workers)
+            )
+            {
+                for (int x = 0; x <= resolution; ++x)
+                {
+                    const float wx =
+                        x * step - size * 0.5f;
+
+                    const float wz =
+                        z * step - size * 0.5f;
+
+                    const float height =
+                        ocean
+                        ? 0.0f
+                        : generator.heightAt(wx, wz);
+
+                    auto& vertex =
+                        vertices[z * row + x];
+
+                    vertex.position =
+                        glm::vec3(wx, height, wz);
+
+                    vertex.normal =
+                        glm::vec3(0.0f, 1.0f, 0.0f);
+
+                    vertex.color =
+                        glm::vec3(0.04f, 0.29f, 0.40f);
+                }
+            }
+        };
+
+        {
+            std::vector<std::jthread> threads;
+
+            threads.reserve(workers - 1);
+
+            for (unsigned int i = 1; i < workers; ++i)
+                threads.emplace_back(generateRows, i);
+
+            generateRows(0);
+        }
+
+        if (!ocean)
+        {
+            std::cout
+                << "\n[TERRAIN JOBS]\n"
+                << "Height generation workers: "
+                << workers << '\n';
+        }
+

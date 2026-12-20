@@ -1,0 +1,46 @@
+
+            const bool lodKey =
+                SDL_GetKeyboardState(nullptr)[SDL_SCANCODE_F7];
+
+            if (lodKey && !previousLODKey)
+            {
+                geometryLOD = !geometryLOD;
+
+                terrain.resetVisibilityTiming();
+                ocean.resetVisibilityTiming();
+
+                std::cout
+                    << "\n[GEOMETRY LOD] "
+                    << (geometryLOD ? "ON" : "OFF")
+                    << std::endl;
+            }
+
+            previousLODKey = lodKey;
+
+            GLint lodViewport[4]{};
+
+            glGetIntegerv(GL_VIEWPORT, lodViewport);
+
+            const float lodProjectionScale =
+                0.5f
+                * static_cast<float>(lodViewport[3])
+                * std::abs(visibilityProjection[1][1]);
+
+            terrain.prepareVisibility(
+                cameraFrustum,
+                frustumCulling,
+                false,
+                camera.position,
+                lodProjectionScale,
+                geometryLOD
+            );
+
+            ocean.prepareVisibility(
+                cameraFrustum,
+                frustumCulling,
+                true,
+                camera.position,
+                lodProjectionScale,
+                false
+            );
+

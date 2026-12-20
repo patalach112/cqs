@@ -1,0 +1,15 @@
+
+                            // Follow the offshore approach until
+                            // sufficiently deep water is reached.
+
+                            const float offshoreDepth =
+                                -heightAt(candidate);
+
+                            if (
+                                k >= 6 &&
+                                offshoreDepth >= 24.0f
+                            )
+                            {
+                                break;
+                            }
+

@@ -1,0 +1,20 @@
+[CSM TEST] Disabled mode: PASSED
+[CSM TEST] Profile: LOW | Cascades: 2 | Resolution: 1024 | Memory: 8 MiB | PASSED
+[CSM TEST] Profile: MEDIUM | Cascades: 3 | Resolution: 1536 | Memory: 27 MiB | PASSED
+[CSM TEST] Profile: HIGH | Cascades: 4 | Resolution: 2048 | Memory: 64 MiB | PASSED
+[CSM TEST] Profile: ULTRA | Cascades: 4 | Resolution: 3072 | Memory: 144 MiB | PASSED
+
+[CSM STRESS TEST]
+Camera configurations: 4000
+Calculated cascades: 13000
+Verified corners: 104000
+Maximum XY NDC: 0.997272
+Maximum snapping displacement: 0.706261 texels
+Total test CPU: 7.0241 ms
+Average complete test: 0.00175603 ms
+[CSM REFERENCE] Cascade 0 | Range: 0.15 - 24 m | Radius: 39.625 m | Texel: 0.0515951 m
+[CSM REFERENCE] Cascade 1 | Range: 24 - 95 m | Radius: 153.812 m | Texel: 0.200277 m
+[CSM REFERENCE] Cascade 2 | Range: 95 - 320 m | Radius: 516.312 m | Texel: 0.672282 m
+[CSM TEST] Rotation radius stability: PASSED
+[CSM TEST] Invalid sunlight rejection: PASSED
+[CSM TEST] ALL TESTS PASSED

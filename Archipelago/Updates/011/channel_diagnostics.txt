@@ -1,0 +1,14 @@
+
+            std::cout
+                << "\n[CHANNEL DISTRIBUTION]\n"
+                << "Random roll: "
+                << crossRoll * 100.0f << " %\n"
+                << "Required chance: "
+                << crossProbability * 100.0f << " %\n"
+                << "Requested: "
+                << (requestCrossing ? "YES" : "NO")
+                << '\n'
+                << "Override: "
+                << (crossTest != nullptr ? "YES" : "NO")
+                << '\n';
+

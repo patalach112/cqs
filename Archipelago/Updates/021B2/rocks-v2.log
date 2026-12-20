@@ -1,0 +1,1285 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.3-dev.5B.2
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[ANTI-ALIASING] Requested MSAA: 2x
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 1.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[ARCHIPELAGO GRASS REALISM V3]
+Version: 2.0
+Physics frequency: 120 Hz
+Gravity: 9.81 m/s2
+Walking speed: 3.40 m/s
+Running speed: 7.20 m/s
+Swimming speed: 2.25 m/s
+Fast swimming: 3.65 m/s
+Water movement: ENABLED
+Diving: ENABLED
+Movement interpolation: ENABLED
+Eye height: 1.68 m
+F8: Player / Free flight
+F9: Respawn on island
+
+[GEOMETRY LOD] Adaptive terrain LOD enabled.
+[GEOMETRY LOD] F7: Toggle geometry LOD.
+
+[PELAGOS VISIBILITY SYSTEM]
+Version: 1.0
+Terrain frustum culling: ENABLED
+Ocean frustum culling: ENABLED
+Multi-draw elements: ENABLED
+Index range merging: ENABLED
+F4: Toggle frustum culling
+
+
+[ANTI-ALIASING SYSTEM V1]
+Multisample buffers: 1
+Actual samples: 2
+MSAA: ENABLED
+
+[VEGETATION SYSTEM V2]
+Micro grass: ENABLED
+Medium grass: ENABLED
+Wild grass: ENABLED
+GPU instancing: ENABLED
+Vegetation LOD: ENABLED
+Vegetation frustum culling: ENABLED
+Incremental streaming: ENABLED
+GPU buffer recycling: ENABLED
+Near blades per instance: 125
+Middle blades per instance: 25
+Far blades per instance: 5
+Maximum distance: 70 m
+Toggle grass: F10
+
+
+[GEOLOGICAL ENVIRONMENT V2]
+Procedural stones: ENABLED
+Procedural boulders: ENABLED
+Cleavage rock geometry: ENABLED
+Contact and sun shadows: ENABLED
+Atmospheric rock haze: ENABLED
+LOD0/LOD1/LOD2: 512 / 128 / 32 triangles
+Maximum distance: 150 m (shadows up to 110 m)
+Toggle stones: F12
+
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 84729521
+
+========== CLIMATE ==========
+Profile: TROPICAL
+Temperature: 25.1272 C
+Humidity: 92.5472 %
+Variation: 0.708226
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 84729521
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 468188
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.49425 km2
+Maximum elevation: 7.47735 m
+Water availability: 1.08802
+Island size factor: 0.99885
+Evaporation factor: 0.0114865
+Freezing factor: 0
+Cross-channel chance: 46.2134 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 33.1347 %
+Required chance: 46.2134 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 84729521
+River probability: 96 %
+Requested rivers: 2
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 46.4713 - 45.3944 m
+Nominal depth: 11.3232 - 11.9688 m
+Profile roll: 37.8093 %
+[HYDRAULICS]
+Catchment estimate: 0.081 km2
+Discharge index: 1.09482
+Average grade: 0 %
+Channel depth: 11.3232 - 11.9688 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1839.69 m
+Source X: -935.974 Y: -0.06 Z: -237.386
+End X: 660.842 Y: -0.06 Z: -684.935
+Width: 51.1556 - 57.1168 m
+
+[WATERWAY PROFILE]
+Class: FRESHWATER
+Nominal width: 25.2986 - 52.3365 m
+Nominal depth: 3.13443 - 7.93187 m
+Profile roll: 87.3502 %
+[HYDRAULICS]
+Catchment estimate: 0.159084 km2
+Discharge index: 1.31237
+Average grade: 0.993364 %
+Channel depth: 3.13443 - 7.93187 m
+
+[RIVER 2]
+Type: OCEAN OUTLET
+Length: 672.475 m
+Source X: 0 Y: 6.30013 Z: 144
+End X: -45.1431 Y: -0.65 Z: 784.573
+Width: 25.8909 - 44.0793 m
+
+[HYDROLOGY]
+Ocean connected samples: 471689
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3501
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1083
+Minimum center depth: 10.3614 m
+Average center depth: 12.3207 m
+Maximum center depth: 25.2519 m
+Minimum sampled 12m corridor depth: 10.1398 m
+Shallowest center X: -648.003 Z: -234.451
+Indicative draft with 1.5m clearance: 8.63976 m
+
+[RIVER SUMMARY]
+Generated rivers: 2
+Water vertices: 1929
+Water triangles: 3151
+
+[PLAYER WATER SURFACE]
+Ocean samples: 591361
+Freshwater triangles: 3151
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[WORLD CLEANUP] Current freshwater triangles: 3151
+River generation + upload: 38.6501 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 84729521
+Type: COASTAL PLAINS
+Highest point: 7.47735 m
+Lowest point: -38 m
+Land area: 2.41441e+06 m2
+Buildable estimate: 90.8614 %
+CPU generation: 322.56 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.02457 km2
+Largest continuous square: 621 x 621 m
+Square area: 385641 m2
+Center X: -355.5 Z: 126
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 768 x 768
+Terrain samples: 591361
+Cell spacing: 4.5 m
+Collision memory: 2.25586 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[WORLD SURFACE] TERRAIN
+
+[ADAPTIVE TERRAIN LOD]
+Version: 1.0
+Full resolution chunks: 1024
+Reduced geometry available: 749
+Protected chunks: 275
+Additional LOD triangles: 161784
+Additional index memory: 1.85147 MiB
+LOD generation: 9.2098 ms
+Protected water depth: 4 m
+Shared border vertices: YES
+Source geometry preserved: YES
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 24 x 24
+Shared vertices: 591361
+Total indices: 3538944
+Total triangles: 1179648
+Land chunks: 149
+Sea-level crossing chunks: 105
+Submerged chunks: 770
+Chunk metadata: 100 KiB
+Chunk preparation: 21.7757 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+
+[WORLD SURFACE] OCEAN
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 16 x 16
+Shared vertices: 263169
+Total indices: 1572864
+Total triangles: 524288
+Land chunks: 0
+Sea-level crossing chunks: 1024
+Submerged chunks: 0
+Chunk metadata: 100 KiB
+Chunk preparation: 5.8824 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+[World] Seed: 84729521
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+[GRASS V2] Cache reset. Seed: 84729521
+[GEOLOGY] Environment cache reset. Seed: 84729521
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 0
+Frustum rejected chunks: 0
+Visible stones and boulders: 0
+Visible boulders: 0
+Shadow quads: 0
+LOD0/1/2: 0 / 0 / 0
+Submitted triangles: 0
+Draw calls (incl. shadows): 0
+Average CPU submission: 0.0726363 ms
+Peak generation cost: 0.0817 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 8
+Pending chunks: 305
+LOD0 chunks: 0
+LOD1 chunks: 0
+LOD2 chunks: 0
+Rejected nonempty chunks: 0
+Submitted instances: 0
+Submitted blades: 0
+Draw calls: 0
+Active instance data: 0 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 0.118 ms
+
+[GRASS STREAMING SPIKE] 14.2324 ms | 8 chunks
+[GRASS STREAMING SPIKE] 14.3168 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4501 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4303 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.5292 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.4255 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5736 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.3666 ms | 7 chunks
+[GRASS STREAMING SPIKE] 14.4348 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.533 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3415 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5107 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3151 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.2653 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.5069 ms | 2 chunks
+[GRASS STREAMING SPIKE] 13.9297 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.5735 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.077 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.6374 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.0457 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.6678 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2693 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.4627 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.232 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4925 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5712 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.5432 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5948 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.4663 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.6138 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.463 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3838 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5743 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3901 ms | 7 chunks
+[GRASS STREAMING SPIKE] 14.517 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4481 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.5339 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.4514 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.8636 ms | 3 chunks
+[GRASS STREAMING SPIKE] 13.8327 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4805 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1913 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4946 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.4871 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.6101 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.6284 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.5591 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5062 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5446 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.6014 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.5126 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5376 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3479 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.1243 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5425 ms | 2 chunks
+[GRASS STREAMING SPIKE] 13.8777 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3519 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.8248 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.4645 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.3044 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3353 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4227 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.5157 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4559 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2846 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.3746 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.5869 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3629 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2876 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3281 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.347 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3706 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4367 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5986 ms | 6 chunks
+[GRASS STREAMING SPIKE] 14.5274 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3444 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.1785 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.7684 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.6438 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.5924 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.489 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.56 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.5731 ms | 4 chunks
+[GRASS STREAMING SPIKE] 14.1377 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.6547 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.174 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.4167 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5525 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.4137 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1024 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.4825 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1181 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3137 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2956 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4755 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4797 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2388 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2866 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.4727 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3983 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1339 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.077 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1093 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5255 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2611 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4229 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2113 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4087 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.6193 ms | 2 chunks
+[GRASS STREAMING SPIKE] 13.9117 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4451 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.7561 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4468 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3973 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.2093 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3337 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3207 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3365 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.288 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5636 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1926 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3592 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2673 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.7788 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.4291 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.0251 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0981 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0083 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.1744 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2223 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9215 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3672 ms | 1 chunks
+
+[GRASS STREAMING V2]
+Initial local streaming complete.
+Cached chunks: 313
+Generated chunks: 366
+Total streaming CPU time: 1898.7 ms
+Maximum streaming frame cost: 14.8636 ms
+
+[GRASS STREAMING SPIKE] 14.2539 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.3102 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1823 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.1352 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4055 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0894 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3168 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.385 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.1789 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.111 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0862 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3871 ms | 2 chunks
+[GRASS STREAMING SPIKE] 13.8495 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9754 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.3543 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.8787 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.053 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1271 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.5717 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.1171 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0483 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.975 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.031 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1866 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0827 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1584 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2831 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.8986 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4182 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4388 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4586 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2731 ms | 5 chunks
+[GRASS STREAMING SPIKE] 14.2272 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2102 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2332 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4076 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.0297 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3934 ms | 8 chunks
+[GRASS STREAMING SPIKE] 14.0883 ms | 1 chunks
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 4890
+Frustum rejected chunks: 116
+Visible stones and boulders: 15
+Visible boulders: 10
+Shadow quads: 13
+LOD0/1/2: 0 / 2 / 13
+Submitted triangles: 672
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.164755 ms
+Peak generation cost: 0.2333 ms
+
+[GRASS STREAMING SPIKE] 14.807 ms | 7 chunks
+[GRASS STREAMING SPIKE] 13.8682 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1767 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3175 ms | 2 chunks
+[GRASS STREAMING SPIKE] 15.5824 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.2711 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.161 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3989 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.1425 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1066 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2966 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.4637 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.102 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2713 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.953 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2528 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4949 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1407 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3945 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3572 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1391 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3879 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3504 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1606 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3873 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3262 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0123 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1804 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2359 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2324 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0708 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.987 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3369 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.8825 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.0691 ms | 2 chunks
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 238
+Pending chunks: 75
+LOD0 chunks: 6
+LOD1 chunks: 23
+LOD2 chunks: 43
+Rejected nonempty chunks: 134
+Submitted instances: 28131
+Submitted blades: 596075
+Draw calls: 72
+Active instance data: 3.47804 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+[GRASS STREAMING SPIKE] 14.0187 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.8092 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.4475 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3144 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2308 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.4137 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2317 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1796 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.057 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.17 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2008 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1294 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2133 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.1509 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2492 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2826 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2504 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.3679 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.229 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9752 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1528 ms | 1 chunks
+
+================================
+[PLAYER SPAWN V2]
+Seed: 84729521
+Terrain revision: 1
+Position X: -307.748
+Ground Y: 4.70579
+Position Z: -332.659
+Eye height: 1.68 m
+Spawn search: 5.0763 ms
+================================
+
+[PLAYER MODE] FIRST PERSON
+[GRASS STREAMING SPIKE] 14.1498 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.0357 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1821 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2435 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3206 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1954 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0462 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1104 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0432 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0791 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.0906 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1238 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2678 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.171 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1915 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0074 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2923 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9778 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2949 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2531 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2584 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1702 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1836 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3003 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3596 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0055 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.0415 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.394 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0875 ms | 2 chunks
+[GRASS STREAMING SPIKE] 14.2298 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.115 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2322 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.8706 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.29 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2148 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1663 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1806 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0909 ms | 2 chunks
+[GRASS STREAMING SPIKE] 13.9126 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9867 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9909 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.8608 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.1264 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1318 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9523 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9615 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.06 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.3515 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9577 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.0661 ms | 2 chunks
+[GRASS STREAMING SPIKE] 13.9259 ms | 1 chunks
+[GRASS STREAMING SPIKE] 13.9699 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.3179 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.2551 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.138 ms | 3 chunks
+[GRASS STREAMING SPIKE] 14.3244 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.291 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1061 ms | 1 chunks
+[GRASS STREAMING SPIKE] 14.1784 ms | 1 chunks
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5424
+Frustum rejected chunks: 119
+Visible stones and boulders: 55
+Visible boulders: 8
+Shadow quads: 49
+LOD0/1/2: 3 / 10 / 42
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.205146 ms
+Peak generation cost: 0.3102 ms
+
+[Engine] FPS limit: OFF
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 25
+LOD2 chunks: 69
+Rejected nonempty chunks: 192
+Submitted instances: 40148
+Submitted blades: 863520
+Draw calls: 104
+Active instance data: 5.02693 MiB
+Recycled buffers: 3
+Peak streaming cost since reset: 15.5824 ms
+
+[GRASS STREAMING SPIKE] 5.1172 ms | 5 chunks
+[GRASS STREAMING SPIKE] 5.4138 ms | 1 chunks
+[GRASS STREAMING SPIKE] 4.9026 ms | 1 chunks
+[GRASS STREAMING SPIKE] 5.5205 ms | 1 chunks
+[GRASS STREAMING SPIKE] 5.0344 ms | 1 chunks
+[GRASS STREAMING SPIKE] 4.9766 ms | 1 chunks
+[GRASS STREAMING SPIKE] 5.5413 ms | 1 chunks
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5501
+Frustum rejected chunks: 116
+Visible stones and boulders: 104
+Visible boulders: 15
+Shadow quads: 97
+LOD0/1/2: 5 / 22 / 77
+Submitted triangles: 7840
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.161632 ms
+Peak generation cost: 0.3102 ms
+
+[GRASS STREAMING SPIKE] 5.1459 ms | 8 chunks
+[GRASS STREAMING SPIKE] 5.6731 ms | 1 chunks
+[GRASS STREAMING SPIKE] 5.0716 ms | 1 chunks
+[GRASS STREAMING SPIKE] 5.7977 ms | 1 chunks
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 8
+LOD1 chunks: 2
+LOD2 chunks: 0
+Rejected nonempty chunks: 300
+Submitted instances: 3916
+Submitted blades: 409800
+Draw calls: 10
+Active instance data: 5.36783 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+[GRASS STREAMING SPIKE] 4.0993 ms | 1 chunks
+[GRASS STREAMING SPIKE] 4.4051 ms | 1 chunks
+[GRASS STREAMING SPIKE] 4.5728 ms | 1 chunks
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 110
+Visible stones and boulders: 77
+Visible boulders: 14
+Shadow quads: 71
+LOD0/1/2: 1 / 14 / 62
+Submitted triangles: 4288
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.141362 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 13
+LOD1 chunks: 20
+LOD2 chunks: 75
+Rejected nonempty chunks: 205
+Submitted instances: 42048
+Submitted blades: 961820
+Draw calls: 108
+Active instance data: 5.57803 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 172
+Visible stones and boulders: 5
+Visible boulders: 2
+Shadow quads: 5
+LOD0/1/2: 2 / 0 / 3
+Submitted triangles: 1120
+Draw calls (incl. shadows): 3
+Average CPU submission: 0.145829 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 9
+LOD1 chunks: 19
+LOD2 chunks: 2
+Rejected nonempty chunks: 283
+Submitted instances: 11588
+Submitted blades: 612360
+Draw calls: 30
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.143398 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.154173 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.178784 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.165734 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.154066 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.163779 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.311877 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.186599 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.192767 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.175819 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.184499 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.481563 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.177441 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.542209 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.198034 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+
+[GEOLOGY DIAGNOSTICS]
+Cached chunks: 193
+Pending chunks: 0
+Cached objects: 5366
+Frustum rejected chunks: 165
+Visible stones and boulders: 64
+Visible boulders: 5
+Shadow quads: 64
+LOD0/1/2: 2 / 12 / 50
+Submitted triangles: 4160
+Draw calls (incl. shadows): 4
+Average CPU submission: 0.162384 ms
+Peak generation cost: 0.3102 ms
+
+
+[GRASS V2 DIAGNOSTICS]
+Cached chunks: 313
+Pending chunks: 0
+LOD0 chunks: 10
+LOD1 chunks: 24
+LOD2 chunks: 18
+Rejected nonempty chunks: 261
+Submitted instances: 20266
+Submitted blades: 742670
+Draw calls: 52
+Active instance data: 5.58279 MiB
+Recycled buffers: 0
+Peak streaming cost since reset: 15.5824 ms
+
+[Engine] Shutdown complete.

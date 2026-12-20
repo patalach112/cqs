@@ -1,0 +1,13 @@
+
+[SHRUB GEOMETRY TESTS]
+Main branches: 8
+Secondary twigs: 32
+Leaves: 224
+Vertices per shrub: 5664
+Triangles per shrub: 1888
+[PASS] Branch addressing
+[PASS] Twig addressing
+[PASS] Leaf addressing
+[PASS] Geometry accounting
+[PASS] Instance partition
+[SHRUBS] ALL TESTS PASSED

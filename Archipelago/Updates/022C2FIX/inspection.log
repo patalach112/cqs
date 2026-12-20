@@ -1,0 +1,1211 @@
+========== GRASS VERTEX ==========
+#version 450 core
+
+layout(location = 0) in vec4 aRootHeight;
+layout(location = 1) in vec4 aAppearance;
+layout(location = 2) in vec4 aSurface;
+
+uniform mat4 uView;
+uniform mat4 uProjection;
+
+uniform vec3 uCameraPosition;
+uniform float uTime;
+
+out vec3 vGrassColor;
+out float vLight;
+out float vBladeHeight;
+out float vDistance;
+
+const vec3 GRASS_SUN = normalize(
+    vec3(0.394, 0.359, -0.846)
+);
+
+const vec2 GRASS_WIND = normalize(
+    vec2(0.82, 0.46)
+);
+
+float grassHash(float p)
+{
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+
+    return fract(p);
+}
+
+void rejectGrass()
+{
+    vGrassColor = vec3(0.0);
+    vLight = 0.0;
+    vBladeHeight = 0.0;
+    vDistance = 1000.0;
+
+    gl_Position = vec4(
+        2.0, 2.0, 2.0, 1.0
+    );
+}
+
+void main()
+{
+    int bladeIndex = gl_VertexID / 3;
+    int corner = gl_VertexID % 3;
+
+    bool microGrass = bladeIndex >= 25;
+    bool mediumGrass =
+        bladeIndex >= 5 && bladeIndex < 25;
+
+    vec3 root = aRootHeight.xyz;
+
+    float distanceToCamera = length(
+        uCameraPosition - root
+    );
+
+    float fadeStart = 48.0;
+    float fadeEnd = 70.0;
+
+    if (microGrass)
+    {
+        fadeStart = 7.0;
+        fadeEnd = 13.0;
+    }
+    else if (mediumGrass)
+    {
+        fadeStart = 23.0;
+        fadeEnd = 35.0;
+    }
+
+    if (distanceToCamera >= fadeEnd)
+    {
+        rejectGrass();
+        return;
+    }
+
+    float visibility = 1.0 - smoothstep(
+        fadeStart,
+        fadeEnd,
+        distanceToCamera
+    );
+
+    float variation = aAppearance.x;
+    float rotation = aAppearance.y;
+    float dryness = aAppearance.z;
+    float colorSeed = aAppearance.w;
+
+    vec3 groundNormal = normalize(aSurface.xyz);
+
+    float blade = float(bladeIndex);
+
+    float randomA = grassHash(
+        variation * 91.17 + blade * 13.71
+    );
+
+    float randomB = grassHash(
+        variation * 131.21 + blade * 37.17
+    );
+
+    float randomC = grassHash(
+        variation * 71.43 + blade * 19.83
+    );
+
+    float randomD = grassHash(
+        variation * 52.79 + blade * 43.51
+    );
+
+    float angle =
+        rotation +
+        blade * 2.39996323 +
+        randomA * 2.05;
+
+    vec2 direction = vec2(
+        cos(angle),
+        sin(angle)
+    );
+
+    vec2 perpendicular = vec2(
+        -direction.y,
+        direction.x
+    );
+
+    vec2 rootOffset = vec2(0.0);
+
+    float height;
+    float width;
+    float bend;
+    float windResponse;
+
+    float growth = clamp(
+        aRootHeight.w / 0.30,
+        0.60,
+        1.18
+    );
+
+    if (microGrass)
+    {
+        int index = bladeIndex - 25;
+
+        int gx = index % 10;
+        int gz = index / 10;
+
+        vec2 grid = vec2(
+            float(gx),
+            float(gz)
+        );
+
+        vec2 groundCell =
+            floor(root.xz / 0.4) * 0.4;
+
+        vec2 target =
+            groundCell +
+            (grid + vec2(randomC, randomD)) * 0.04;
+
+        rootOffset = target - root.xz;
+
+        height =
+            mix(0.035, 0.090, randomA) * growth;
+
+        width =
+            mix(0.0030, 0.0056, randomB);
+
+        bend =
+            mix(0.12, 0.60, randomC);
+
+        windResponse = 0.48;
+    }
+    else if (mediumGrass)
+    {
+        int index = bladeIndex - 5;
+
+        int gx = index % 5;
+        int gz = index / 5;
+
+        vec2 grid = vec2(
+            float(gx),
+            float(gz)
+        );
+
+        vec2 groundCell =
+            floor(root.xz / 0.4) * 0.4;
+
+        vec2 target =
+            groundCell +
+            (grid + vec2(randomC, randomD)) *
+            vec2(0.08, 0.10);
+
+        rootOffset = target - root.xz;
+
+        height =
+            mix(0.080, 0.190, randomA) * growth;
+
+        width =
+            mix(0.0042, 0.0074, randomB);
+
+        bend =
+            mix(0.16, 0.58, randomC);
+
+        windResponse = 0.82;
+    }
+    else
+    {
+        rootOffset =
+            direction *
+            mix(0.018, 0.145, randomC);
+
+        height =
+            aRootHeight.w *
+            mix(0.60, 0.98, randomA);
+
+        width =
+            mix(0.0055, 0.0095, randomB);
+
+        bend =
+            mix(0.12, 0.48, randomC);
+
+        windResponse = 1.0;
+    }
+
+    root.xz += rootOffset;
+
+    root.y -= dot(
+        groundNormal.xz,
+        rootOffset
+    ) / max(groundNormal.y, 0.35);
+
+    root.y -= microGrass ? 0.0025 : 0.005;
+
+    height *= visibility;
+    width *= visibility;
+
+    if (!microGrass)
+    {
+        width *= 1.0 + 0.78 *
+            smoothstep(
+                12.0,
+                45.0,
+                distanceToCamera
+            );
+    }
+
+    vec3 position = root;
+
+    float bladeHeight = 0.0;
+
+    if (corner == 0)
+    {
+        position.xz -=
+            perpendicular * width;
+    }
+    else if (corner == 1)
+    {
+        position.xz +=
+            perpendicular * width;
+    }
+    else
+    {
+        float windWave = sin(
+            dot(root.xz, vec2(0.115, 0.076))
+            - uTime * 1.48
+        );
+
+        float gust = sin(
+            dot(root.xz, vec2(0.041, -0.058))
+            - uTime * 0.83
+        );
+
+        float flutter = sin(
+            uTime * 3.35 +
+            root.x * 0.43 +
+            root.z * 0.33 +
+            variation * 4.0
+        );
+
+        float windStrength =
+            0.095 +
+            windWave * 0.065 +
+            gust * 0.055 +
+            flutter * 0.018;
+
+        position.y += height;
+
+        position.xz +=
+            direction *
+            height *
+            bend;
+
+        position.xz +=
+            GRASS_WIND *
+            windStrength *
+            height *
+            windResponse;
+
+        bladeHeight = 1.0;
+    }
+
+    // PELAGOS NATURAL GRASS LIGHTING V3
+
+    float fieldVariation =
+        0.50 +
+        sin(root.x * 0.087 + root.z * 0.043) * 0.19 +
+        sin(root.z * 0.156 - root.x * 0.054) * 0.15 +
+        sin(root.x * 0.325 + root.z * 0.268) * 0.08;
+
+    fieldVariation = clamp(
+        fieldVariation,
+        0.0,
+        1.0
+    );
+
+    float naturalColor = clamp(
+        fieldVariation * 0.65 +
+        colorSeed * 0.25 +
+        randomA * 0.10,
+        0.0,
+        1.0
+    );
+
+    vec3 moistColor = mix(
+        vec3(0.092, 0.139, 0.049),
+        vec3(0.173, 0.241, 0.088),
+        naturalColor
+    );
+
+    vec3 dryColor = mix(
+        vec3(0.199, 0.160, 0.078),
+        vec3(0.345, 0.276, 0.120),
+        naturalColor
+    );
+
+    vec3 grassColor = mix(
+        moistColor,
+        dryColor,
+        dryness
+    );
+
+    grassColor *= mix(
+        0.94,
+        1.065,
+        randomA
+    );
+
+    if (microGrass)
+    {
+        grassColor *= vec3(
+            0.97,
+            0.98,
+            0.96
+        );
+    }
+    else if (mediumGrass)
+    {
+        grassColor *= vec3(
+            0.99,
+            1.0,
+            0.98
+        );
+    }
+
+    float sunlight = max(
+        dot(groundNormal, GRASS_SUN),
+        0.0
+    );
+
+    float facing = abs(
+        dot(direction, GRASS_SUN.xz)
+    );
+
+    float ambientLight = mix(
+        0.77,
+        0.84,
+        fieldVariation
+    );
+
+    vGrassColor = grassColor;
+
+    vLight =
+        ambientLight +
+        sunlight * 0.46 +
+        facing * 0.045;
+
+    vBladeHeight = bladeHeight;
+    vDistance = distanceToCamera;
+
+    gl_Position =
+        uProjection *
+        uView *
+        vec4(position, 1.0);
+}
+========== GRASS FRAGMENT ==========
+#version 450 core
+
+in vec3 vGrassColor;
+
+in float vLight;
+in float vBladeHeight;
+in float vDistance;
+
+layout(location = 0) out vec4 FragColor;
+
+void pgBeforeAtmosphereMain()
+{
+    float h = clamp(
+        vBladeHeight,
+        0.0,
+        1.0
+    );
+
+    float distanceBlend = smoothstep(
+        3.0,
+        28.0,
+        vDistance
+    );
+
+    float nearOcclusion = mix(
+        0.73,
+        1.0,
+        smoothstep(
+            0.0,
+            0.85,
+            h
+        )
+    );
+
+    float farOcclusion = mix(
+        0.89,
+        1.0,
+        h
+    );
+
+    float rootOcclusion = mix(
+        nearOcclusion,
+        farOcclusion,
+        distanceBlend
+    );
+
+    vec3 color =
+        vGrassColor *
+        vLight *
+        rootOcclusion;
+
+    vec3 lowerTint = vec3(
+        0.96,
+        0.98,
+        0.94
+    );
+
+    vec3 upperTint = vec3(
+        1.055,
+        1.045,
+        0.985
+    );
+
+    color *= mix(
+        lowerTint,
+        upperTint,
+        h
+    );
+
+    float tipLight =
+        smoothstep(0.62, 1.0, h);
+
+    color += vec3(
+        0.005,
+        0.007,
+        0.002
+    ) * tipLight;
+
+    float luminance = dot(
+        color,
+        vec3(
+            0.2126,
+            0.7152,
+            0.0722
+        )
+    );
+
+    color = mix(
+        color,
+        vec3(luminance),
+        distanceBlend * 0.075
+    );
+
+    color = pow(
+        max(color, vec3(0.0)),
+        vec3(1.0 / 2.2)
+    );
+
+    FragColor = vec4(color, 1.0);
+}
+
+// ============================================================
+// PELAGOS ENGINE
+// ATMOSPHERIC WORLD RENDERING V1
+// ============================================================
+
+layout(std140, binding = 7) uniform PgAtmosphereBlock
+{
+    mat4 pgInverseRotationProjection;
+    vec4 pgCameraTime;
+    vec4 pgViewport;
+    vec4 pgAtmosphereSettings;
+};
+
+layout(binding = 10) uniform sampler2D pgAtmosphereNoise;
+
+const vec3 PG_SUN_DIRECTION =
+    vec3(0.394, 0.359, -0.846);
+
+vec3 pgAtmosphereRay()
+{
+    vec2 size =
+        max(pgViewport.zw, vec2(1.0));
+
+    vec2 uv =
+        (gl_FragCoord.xy - pgViewport.xy) /
+        size;
+
+    vec2 ndc =
+        uv * 2.0 - 1.0;
+========== GRASS GENERATION ==========
+#pragma once
+
+#include "Game/World/Physics/TerrainSurface.hpp"
+
+#include <glm/glm.hpp>
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <vector>
+
+namespace Archipelago
+{
+    struct GrassInstance
+    {
+        glm::vec4 rootHeight;
+        glm::vec4 appearance;
+        glm::vec4 surface;
+    };
+
+    class GrassGenerator
+    {
+    public:
+        static constexpr float chunkSize = 8.0f;
+        static constexpr int gridResolution = 20;
+
+        static std::vector<GrassInstance> generate(
+            int chunkX,
+            int chunkZ,
+            std::uint32_t seed,
+            float temperature,
+            float humidity,
+            const TerrainSurface& terrain)
+        {
+            std::vector<GrassInstance> instances;
+
+            if (!terrain.valid())
+            {
+                return instances;
+            }
+
+            instances.reserve(
+                gridResolution * gridResolution
+            );
+
+            humidity = std::clamp(
+                humidity,
+                0.0f,
+                1.0f
+            );
+
+            const float originX =
+                static_cast<float>(chunkX) * chunkSize;
+
+            const float originZ =
+                static_cast<float>(chunkZ) * chunkSize;
+
+            const float spacing =
+                chunkSize /
+                static_cast<float>(gridResolution);
+
+            for (int z = 0; z < gridResolution; ++z)
+            {
+                for (int x = 0; x < gridResolution; ++x)
+                {
+                    const int cellX =
+                        chunkX * gridResolution + x;
+
+                    const int cellZ =
+                        chunkZ * gridResolution + z;
+
+                    std::uint32_t state = hash(
+                        seed ^
+                        (static_cast<std::uint32_t>(cellX)
+                            * 0x9E3779B9u) ^
+                        (static_cast<std::uint32_t>(cellZ)
+                            * 0x85EBCA6Bu)
+                    );
+
+                    const float wx =
+                        originX +
+                        (static_cast<float>(x)
+                            + random(state)) * spacing;
+
+                    const float wz =
+                        originZ +
+                        (static_cast<float>(z)
+                            + random(state)) * spacing;
+
+                    if (!terrain.contains(wx, wz, 1.0f))
+                    {
+                        continue;
+                    }
+
+                    const float ground =
+                        terrain.heightAt(wx, wz);
+
+                    if (ground < 1.15f)
+                    {
+                        continue;
+                    }
+
+                    if (terrain.waterAt(wx, wz).present)
+                    {
+                        continue;
+                    }
+
+                    const glm::vec3 normal =
+                        terrain.normalAt(wx, wz);
+
+                    if (normal.y < 0.78f)
+                    {
+                        continue;
+                    }
+
+                    const float localTemperature =
+                        temperature - ground * 0.0065f;
+
+                    const float temperatureFactor =
+                        smooth(
+                            -8.0f,
+                            5.0f,
+                            localTemperature
+                        );
+
+                    const float beachFactor =
+                        smooth(
+                            1.15f,
+                            3.40f,
+                            ground
+                        );
+
+                    const float slopeFactor =
+                        smooth(
+                            0.78f,
+                            0.965f,
+                            normal.y
+                        );
+
+                    const float broadPatch = noise(
+                        wx * 0.046f,
+                        wz * 0.046f,
+                        seed ^ 0x21BE83A9u
+                    );
+
+                    const float smallPatch = noise(
+                        wx * 0.235f,
+                        wz * 0.235f,
+                        seed ^ 0x8AC37521u
+                    );
+
+                    const float patch =
+                        broadPatch * 0.68f +
+                        smallPatch * 0.32f;
+
+                    const float localMoisture =
+                        std::clamp(
+                            humidity +
+                            (patch - 0.5f) * 0.42f,
+                            0.0f,
+                            1.0f
+                        );
+
+                    // PELAGOS GRASS DISTRIBUTION V2
+                    const float wetCoverage =
+                        smooth(0.35f, 0.85f, localMoisture);
+
+                    const float naturalCoverage =
+                        (0.08f + localMoisture * 0.98f) *
+                        (0.50f + patch * 0.96f);
+
+                    const float denseCoverage =
+                        0.90f + patch * 0.18f;
+
+                    const float coverage =
+                        naturalCoverage +
+                        (denseCoverage - naturalCoverage) *
+                        wetCoverage;
+
+                    const float density =
+                        coverage *
+                        beachFactor *
+                        slopeFactor *
+                        temperatureFactor;
+
+                    if (random(state) >=
+                        std::clamp(density, 0.0f, 0.995f))
+                    {
+                        continue;
+                    }
+
+                    const float dryness =
+                        std::clamp(
+                            0.92f -
+                            localMoisture * 1.10f +
+                            random(state) * 0.16f +
+                            std::max(
+                                localTemperature - 25.0f,
+                                0.0f
+                            ) * 0.009f,
+                            0.0f,
+                            1.0f
+                        );
+
+                    float height =
+                        0.085f +
+                        localMoisture * 0.19f +
+                        patch * 0.115f;
+
+                    height *=
+                        0.62f + random(state) * 0.78f;
+
+                    height *=
+                        0.65f + temperatureFactor * 0.35f;
+
+                    if (random(state) < 0.035f)
+                    {
+                        height *= 1.35f;
+                    }
+
+                    height = std::clamp(
+                        height,
+                        0.055f,
+                        0.62f
+                    );
+
+                    GrassInstance instance{};
+
+                    instance.rootHeight = glm::vec4(
+                        wx,
+                        ground,
+                        wz,
+                        height
+                    );
+
+                    const float bladeVariation =
+                        random(state);
+
+                    const float bladeRotation =
+                        random(state) * 6.283185307f;
+
+                    const float bladeColor =
+                        random(state);
+
+                    instance.appearance = glm::vec4(
+                        bladeVariation,
+                        bladeRotation,
+                        dryness,
+                        bladeColor
+                    );
+
+                    instance.surface = glm::vec4(
+                        normal,
+                        1.0f
+                    );
+
+                    instances.push_back(instance);
+                }
+            }
+
+            return instances;
+        }
+
+    private:
+        static std::uint32_t hash(std::uint32_t value)
+        {
+            value ^= value >> 16;
+            value *= 0x7feb352du;
+            value ^= value >> 15;
+            value *= 0x846ca68bu;
+            value ^= value >> 16;
+
+            return value;
+        }
+
+        static float random(std::uint32_t& state)
+        {
+            state = hash(state + 0x9E3779B9u);
+
+            return static_cast<float>(state >> 8)
+                / 16777216.0f;
+        }
+
+        static float smooth(
+            float low,
+            float high,
+            float value)
+        {
+            const float t = std::clamp(
+                (value - low) / (high - low),
+                0.0f,
+                1.0f
+            );
+
+            return t * t * (3.0f - 2.0f * t);
+        }
+
+        static float lattice(
+            int x,
+            int z,
+            std::uint32_t seed)
+        {
+            const std::uint32_t h = hash(
+                seed ^
+                (static_cast<std::uint32_t>(x)
+                    * 0xB5297A4Du) ^
+                (static_cast<std::uint32_t>(z)
+                    * 0x68E31DA4u)
+            );
+
+            return static_cast<float>(h >> 8)
+                / 16777216.0f;
+        }
+
+        static float noise(
+            float x,
+            float z,
+            std::uint32_t seed)
+        {
+            const int ix =
+                static_cast<int>(std::floor(x));
+
+            const int iz =
+                static_cast<int>(std::floor(z));
+
+            const float fx = smooth(
+                0.0f,
+                1.0f,
+                x - static_cast<float>(ix)
+            );
+
+            const float fz = smooth(
+                0.0f,
+                1.0f,
+                z - static_cast<float>(iz)
+            );
+
+            const float a = lattice(
+                ix, iz, seed
+            );
+
+            const float b = lattice(
+                ix + 1, iz, seed
+            );
+
+            const float c = lattice(
+                ix, iz + 1, seed
+            );
+
+            const float d = lattice(
+                ix + 1, iz + 1, seed
+            );
+
+            const float ab = a + (b - a) * fx;
+            const float cd = c + (d - c) * fx;
+
+            return ab + (cd - ab) * fz;
+        }
+    };
+}
+========== SHADOW RECEIVER ==========
+layout(std140, binding = 6) uniform PgShadowBlock
+{
+    mat4 pgShadowMatrices[4];
+
+    vec4 pgShadowDistances;
+    vec4 pgShadowBlendStarts;
+    vec4 pgShadowTexelSizes;
+    vec4 pgShadowDepthRanges;
+
+    vec4 pgShadowSettings;
+};
+
+layout(binding = 11)
+uniform sampler2DArrayShadow pgShadowMap;
+
+int pgSelectShadowCascade(float depth)
+{
+    int count =
+        int(pgShadowSettings.y + 0.5);
+
+    for (int i = 0; i < count; ++i)
+    {
+        if (depth <= pgShadowDistances[i])
+            return i;
+    }
+
+    return -1;
+}
+
+float pgReadShadow(
+    vec3 worldPosition,
+    int cascade,
+    float slope)
+{
+    vec4 lightClip =
+        pgShadowMatrices[cascade] *
+        vec4(worldPosition, 1.0);
+
+    vec3 coordinates =
+        lightClip.xyz / lightClip.w;
+
+    coordinates =
+        coordinates * 0.5 + 0.5;
+
+    if (coordinates.x <= 0.0 ||
+        coordinates.y <= 0.0 ||
+        coordinates.z <= 0.0 ||
+        coordinates.x >= 1.0 ||
+        coordinates.y >= 1.0 ||
+        coordinates.z >= 1.0)
+    {
+        return 1.0;
+    }
+
+    float texel =
+        pgShadowTexelSizes[cascade];
+
+    float depthRange =
+        max(
+            pgShadowDepthRanges[cascade],
+            1.0
+        );
+
+    float biasWorld =
+        texel * (0.80 + 1.70 * slope);
+
+    float bias =
+        max(
+            0.000002,
+            biasWorld / depthRange
+        );
+
+    float reference =
+        coordinates.z - bias;
+
+    vec2 uv = coordinates.xy;
+
+    float pixel =
+        pgShadowSettings.z;
+
+    if (cascade == 0)
+    {
+        float visibility = 0.0;
+
+        const vec2 offsetA =
+            vec2(-0.58, -0.58);
+
+        const vec2 offsetB =
+            vec2(0.58, -0.58);
+
+        const vec2 offsetC =
+            vec2(-0.58, 0.58);
+
+        const vec2 offsetD =
+            vec2(0.58, 0.58);
+
+        visibility += texture(
+            pgShadowMap,
+            vec4(
+                uv + offsetA * pixel,
+                float(cascade),
+                reference
+            )
+        );
+
+        visibility += texture(
+            pgShadowMap,
+            vec4(
+                uv + offsetB * pixel,
+                float(cascade),
+                reference
+            )
+        );
+
+        visibility += texture(
+            pgShadowMap,
+            vec4(
+                uv + offsetC * pixel,
+                float(cascade),
+                reference
+            )
+        );
+
+        visibility += texture(
+            pgShadowMap,
+            vec4(
+                uv + offsetD * pixel,
+                float(cascade),
+                reference
+            )
+        );
+
+        return visibility * 0.25;
+    }
+
+    return texture(
+        pgShadowMap,
+        vec4(
+            uv,
+            float(cascade),
+            reference
+        )
+    );
+}
+
+
+vec3 pgShadowDebugColor(int index)
+{
+    if (index == 0)
+        return vec3(0.16, 0.95, 0.28);
+
+    if (index == 1)
+        return vec3(0.16, 0.48, 1.00);
+
+    if (index == 2)
+        return vec3(1.00, 0.62, 0.12);
+
+    if (index == 3)
+        return vec3(0.92, 0.15, 0.75);
+
+    return vec3(0.36);
+}
+
+vec3 pgReceiveDynamicShadow(
+    vec3 original,
+    vec3 worldPosition,
+    float viewDepth,
+    float slope,
+    float strength)
+{
+    int mode =
+        int(pgShadowSettings.x + 0.5);
+
+    if (mode == 0)
+        return original;
+
+    int cascade =
+        pgSelectShadowCascade(viewDepth);
+
+    if (mode == 2)
+    {
+        return mix(
+            original,
+            pgShadowDebugColor(cascade),
+            0.62
+        );
+    }
+
+    if (cascade < 0)
+        return original;
+
+    float visibility =
+        pgReadShadow(
+            worldPosition,
+            cascade,
+            slope
+        );
+
+    float transitionStart =
+        pgShadowBlendStarts[cascade];
+
+    float transitionEnd =
+        pgShadowDistances[cascade];
+
+    int count =
+        int(pgShadowSettings.y + 0.5);
+
+    if (viewDepth > transitionStart)
+    {
+        float blend =
+            smoothstep(
+                transitionStart,
+                transitionEnd,
+                viewDepth
+            );
+
+        float nextVisibility = 1.0;
+
+        if (cascade + 1 < count)
+        {
+            nextVisibility =
+                pgReadShadow(
+                    worldPosition,
+                    cascade + 1,
+                    slope
+                );
+        }
+
+        visibility =
+            mix(
+                visibility,
+                nextVisibility,
+                blend
+            );
+    }
+
+    vec3 ambientShadow =
+        vec3(0.60, 0.665, 0.755);
+
+    vec3 lightFactor =
+        mix(
+            ambientShadow,
+            vec3(1.0),
+            visibility
+        );
+
+    return original *
+        mix(
+            vec3(1.0),
+            lightFactor,
+            strength
+        );
+}
+
+void main()
+{
+    pgBeforeDynamicShadows();
+
+    if (pgShadowSettings.x < 0.5)
+        return;
+
+    if (uOcean != 0)
+        return;
+
+    float pgDepth = 1.0 / max(gl_FragCoord.w, 0.000001);
+
+    vec3 pgPosition = vWorldPosition;
+    vec3 pgN = normalize(vNormal);
+    vec3 pgL = normalize(vec3(0.394, 0.359, -0.846));
+    float pgSlope = 1.0 - clamp(dot(pgN, pgL), 0.0, 1.0);
+    float pgStrength = 0.88;
+
+    FragColor.rgb = pgReceiveDynamicShadow(
+        FragColor.rgb,
+        pgPosition,
+        pgDepth,
+        pgSlope,
+        pgStrength
+    );
+}
+========== SHADOW DIAGNOSTICS ==========
+[DYNAMIC SHADOW RENDERER V1]
+Profile: MEDIUM
+Cascades: 3
+Resolution: 1536
+Maximum distance: 320 m
+Depth allocation: 27 MiB
+Depth format: D32F
+Texture unit: 11
+Uniform binding: 6
+Uniform payload: 336 bytes
+Controls: J
+[SHADOW RENDERER] Framebuffer: COMPLETE
+[SHADOW MODE] DYNAMIC SHADOWS
+
+[WORLD SEED]
+Generation mode: FIXED
+Profile: MEDIUM
+Mode: 2
+Cascades: 3
+Resolution: 1536
+Rendered shadow frames: 4727
+Submitted caster triangles: 261504
+Cascade triangles: 5760 / 36864 / 218880 / 0
+Depth texture memory: 27 MiB
+GPU samples: 654
+Average depth GPU: 0.246302 ms
+Peak depth GPU: 0.260032 ms
+[MEADOW STREAMING] Ready. Chunks: 49 | Plants: 4606 | Peak: 0.3993 ms
+--
+[SHADOW DIAGNOSTICS V1]
+Profile: MEDIUM
+Mode: 1
+Cascades: 3
+Resolution: 1536
+Rendered shadow frames: 5186
+Submitted caster triangles: 263808
+Cascade triangles: 8064 / 38016 / 217728 / 0
+Depth texture memory: 27 MiB
+GPU samples: 460
+Average depth GPU: 0.247645 ms
+Peak depth GPU: 0.263008 ms
+[SHORELINE STREAMING] Ready. Chunks: 121 | Peak generation: 2.0165 ms

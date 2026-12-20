@@ -1,0 +1,752 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.2-dev.8B
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 1.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 2884809002
+
+========== CLIMATE ==========
+Profile: ARID
+Temperature: 11.0818 C
+Humidity: 9.436 %
+Variation: 0.654946
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 2884809002
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 410019
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.67218 km2
+Maximum elevation: 11.489 m
+Water availability: 0.201909
+Island size factor: 1.21197
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 44.8303 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 46.6784 %
+Required chance: 44.8303 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2884809002
+River probability: 31.7596 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 86.1246 - 91.3802 m
+Nominal depth: 17.9531 - 18.6603 m
+Profile roll: 88.4756 %
+[HYDRAULICS]
+Catchment estimate: 0.140292 km2
+Discharge index: 0.283594
+Average grade: 0 %
+Channel depth: 17.9531 - 18.6603 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1914.53 m
+Source X: -770.002 Y: -0.06 Z: -895.445
+End X: -449.553 Y: -0.06 Z: 845.998
+Width: 121.848 - 107.268 m
+
+[HYDROLOGY]
+Ocean connected samples: 418010
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 7991
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1132
+Minimum center depth: 16.4336 m
+Average center depth: 19.3968 m
+Maximum center depth: 38.0597 m
+Minimum sampled 12m corridor depth: 16.4113 m
+Shallowest center X: -546.669 Z: -551.351
+Indicative draft with 1.5m clearance: 14.9113 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 45.5487 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2884809002
+Type: LOWLANDS
+Highest point: 11.489 m
+Lowest point: -38.06 m
+Land area: 3.51036e+06 m2
+Buildable estimate: 92.7996 %
+CPU generation: 371.139 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.93607 km2
+Largest continuous square: 1147.5 x 1147.5 m
+Square area: 1.31676e+06 m2
+Center X: 245.25 Z: 128.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+
+================================
+[PELAGOS TERRAIN CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 24 x 24
+Shared vertices: 591361
+Total indices: 3538944
+Total triangles: 1179648
+Land chunks: 234
+Sea-level crossing chunks: 149
+Submerged chunks: 641
+Chunk metadata: 84 KiB
+Chunk preparation: 13.8448 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: NOT ACTIVE
+Geometry LOD: NOT ACTIVE
+================================
+[World] Seed: 2884809002
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+
+[PERFORMANCE MONITOR] ENABLED
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 276
+Average FPS: 91.95
+1% Low FPS: 11.05
+Average frame: 10.88 ms
+Fastest frame: 1.37 ms
+Slowest frame: 127.10 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.63 ms
+Swap window: 0.09 ms
+
+[GPU RENDERING]
+GPU samples: 275
+Sky: 0.07 ms  (1.55%)
+Terrain: 3.48 ms  (82.85%)
+Ocean: 0.65 ms  (15.57%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 4.20 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 26
+Frames above 50.00 ms: 3
+Frames above 100.0 ms: 1
+========================================
+[Engine] FPS limit: OFF
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 493
+Average FPS: 164.32
+1% Low FPS: 132.36
+Average frame: 6.09 ms
+Fastest frame: 0.19 ms
+Slowest frame: 7.57 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.41 ms
+Swap window: 0.05 ms
+
+[GPU RENDERING]
+GPU samples: 491
+Sky: 0.08 ms  (1.74%)
+Terrain: 3.89 ms  (83.46%)
+Ocean: 0.69 ms  (14.78%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 4.66 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 701
+Average FPS: 233.51
+1% Low FPS: 183.15
+Average frame: 4.28 ms
+Fastest frame: 3.30 ms
+Slowest frame: 5.70 ms
+
+[CPU / PRESENTATION]
+Render submission: 4.22 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 701
+Sky: 0.15 ms  (3.87%)
+Terrain: 3.24 ms  (81.06%)
+Ocean: 0.60 ms  (15.06%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 3.99 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 887
+Average FPS: 295.51
+1% Low FPS: 235.92
+Average frame: 3.38 ms
+Fastest frame: 2.63 ms
+Slowest frame: 4.36 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.33 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 887
+Sky: 0.39 ms  (12.38%)
+Terrain: 2.49 ms  (79.44%)
+Ocean: 0.26 ms  (8.17%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.14 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 769
+Average FPS: 256.22
+1% Low FPS: 181.21
+Average frame: 3.90 ms
+Fastest frame: 2.35 ms
+Slowest frame: 5.59 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.85 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 769
+Sky: 0.44 ms  (12.15%)
+Terrain: 2.91 ms  (79.73%)
+Ocean: 0.30 ms  (8.10%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 3.65 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 775
+Average FPS: 258.17
+1% Low FPS: 206.96
+Average frame: 3.87 ms
+Fastest frame: 2.74 ms
+Slowest frame: 5.09 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.82 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 775
+Sky: 0.28 ms  (7.66%)
+Terrain: 2.65 ms  (72.98%)
+Ocean: 0.70 ms  (19.35%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 3.63 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 787
+Average FPS: 262.05
+1% Low FPS: 210.00
+Average frame: 3.82 ms
+Fastest frame: 2.96 ms
+Slowest frame: 4.96 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.76 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 787
+Sky: 0.29 ms  (7.99%)
+Terrain: 2.95 ms  (82.78%)
+Ocean: 0.33 ms  (9.21%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 3.57 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 1423
+Average FPS: 474.30
+1% Low FPS: 170.03
+Average frame: 2.11 ms
+Fastest frame: 0.37 ms
+Slowest frame: 6.62 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.06 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 1423
+Sky: 0.41 ms  (21.20%)
+Terrain: 1.29 ms  (67.10%)
+Ocean: 0.22 ms  (11.67%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 1.92 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 763
+Average FPS: 254.33
+1% Low FPS: 192.46
+Average frame: 3.93 ms
+Fastest frame: 3.00 ms
+Slowest frame: 5.36 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.87 ms
+Swap window: 0.05 ms
+
+[GPU RENDERING]
+GPU samples: 763
+Sky: 0.29 ms  (7.98%)
+Terrain: 3.09 ms  (84.00%)
+Ocean: 0.29 ms  (8.01%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 3.68 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 649
+Average FPS: 216.25
+1% Low FPS: 170.34
+Average frame: 4.62 ms
+Fastest frame: 3.63 ms
+Slowest frame: 6.38 ms
+
+[CPU / PRESENTATION]
+Render submission: 4.57 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 649
+Sky: 0.09 ms  (2.05%)
+Terrain: 3.61 ms  (82.77%)
+Ocean: 0.66 ms  (15.17%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 4.36 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 597
+Average FPS: 198.70
+1% Low FPS: 167.00
+Average frame: 5.03 ms
+Fastest frame: 3.91 ms
+Slowest frame: 6.34 ms
+
+[CPU / PRESENTATION]
+Render submission: 4.98 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 597
+Sky: 0.09 ms  (1.90%)
+Terrain: 3.90 ms  (82.24%)
+Ocean: 0.75 ms  (15.85%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 4.75 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 94
+Average FPS: 31.05
+1% Low FPS: 20.61
+Average frame: 32.20 ms
+Fastest frame: 4.03 ms
+Slowest frame: 48.53 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.89 ms
+Swap window: 0.12 ms
+
+[GPU RENDERING]
+GPU samples: 96
+Sky: 0.10 ms  (2.33%)
+Terrain: 3.29 ms  (80.19%)
+Ocean: 0.72 ms  (17.46%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 4.10 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 86
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.23
+Average frame: 33.63 ms
+Fastest frame: 33.31 ms
+Slowest frame: 34.21 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.21 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.09 ms  (2.30%)
+Terrain: 3.30 ms  (80.30%)
+Ocean: 0.71 ms  (17.38%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 4.11 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 88
+Average FPS: 29.32
+1% Low FPS: 19.71
+Average frame: 34.10 ms
+Fastest frame: 33.03 ms
+Slowest frame: 50.73 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.44 ms
+Swap window: 0.11 ms
+
+[GPU RENDERING]
+GPU samples: 88
+Sky: 0.09 ms  (2.30%)
+Terrain: 3.29 ms  (80.20%)
+Ocean: 0.72 ms  (17.47%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 4.11 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 1
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.34
+Average frame: 33.61 ms
+Fastest frame: 33.34 ms
+Slowest frame: 34.09 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 0.09 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.11 ms  (2.31%)
+Terrain: 3.93 ms  (80.25%)
+Ocean: 0.85 ms  (17.42%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 4.90 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 89
+Average FPS: 29.62
+1% Low FPS: 23.65
+Average frame: 33.76 ms
+Fastest frame: 32.27 ms
+Slowest frame: 42.28 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.28 ms
+Swap window: 0.12 ms
+
+[GPU RENDERING]
+GPU samples: 89
+Sky: 0.17 ms  (2.26%)
+Terrain: 6.00 ms  (80.02%)
+Ocean: 1.33 ms  (17.71%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 7.50 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 85
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 82
+Average FPS: 27.24
+1% Low FPS: 8.87
+Average frame: 36.71 ms
+Fastest frame: 33.28 ms
+Slowest frame: 112.80 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.10 ms
+Swap window: 0.17 ms
+
+[GPU RENDERING]
+GPU samples: 82
+Sky: 0.20 ms  (2.20%)
+Terrain: 7.19 ms  (79.92%)
+Ocean: 1.61 ms  (17.88%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 9.00 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 79
+Frames above 50.00 ms: 6
+Frames above 100.0 ms: 1
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 89
+Average FPS: 29.64
+1% Low FPS: 27.68
+Average frame: 33.74 ms
+Fastest frame: 33.11 ms
+Slowest frame: 36.13 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.39 ms
+Swap window: 0.17 ms
+
+[GPU RENDERING]
+GPU samples: 89
+Sky: 0.20 ms  (2.20%)
+Terrain: 7.22 ms  (79.90%)
+Ocean: 1.62 ms  (17.89%)
+Rivers: 0.00 ms  (0.01%)
+TOTAL GPU: 9.03 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 90
+Average FPS: 29.70
+1% Low FPS: 28.50
+Average frame: 33.67 ms
+Fastest frame: 33.32 ms
+Slowest frame: 35.09 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.25 ms
+Swap window: 0.11 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.20 ms  (2.22%)
+Terrain: 7.05 ms  (79.77%)
+Ocean: 1.59 ms  (18.00%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 8.83 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 2884809002
+Frame samples: 90
+Average FPS: 29.67
+1% Low FPS: 27.04
+Average frame: 33.71 ms
+Fastest frame: 31.54 ms
+Slowest frame: 36.99 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.24 ms
+Swap window: 0.12 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.19 ms  (2.24%)
+Terrain: 6.84 ms  (79.66%)
+Ocean: 1.55 ms  (18.08%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 8.58 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 86
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+[Engine] Shutdown complete.

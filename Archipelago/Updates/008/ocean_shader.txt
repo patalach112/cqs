@@ -1,0 +1,406 @@
+
+uniform sampler2D uOceanMask;
+
+vec3 renderOcean(
+    vec3 world,
+    vec3 normal,
+    vec3 viewDirection
+)
+{
+    vec2 p = world.xz;
+
+    vec2 uv =
+        p / 2560.0 + 0.5;
+
+    float floorHeight = -38.0;
+
+    float oceanConnection = 1.0;
+
+    vec2 dx = dFdx(p);
+    vec2 dy = dFdy(p);
+
+    if (
+        all(greaterThanEqual(uv, vec2(0.0)))
+        &&
+        all(lessThanEqual(uv, vec2(1.0)))
+    )
+    {
+        vec2 dimensions =
+            vec2(textureSize(uHeightMap, 0));
+
+        vec2 sampleUV =
+            (uv * (dimensions - 1.0) + 0.5)
+            / dimensions;
+
+        floorHeight = textureLod(
+            uHeightMap,
+            sampleUV,
+            0.0
+        ).r;
+
+        oceanConnection = textureLod(
+            uOceanMask,
+            sampleUV,
+            0.0
+        ).r;
+
+        if (oceanConnection < 0.08)
+            discard;
+
+        if (floorHeight > 0.18)
+            discard;
+    }
+
+    float staticDepth =
+        max(-floorHeight, 0.0);
+
+    float depth =
+        max(world.y - floorHeight, 0.0);
+
+    if (depth <= 0.001)
+        discard;
+
+    float cameraDistance =
+        length(uCameraPosition - world);
+
+    float nearDetail =
+        1.0 - smoothstep(
+            45.0,
+            560.0,
+            cameraDistance
+        );
+
+
+    vec2 currentA =
+        vec2(0.41, 0.17) * uTime;
+
+    vec2 currentB =
+        vec2(-0.19, 0.31) * uTime;
+
+    vec2 ripple = vec2(
+        noise2(p * 0.38 + currentA),
+        noise2(p * 0.43 + currentB + 17.3)
+    ) - 0.5;
+
+    if (nearDetail > 0.001)
+    {
+        ripple += (
+            vec2(
+                noise2(p * 1.15 - currentB),
+                noise2(p * 1.27 + currentA + 41.7)
+            ) - 0.5
+        ) * nearDetail * 0.43;
+    }
+
+    float waveStrength =
+        mix(
+            0.018,
+            0.085,
+            smoothstep(
+                0.15,
+                7.0,
+                staticDepth
+            )
+        );
+
+    normal.xz +=
+        ripple * waveStrength;
+
+    normal = normalize(normal);
+
+    float facing = clamp(
+        dot(normal, viewDirection),
+        0.0,
+        1.0
+    );
+
+    float fresnel =
+        0.0204
+        + 0.9796
+        * pow(1.0 - facing, 5.0);
+
+
+    float waterRegion =
+        noise2(p * 0.0035 + 19.7);
+
+    float sedimentRegion =
+        noise2(p * 0.017 + 47.1);
+
+    float sediment =
+        sedimentRegion * 0.62
+        + waterRegion * 0.38;
+
+    float clarity =
+        mix(
+            0.82,
+            1.23,
+            waterRegion
+        );
+
+    float opticalDepth =
+        depth
+        / max(facing * 0.68 + 0.32, 0.32);
+
+    opticalDepth = min(
+        opticalDepth,
+        95.0
+    );
+
+    vec3 absorption =
+        vec3(0.245, 0.106, 0.071)
+        * clarity;
+
+    vec3 transmission =
+        exp(-absorption * opticalDepth);
+
+    vec3 deepWater =
+        vec3(0.0045, 0.029, 0.069);
+
+    vec3 coastalWater =
+        vec3(0.013, 0.103, 0.122);
+
+    vec3 waterBody = mix(
+        deepWater,
+        coastalWater,
+        exp(-staticDepth * 0.091)
+    );
+
+    waterBody *=
+        0.88 + waterRegion * 0.23;
+
+    vec3 bottom =
+        vec3(0.43, 0.345, 0.225);
+
+    if (staticDepth < 30.0)
+    {
+        vec2 bottomUV =
+            p + normal.xz
+            * min(depth, 6.0)
+            * 0.85;
+
+        vec3 sandBottom = textureGrad(
+            uSandTexture,
+            bottomUV / 5.8,
+            dx / 5.8,
+            dy / 5.8
+        ).rgb;
+
+        vec3 rockBottom = textureGrad(
+            uRockTexture,
+            bottomUV / 8.7,
+            dx / 8.7,
+            dy / 8.7
+        ).rgb;
+
+        float rockCoverage =
+            smoothstep(
+                0.46,
+                0.74,
+                sediment
+            );
+
+        bottom = mix(
+            sandBottom,
+            rockBottom,
+            rockCoverage
+        );
+
+        bottom *= mix(
+            vec3(0.94, 0.98, 0.92),
+            vec3(0.63, 0.76, 0.68),
+            sediment
+        );
+
+        bottom = mix(
+            bottom,
+            vec3(0.16, 0.16, 0.14),
+            smoothstep(
+                21.0,
+                30.0,
+                staticDepth
+            )
+        );
+    }
+    else
+    {
+        bottom = vec3(0.16, 0.16, 0.14);
+    }
+
+
+    float causticStrength =
+        (1.0 - smoothstep(
+            2.0,
+            12.0,
+            staticDepth
+        ))
+        * nearDetail;
+
+    if (causticStrength > 0.001)
+    {
+        vec2 causticUV =
+            p * 1.42
+            + normal.xz * 1.5;
+
+        float a =
+            noise2(
+                causticUV
+                + vec2(
+                    uTime * 0.31,
+                    uTime * 0.19
+                )
+            );
+
+        float b =
+            noise2(
+                causticUV.yx * 1.17
+                - vec2(
+                    uTime * 0.22,
+                    uTime * 0.28
+                )
+            );
+
+        float caustic =
+            pow(
+                1.0 - abs(a - b),
+                13.0
+            );
+
+        bottom *=
+            1.0
+            + caustic
+            * causticStrength
+            * 0.24;
+    }
+
+    vec3 underwater =
+        bottom * transmission
+        + waterBody
+        * (vec3(1.0) - transmission);
+
+    vec3 reflectionDirection =
+        reflect(-viewDirection, normal);
+
+    vec3 skyReflection =
+        atmosphere(reflectionDirection);
+
+    skyReflection =
+        pow(
+            max(skyReflection, vec3(0.0)),
+            vec3(2.2)
+        );
+
+    vec3 water =
+        mix(
+            underwater,
+            skyReflection,
+            clamp(
+                fresnel * 0.92 + 0.025,
+                0.0,
+                1.0
+            )
+        );
+
+    float sunAlignment =
+        max(
+            dot(
+                reflectionDirection,
+                normalize(SUN)
+            ),
+            0.0
+        );
+
+    float sunSparkle =
+        pow(sunAlignment, 420.0);
+
+    float sunGlow =
+        pow(sunAlignment, 56.0);
+
+    water +=
+        vec3(1.0, 0.91, 0.74)
+        * (
+            sunSparkle * 0.92
+            + sunGlow * 0.075
+        );
+
+
+    if (
+        staticDepth < 1.55
+        && cameraDistance < 1450.0
+    )
+    {
+        float foamVariation =
+            noise2(
+                p * 0.63
+                + vec2(
+                    uTime * 0.22,
+                    -uTime * 0.15
+                )
+            );
+
+        float foamBreakup =
+            noise2(
+                p * 1.37
+                - currentA * 0.67
+            );
+
+        float shoreBand =
+            1.0 - smoothstep(
+                0.05,
+                0.58 + foamVariation * 0.37,
+                depth
+            );
+
+        float breaker =
+            smoothstep(
+                0.36,
+                0.71,
+                foamVariation * 0.72
+                + foamBreakup * 0.28
+            );
+
+        float waveCrest =
+            smoothstep(
+                -0.12,
+                0.33,
+                world.y
+            );
+
+        float foam =
+            shoreBand
+            * breaker
+            * (0.28 + waveCrest * 0.72);
+
+        foam *=
+            1.0 - smoothstep(
+                0.68,
+                1.55,
+                staticDepth
+            );
+
+        foam *=
+            1.0 - smoothstep(
+                480.0,
+                1450.0,
+                cameraDistance
+            );
+
+        foam *=
+            smoothstep(
+                0.08,
+                0.60,
+                oceanConnection
+            );
+
+        water = mix(
+            water,
+            vec3(0.79, 0.86, 0.84),
+            foam * 0.68
+        );
+    }
+
+    return pow(
+        max(water, vec3(0.0)),
+        vec3(1.0 / 2.2)
+    );
+}
+

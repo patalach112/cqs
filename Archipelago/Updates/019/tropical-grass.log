@@ -1,0 +1,3167 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.3-dev.3
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 1.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[ARCHIPELAGO LIVING WORLD V1]
+Version: 2.0
+Physics frequency: 120 Hz
+Gravity: 9.81 m/s2
+Walking speed: 3.40 m/s
+Running speed: 7.20 m/s
+Swimming speed: 2.25 m/s
+Fast swimming: 3.65 m/s
+Water movement: ENABLED
+Diving: ENABLED
+Movement interpolation: ENABLED
+Eye height: 1.68 m
+F8: Player / Free flight
+F9: Respawn on island
+
+[GEOMETRY LOD] Adaptive terrain LOD enabled.
+[GEOMETRY LOD] F7: Toggle geometry LOD.
+
+[PELAGOS VISIBILITY SYSTEM]
+Version: 1.0
+Terrain frustum culling: ENABLED
+Ocean frustum culling: ENABLED
+Multi-draw elements: ENABLED
+Index range merging: ENABLED
+F4: Toggle frustum culling
+
+
+[VEGETATION SYSTEM V1]
+Procedural grass: ENABLED
+GPU instancing: ENABLED
+Chunk caching: ENABLED
+Climate distribution: ENABLED
+Wind animation: ENABLED
+Distance rejection: ENABLED
+Chunk size: 8 m
+Grass render distance: 37 m
+Toggle vegetation: F10
+
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 84729521
+
+========== CLIMATE ==========
+Profile: TROPICAL
+Temperature: 25.1272 C
+Humidity: 92.5472 %
+Variation: 0.708226
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 84729521
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 468188
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 2.49425 km2
+Maximum elevation: 7.47735 m
+Water availability: 1.08802
+Island size factor: 0.99885
+Evaporation factor: 0.0114865
+Freezing factor: 0
+Cross-channel chance: 46.2134 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 33.1347 %
+Required chance: 46.2134 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 84729521
+River probability: 96 %
+Requested rivers: 2
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: NATURAL MARINE CHANNEL
+Nominal width: 46.4713 - 45.3944 m
+Nominal depth: 11.3232 - 11.9688 m
+Profile roll: 37.8093 %
+[HYDRAULICS]
+Catchment estimate: 0.081 km2
+Discharge index: 1.09482
+Average grade: 0 %
+Channel depth: 11.3232 - 11.9688 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1839.69 m
+Source X: -935.974 Y: -0.06 Z: -237.386
+End X: 660.842 Y: -0.06 Z: -684.935
+Width: 51.1556 - 57.1168 m
+
+[WATERWAY PROFILE]
+Class: FRESHWATER
+Nominal width: 25.2986 - 52.3365 m
+Nominal depth: 3.13443 - 7.93187 m
+Profile roll: 87.3502 %
+[HYDRAULICS]
+Catchment estimate: 0.159084 km2
+Discharge index: 1.31237
+Average grade: 0.993364 %
+Channel depth: 3.13443 - 7.93187 m
+
+[RIVER 2]
+Type: OCEAN OUTLET
+Length: 672.475 m
+Source X: 0 Y: 6.30013 Z: 144
+End X: -45.1431 Y: -0.65 Z: 784.573
+Width: 25.8909 - 44.0793 m
+
+[HYDROLOGY]
+Ocean connected samples: 471689
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 3501
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1083
+Minimum center depth: 10.3614 m
+Average center depth: 12.3207 m
+Maximum center depth: 25.2519 m
+Minimum sampled 12m corridor depth: 10.1398 m
+Shallowest center X: -648.003 Z: -234.451
+Indicative draft with 1.5m clearance: 8.63976 m
+
+[RIVER SUMMARY]
+Generated rivers: 2
+Water vertices: 1929
+Water triangles: 3151
+
+[PLAYER WATER SURFACE]
+Ocean samples: 591361
+Freshwater triangles: 3151
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[WORLD CLEANUP] Current freshwater triangles: 3151
+River generation + upload: 38.5631 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 84729521
+Type: COASTAL PLAINS
+Highest point: 7.47735 m
+Lowest point: -38 m
+Land area: 2.41441e+06 m2
+Buildable estimate: 90.8614 %
+CPU generation: 366.511 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.02457 km2
+Largest continuous square: 621 x 621 m
+Square area: 385641 m2
+Center X: -355.5 Z: 126
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 768 x 768
+Terrain samples: 591361
+Cell spacing: 4.5 m
+Collision memory: 2.25586 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[WORLD SURFACE] TERRAIN
+
+[ADAPTIVE TERRAIN LOD]
+Version: 1.0
+Full resolution chunks: 1024
+Reduced geometry available: 749
+Protected chunks: 275
+Additional LOD triangles: 161784
+Additional index memory: 1.85147 MiB
+LOD generation: 7.5524 ms
+Protected water depth: 4 m
+Shared border vertices: YES
+Source geometry preserved: YES
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 24 x 24
+Shared vertices: 591361
+Total indices: 3538944
+Total triangles: 1179648
+Land chunks: 149
+Sea-level crossing chunks: 105
+Submerged chunks: 770
+Chunk metadata: 100 KiB
+Chunk preparation: 20.5288 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+
+[WORLD SURFACE] OCEAN
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 16 x 16
+Shared vertices: 263169
+Total indices: 1572864
+Total triangles: 524288
+Land chunks: 0
+Sea-level crossing chunks: 1024
+Submerged chunks: 0
+Chunk metadata: 100 KiB
+Chunk preparation: 6.3816 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+[World] Seed: 84729521
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+[VEGETATION] World cache reset. Seed: 84729521
+
+================================
+[PLAYER SPAWN V2]
+Seed: 84729521
+Terrain revision: 1
+Position X: -307.748
+Ground Y: 4.70579
+Position Z: -332.659
+Eye height: 1.68 m
+Spawn search: 5.3896 ms
+================================
+
+[PLAYER MODE] FIRST PERSON
+
+[GRASS STREAMING]
+Active chunks: 109
+New chunks: 109
+Grass instances: 35775
+Grass blades submitted: 178875
+Instance buffer: 1.63765 MiB
+Streaming CPU time: 10.5434 ms
+Draw calls when visible: 1
+[Engine] FPS limit: OFF
+
+[PERFORMANCE MONITOR] ENABLED
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 203
+Average FPS: 66.99
+1% Low FPS: 22.00
+Average frame: 14.93 ms
+Fastest frame: 3.45 ms
+Slowest frame: 63.77 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.75 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 202
+Sky: 0.36 ms  (9.89%)
+Terrain: 3.19 ms  (86.83%)
+Ocean: 0.11 ms  (3.00%)
+Rivers: 0.01 ms  (0.29%)
+TOTAL GPU: 3.68 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 70
+Frames above 50.00 ms: 1
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.019 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 27.82
+Average frame: 33.63 ms
+Fastest frame: 33.31 ms
+Slowest frame: 35.94 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.51 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.44 ms  (10.53%)
+Terrain: 3.58 ms  (86.06%)
+Ocean: 0.13 ms  (3.13%)
+Rivers: 0.01 ms  (0.28%)
+TOTAL GPU: 4.16 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.026 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.77
+1% Low FPS: 29.37
+Average frame: 33.59 ms
+Fastest frame: 33.29 ms
+Slowest frame: 34.04 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.59 ms  (9.37%)
+Terrain: 5.48 ms  (87.50%)
+Ocean: 0.18 ms  (2.86%)
+Rivers: 0.02 ms  (0.27%)
+TOTAL GPU: 6.26 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 89
+Average FPS: 29.52
+1% Low FPS: 21.34
+Average frame: 33.87 ms
+Fastest frame: 31.83 ms
+Slowest frame: 46.86 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.75 ms
+Swap window: 0.12 ms
+
+[GPU RENDERING]
+GPU samples: 89
+Sky: 0.77 ms  (6.76%)
+Terrain: 10.28 ms  (90.64%)
+Ocean: 0.27 ms  (2.36%)
+Rivers: 0.03 ms  (0.24%)
+TOTAL GPU: 11.34 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 82
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.018 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.30
+Average frame: 33.63 ms
+Fastest frame: 33.36 ms
+Slowest frame: 34.13 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.44 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.62%)
+Terrain: 10.20 ms  (90.84%)
+Ocean: 0.26 ms  (2.34%)
+Rivers: 0.02 ms  (0.19%)
+TOTAL GPU: 11.23 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.78
+1% Low FPS: 29.44
+Average frame: 33.58 ms
+Fastest frame: 33.21 ms
+Slowest frame: 33.97 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.47 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.65%)
+Terrain: 10.17 ms  (90.77%)
+Ocean: 0.26 ms  (2.35%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.20 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.024 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.73
+1% Low FPS: 29.34
+Average frame: 33.63 ms
+Fastest frame: 33.26 ms
+Slowest frame: 34.08 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.49 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.57%)
+Terrain: 10.19 ms  (90.82%)
+Ocean: 0.26 ms  (2.33%)
+Rivers: 0.03 ms  (0.28%)
+TOTAL GPU: 11.22 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.024 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.021 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.70
+1% Low FPS: 27.72
+Average frame: 33.67 ms
+Fastest frame: 31.27 ms
+Slowest frame: 36.08 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.44 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.64%)
+Terrain: 10.15 ms  (90.76%)
+Ocean: 0.26 ms  (2.35%)
+Rivers: 0.03 ms  (0.25%)
+TOTAL GPU: 11.18 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.024 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.45
+Average frame: 33.60 ms
+Fastest frame: 33.28 ms
+Slowest frame: 33.96 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.61%)
+Terrain: 10.19 ms  (90.79%)
+Ocean: 0.26 ms  (2.32%)
+Rivers: 0.03 ms  (0.27%)
+TOTAL GPU: 11.23 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.022 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 29.22
+Average frame: 33.62 ms
+Fastest frame: 33.35 ms
+Slowest frame: 34.22 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.75 ms  (6.66%)
+Terrain: 10.15 ms  (90.81%)
+Ocean: 0.26 ms  (2.32%)
+Rivers: 0.02 ms  (0.20%)
+TOTAL GPU: 11.18 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.014 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 29.34
+Average frame: 33.61 ms
+Fastest frame: 33.33 ms
+Slowest frame: 34.08 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.75 ms  (6.64%)
+Terrain: 10.19 ms  (90.80%)
+Ocean: 0.26 ms  (2.32%)
+Rivers: 0.03 ms  (0.24%)
+TOTAL GPU: 11.22 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.025 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.75
+1% Low FPS: 29.03
+Average frame: 33.62 ms
+Fastest frame: 33.34 ms
+Slowest frame: 34.45 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.45 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.75 ms  (6.66%)
+Terrain: 10.16 ms  (90.77%)
+Ocean: 0.26 ms  (2.34%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.19 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.014 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 28.23
+Average frame: 33.63 ms
+Fastest frame: 33.32 ms
+Slowest frame: 35.42 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.45 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.65%)
+Terrain: 10.16 ms  (90.80%)
+Ocean: 0.26 ms  (2.32%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.19 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.73
+1% Low FPS: 29.20
+Average frame: 33.63 ms
+Fastest frame: 33.34 ms
+Slowest frame: 34.24 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.45 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.64%)
+Terrain: 10.18 ms  (90.77%)
+Ocean: 0.26 ms  (2.34%)
+Rivers: 0.03 ms  (0.25%)
+TOTAL GPU: 11.21 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.024 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.77
+1% Low FPS: 29.13
+Average frame: 33.60 ms
+Fastest frame: 32.92 ms
+Slowest frame: 34.33 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.44 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.64%)
+Terrain: 10.17 ms  (90.77%)
+Ocean: 0.26 ms  (2.37%)
+Rivers: 0.02 ms  (0.22%)
+TOTAL GPU: 11.20 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.024 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.80
+1% Low FPS: 29.47
+Average frame: 33.56 ms
+Fastest frame: 33.33 ms
+Slowest frame: 33.93 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.75 ms  (6.64%)
+Terrain: 10.20 ms  (90.81%)
+Ocean: 0.26 ms  (2.33%)
+Rivers: 0.02 ms  (0.22%)
+TOTAL GPU: 11.23 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 88
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.23
+Average frame: 33.60 ms
+Fastest frame: 33.36 ms
+Slowest frame: 34.22 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.07 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.75 ms  (6.68%)
+Terrain: 10.15 ms  (90.72%)
+Ocean: 0.26 ms  (2.37%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.19 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.022 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.76
+1% Low FPS: 29.10
+Average frame: 33.60 ms
+Fastest frame: 33.15 ms
+Slowest frame: 34.37 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.43 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.64%)
+Terrain: 10.18 ms  (90.79%)
+Ocean: 0.26 ms  (2.33%)
+Rivers: 0.03 ms  (0.24%)
+TOTAL GPU: 11.21 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.022 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.71
+1% Low FPS: 27.15
+Average frame: 33.66 ms
+Fastest frame: 32.36 ms
+Slowest frame: 36.83 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.61 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.62%)
+Terrain: 10.18 ms  (90.80%)
+Ocean: 0.26 ms  (2.34%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.21 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 89
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.024 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.017 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.74
+1% Low FPS: 29.08
+Average frame: 33.62 ms
+Fastest frame: 33.34 ms
+Slowest frame: 34.38 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.44 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.60%)
+Terrain: 10.19 ms  (90.79%)
+Ocean: 0.26 ms  (2.33%)
+Rivers: 0.03 ms  (0.28%)
+TOTAL GPU: 11.22 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.025 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.73
+1% Low FPS: 28.57
+Average frame: 33.64 ms
+Fastest frame: 33.35 ms
+Slowest frame: 35.00 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.52 ms
+Swap window: 0.11 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.61%)
+Terrain: 10.20 ms  (90.80%)
+Ocean: 0.27 ms  (2.36%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.23 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 90
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.038 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 90
+Average FPS: 29.78
+1% Low FPS: 29.33
+Average frame: 33.58 ms
+Fastest frame: 33.21 ms
+Slowest frame: 34.09 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.47 ms
+Swap window: 0.08 ms
+
+[GPU RENDERING]
+GPU samples: 90
+Sky: 0.74 ms  (6.61%)
+Terrain: 10.23 ms  (90.85%)
+Ocean: 0.26 ms  (2.32%)
+Rivers: 0.03 ms  (0.23%)
+TOTAL GPU: 11.26 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 87
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 423
+Culled chunks: 601
+Total triangles: 1179648
+Submitted triangles: 251424
+Skipped triangles: 928224
+Geometry reduction: 78.687 %
+Merged index ranges: 44
+OpenGL draw API calls: 1
+Average visibility CPU: 0.023 ms
+Geometry LOD: ON
+LOD0 chunks: 171
+LOD1 chunks: 252
+Triangles skipped by frustum: 692352
+Triangles saved by LOD: 235872
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 389
+Culled chunks: 635
+Total triangles: 524288
+Submitted triangles: 199168
+Skipped triangles: 325120
+Geometry reduction: 62.012 %
+Merged index ranges: 18
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: OFF
+LOD0 chunks: 389
+LOD1 chunks: 0
+Triangles skipped by frustum: 325120
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 450592
+Skipped triangles: 1253344
+Frustum valid: YES
+========================================
+
+================================
+[PLAYER SPAWN V2]
+Seed: 84729521
+Terrain revision: 1
+Position X: -307.748
+Ground Y: 4.70579
+Position Z: -332.659
+Eye height: 1.68 m
+Spawn search: 5.4953 ms
+================================
+
+[GRASS STREAMING]
+Active chunks: 109
+New chunks: 77
+Grass instances: 35775
+Grass blades submitted: 178875
+Instance buffer: 1.63765 MiB
+Streaming CPU time: 7.9473 ms
+Draw calls when visible: 1
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 509
+Average FPS: 169.68
+1% Low FPS: 27.48
+Average frame: 5.89 ms
+Fastest frame: 0.63 ms
+Slowest frame: 43.16 ms
+
+[CPU / PRESENTATION]
+Render submission: 4.09 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 507
+Sky: 0.40 ms  (8.78%)
+Terrain: 3.98 ms  (88.01%)
+Ocean: 0.13 ms  (2.93%)
+Rivers: 0.01 ms  (0.28%)
+TOTAL GPU: 4.52 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 25
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 471
+Culled chunks: 553
+Total triangles: 1179648
+Submitted triangles: 281448
+Skipped triangles: 898200
+Geometry reduction: 76.141 %
+Merged index ranges: 39
+OpenGL draw API calls: 1
+Average visibility CPU: 0.021 ms
+Geometry LOD: ON
+LOD0 chunks: 192
+LOD1 chunks: 279
+Triangles skipped by frustum: 637056
+Triangles saved by LOD: 261144
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 412
+Culled chunks: 612
+Total triangles: 524288
+Submitted triangles: 210944
+Skipped triangles: 313344
+Geometry reduction: 59.766 %
+Merged index ranges: 16
+OpenGL draw API calls: 1
+Average visibility CPU: 0.014 ms
+Geometry LOD: OFF
+LOD0 chunks: 412
+LOD1 chunks: 0
+Triangles skipped by frustum: 313344
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 492392
+Skipped triangles: 1211544
+Frustum valid: YES
+========================================
+
+[PLAYER MODE] DEVELOPER FREE FLIGHT
+
+[GRASS STREAMING]
+Active chunks: 109
+New chunks: 109
+Grass instances: 13060
+Grass blades submitted: 65300
+Instance buffer: 0.597839 MiB
+Streaming CPU time: 5.916 ms
+Draw calls when visible: 1
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 803
+Average FPS: 267.23
+1% Low FPS: 168.27
+Average frame: 3.74 ms
+Fastest frame: 0.37 ms
+Slowest frame: 10.19 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.65 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 803
+Sky: 0.31 ms  (8.83%)
+Terrain: 3.05 ms  (85.63%)
+Ocean: 0.19 ms  (5.28%)
+Rivers: 0.01 ms  (0.27%)
+TOTAL GPU: 3.56 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 372
+Culled chunks: 652
+Total triangles: 1179648
+Submitted triangles: 219816
+Skipped triangles: 959832
+Geometry reduction: 81.366 %
+Merged index ranges: 39
+OpenGL draw API calls: 1
+Average visibility CPU: 0.019 ms
+Geometry LOD: ON
+LOD0 chunks: 149
+LOD1 chunks: 223
+Triangles skipped by frustum: 751104
+Triangles saved by LOD: 208728
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 347
+Culled chunks: 677
+Total triangles: 524288
+Submitted triangles: 177664
+Skipped triangles: 346624
+Geometry reduction: 66.113 %
+Merged index ranges: 17
+OpenGL draw API calls: 1
+Average visibility CPU: 0.013 ms
+Geometry LOD: OFF
+LOD0 chunks: 347
+LOD1 chunks: 0
+Triangles skipped by frustum: 346624
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 397480
+Skipped triangles: 1306456
+Frustum valid: YES
+========================================
+
+[GRASS STREAMING]
+Active chunks: 109
+New chunks: 109
+Grass instances: 37416
+Grass blades submitted: 187080
+Instance buffer: 1.71277 MiB
+Streaming CPU time: 10.5487 ms
+Draw calls when visible: 1
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 784
+Average FPS: 261.25
+1% Low FPS: 143.30
+Average frame: 3.83 ms
+Fastest frame: 0.79 ms
+Slowest frame: 14.10 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.74 ms
+Swap window: 0.04 ms
+
+[GPU RENDERING]
+GPU samples: 784
+Sky: 0.20 ms  (5.52%)
+Terrain: 3.33 ms  (91.00%)
+Ocean: 0.11 ms  (3.14%)
+Rivers: 0.01 ms  (0.33%)
+TOTAL GPU: 3.65 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 374
+Culled chunks: 650
+Total triangles: 1179648
+Submitted triangles: 208080
+Skipped triangles: 971568
+Geometry reduction: 82.361 %
+Merged index ranges: 33
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: ON
+LOD0 chunks: 136
+LOD1 chunks: 238
+Triangles skipped by frustum: 748800
+Triangles saved by LOD: 222768
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 362
+Culled chunks: 662
+Total triangles: 524288
+Submitted triangles: 185344
+Skipped triangles: 338944
+Geometry reduction: 64.648 %
+Merged index ranges: 14
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 362
+LOD1 chunks: 0
+Triangles skipped by frustum: 338944
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 393424
+Skipped triangles: 1310512
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 755
+Average FPS: 251.40
+1% Low FPS: 172.26
+Average frame: 3.98 ms
+Fastest frame: 1.75 ms
+Slowest frame: 6.27 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.90 ms
+Swap window: 0.05 ms
+
+[GPU RENDERING]
+GPU samples: 755
+Sky: 0.25 ms  (6.64%)
+Terrain: 3.45 ms  (90.56%)
+Ocean: 0.09 ms  (2.47%)
+Rivers: 0.01 ms  (0.32%)
+TOTAL GPU: 3.81 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 9
+Culled chunks: 1015
+Total triangles: 1179648
+Submitted triangles: 10368
+Skipped triangles: 1169280
+Geometry reduction: 99.121 %
+Merged index ranges: 4
+OpenGL draw API calls: 1
+Average visibility CPU: 0.018 ms
+Geometry LOD: ON
+LOD0 chunks: 9
+LOD1 chunks: 0
+Triangles skipped by frustum: 1169280
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 7
+Culled chunks: 1017
+Total triangles: 524288
+Submitted triangles: 3584
+Skipped triangles: 520704
+Geometry reduction: 99.316 %
+Merged index ranges: 3
+OpenGL draw API calls: 1
+Average visibility CPU: 0.013 ms
+Geometry LOD: OFF
+LOD0 chunks: 7
+LOD1 chunks: 0
+Triangles skipped by frustum: 520704
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 13952
+Skipped triangles: 1689984
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 826
+Average FPS: 275.10
+1% Low FPS: 167.09
+Average frame: 3.63 ms
+Fastest frame: 0.69 ms
+Slowest frame: 9.01 ms
+
+[CPU / PRESENTATION]
+Render submission: 3.55 ms
+Swap window: 0.06 ms
+
+[GPU RENDERING]
+GPU samples: 826
+Sky: 0.09 ms  (2.48%)
+Terrain: 3.38 ms  (97.27%)
+Ocean: 0.01 ms  (0.23%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 3.47 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 1179648
+Submitted triangles: 3456
+Skipped triangles: 1176192
+Geometry reduction: 99.707 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.015 ms
+Geometry LOD: ON
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 1176192
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 524288
+Submitted triangles: 1536
+Skipped triangles: 522752
+Geometry reduction: 99.707 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 522752
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 4992
+Skipped triangles: 1698944
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 1003
+Average FPS: 334.36
+1% Low FPS: 201.34
+Average frame: 2.99 ms
+Fastest frame: 0.91 ms
+Slowest frame: 7.01 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.90 ms
+Swap window: 0.05 ms
+
+[GPU RENDERING]
+GPU samples: 1003
+Sky: 0.09 ms  (3.15%)
+Terrain: 2.70 ms  (96.25%)
+Ocean: 0.02 ms  (0.58%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 2.80 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 1179648
+Submitted triangles: 3456
+Skipped triangles: 1176192
+Geometry reduction: 99.707 %
+Merged index ranges: 3
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: ON
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 1176192
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 4
+Culled chunks: 1020
+Total triangles: 524288
+Submitted triangles: 2048
+Skipped triangles: 522240
+Geometry reduction: 99.609 %
+Merged index ranges: 3
+OpenGL draw API calls: 1
+Average visibility CPU: 0.010 ms
+Geometry LOD: OFF
+LOD0 chunks: 4
+LOD1 chunks: 0
+Triangles skipped by frustum: 522240
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 5504
+Skipped triangles: 1698432
+Frustum valid: YES
+========================================
+
+[GRASS STREAMING]
+Active chunks: 109
+New chunks: 109
+Grass instances: 32994
+Grass blades submitted: 164970
+Instance buffer: 1.51035 MiB
+Streaming CPU time: 11.279 ms
+Draw calls when visible: 1
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 956
+Average FPS: 318.47
+1% Low FPS: 135.30
+Average frame: 3.14 ms
+Fastest frame: 0.42 ms
+Slowest frame: 14.13 ms
+
+[CPU / PRESENTATION]
+Render submission: 2.04 ms
+Swap window: 0.89 ms
+
+[GPU RENDERING]
+GPU samples: 957
+Sky: 0.22 ms  (7.51%)
+Terrain: 2.62 ms  (89.44%)
+Ocean: 0.09 ms  (3.04%)
+Rivers: 0.00 ms  (0.02%)
+TOTAL GPU: 2.93 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 410
+Culled chunks: 614
+Total triangles: 1179648
+Submitted triangles: 228960
+Skipped triangles: 950688
+Geometry reduction: 80.591 %
+Merged index ranges: 52
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: ON
+LOD0 chunks: 150
+LOD1 chunks: 260
+Triangles skipped by frustum: 707328
+Triangles saved by LOD: 243360
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 387
+Culled chunks: 637
+Total triangles: 524288
+Submitted triangles: 198144
+Skipped triangles: 326144
+Geometry reduction: 62.207 %
+Merged index ranges: 32
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 387
+LOD1 chunks: 0
+Triangles skipped by frustum: 326144
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 427104
+Skipped triangles: 1276832
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 1264
+Average FPS: 420.68
+1% Low FPS: 148.91
+Average frame: 2.38 ms
+Fastest frame: 0.43 ms
+Slowest frame: 7.77 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 1.85 ms
+
+[GPU RENDERING]
+GPU samples: 1266
+Sky: 0.43 ms  (19.78%)
+Terrain: 1.61 ms  (74.01%)
+Ocean: 0.13 ms  (6.18%)
+Rivers: 0.00 ms  (0.03%)
+TOTAL GPU: 2.17 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 449
+Culled chunks: 575
+Total triangles: 1179648
+Submitted triangles: 258912
+Skipped triangles: 920736
+Geometry reduction: 78.052 %
+Merged index ranges: 56
+OpenGL draw API calls: 1
+Average visibility CPU: 0.017 ms
+Geometry LOD: ON
+LOD0 chunks: 173
+LOD1 chunks: 276
+Triangles skipped by frustum: 662400
+Triangles saved by LOD: 258336
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 401
+Culled chunks: 623
+Total triangles: 524288
+Submitted triangles: 205312
+Skipped triangles: 318976
+Geometry reduction: 60.840 %
+Merged index ranges: 32
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 401
+LOD1 chunks: 0
+Triangles skipped by frustum: 318976
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 464224
+Skipped triangles: 1239712
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 1370
+Average FPS: 456.67
+1% Low FPS: 157.71
+Average frame: 2.19 ms
+Fastest frame: 0.43 ms
+Slowest frame: 6.93 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.22 ms
+Swap window: 1.71 ms
+
+[GPU RENDERING]
+GPU samples: 1368
+Sky: 0.45 ms  (22.88%)
+Terrain: 1.33 ms  (67.16%)
+Ocean: 0.19 ms  (9.70%)
+Rivers: 0.01 ms  (0.26%)
+TOTAL GPU: 1.98 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 331
+Culled chunks: 693
+Total triangles: 1179648
+Submitted triangles: 180072
+Skipped triangles: 999576
+Geometry reduction: 84.735 %
+Merged index ranges: 37
+OpenGL draw API calls: 1
+Average visibility CPU: 0.018 ms
+Geometry LOD: ON
+LOD0 chunks: 116
+LOD1 chunks: 215
+Triangles skipped by frustum: 798336
+Triangles saved by LOD: 201240
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 337
+Culled chunks: 687
+Total triangles: 524288
+Submitted triangles: 172544
+Skipped triangles: 351744
+Geometry reduction: 67.090 %
+Merged index ranges: 17
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 337
+LOD1 chunks: 0
+Triangles skipped by frustum: 351744
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 352616
+Skipped triangles: 1351320
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 1161
+Average FPS: 386.89
+1% Low FPS: 147.13
+Average frame: 2.58 ms
+Fastest frame: 0.41 ms
+Slowest frame: 7.55 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 2.04 ms
+
+[GPU RENDERING]
+GPU samples: 1161
+Sky: 0.43 ms  (17.92%)
+Terrain: 1.79 ms  (75.17%)
+Ocean: 0.12 ms  (5.06%)
+Rivers: 0.04 ms  (1.85%)
+TOTAL GPU: 2.38 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 410
+Culled chunks: 614
+Total triangles: 1179648
+Submitted triangles: 249552
+Skipped triangles: 930096
+Geometry reduction: 78.845 %
+Merged index ranges: 48
+OpenGL draw API calls: 1
+Average visibility CPU: 0.018 ms
+Geometry LOD: ON
+LOD0 chunks: 172
+LOD1 chunks: 238
+Triangles skipped by frustum: 707328
+Triangles saved by LOD: 222768
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 371
+Culled chunks: 653
+Total triangles: 524288
+Submitted triangles: 189952
+Skipped triangles: 334336
+Geometry reduction: 63.770 %
+Merged index ranges: 24
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 371
+LOD1 chunks: 0
+Triangles skipped by frustum: 334336
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 439504
+Skipped triangles: 1264432
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 817
+Average FPS: 272.01
+1% Low FPS: 142.05
+Average frame: 3.68 ms
+Fastest frame: 0.60 ms
+Slowest frame: 7.84 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.25 ms
+Swap window: 2.93 ms
+
+[GPU RENDERING]
+GPU samples: 817
+Sky: 0.45 ms  (12.95%)
+Terrain: 2.91 ms  (83.87%)
+Ocean: 0.11 ms  (3.09%)
+Rivers: 0.00 ms  (0.08%)
+TOTAL GPU: 3.47 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 376
+Culled chunks: 648
+Total triangles: 1179648
+Submitted triangles: 203832
+Skipped triangles: 975816
+Geometry reduction: 82.721 %
+Merged index ranges: 35
+OpenGL draw API calls: 1
+Average visibility CPU: 0.018 ms
+Geometry LOD: ON
+LOD0 chunks: 131
+LOD1 chunks: 245
+Triangles skipped by frustum: 746496
+Triangles saved by LOD: 229320
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 375
+Culled chunks: 649
+Total triangles: 524288
+Submitted triangles: 192000
+Skipped triangles: 332288
+Geometry reduction: 63.379 %
+Merged index ranges: 13
+OpenGL draw API calls: 1
+Average visibility CPU: 0.013 ms
+Geometry LOD: OFF
+LOD0 chunks: 375
+LOD1 chunks: 0
+Triangles skipped by frustum: 332288
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 395832
+Skipped triangles: 1308104
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 778
+Average FPS: 259.24
+1% Low FPS: 148.42
+Average frame: 3.86 ms
+Fastest frame: 0.65 ms
+Slowest frame: 7.25 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.25 ms
+Swap window: 3.33 ms
+
+[GPU RENDERING]
+GPU samples: 778
+Sky: 0.32 ms  (8.72%)
+Terrain: 3.24 ms  (88.19%)
+Ocean: 0.10 ms  (2.86%)
+Rivers: 0.01 ms  (0.24%)
+TOTAL GPU: 3.67 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 11
+Culled chunks: 1013
+Total triangles: 1179648
+Submitted triangles: 12672
+Skipped triangles: 1166976
+Geometry reduction: 98.926 %
+Merged index ranges: 6
+OpenGL draw API calls: 1
+Average visibility CPU: 0.019 ms
+Geometry LOD: ON
+LOD0 chunks: 11
+LOD1 chunks: 0
+Triangles skipped by frustum: 1166976
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 7
+Culled chunks: 1017
+Total triangles: 524288
+Submitted triangles: 3584
+Skipped triangles: 520704
+Geometry reduction: 99.316 %
+Merged index ranges: 3
+OpenGL draw API calls: 1
+Average visibility CPU: 0.013 ms
+Geometry LOD: OFF
+LOD0 chunks: 7
+LOD1 chunks: 0
+Triangles skipped by frustum: 520704
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 16256
+Skipped triangles: 1687680
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 903
+Average FPS: 300.83
+1% Low FPS: 188.38
+Average frame: 3.32 ms
+Fastest frame: 1.12 ms
+Slowest frame: 7.54 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 3.07 ms
+
+[GPU RENDERING]
+GPU samples: 903
+Sky: 0.11 ms  (3.37%)
+Terrain: 3.04 ms  (96.04%)
+Ocean: 0.02 ms  (0.53%)
+Rivers: 0.00 ms  (0.06%)
+TOTAL GPU: 3.16 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 2
+Culled chunks: 1022
+Total triangles: 1179648
+Submitted triangles: 2304
+Skipped triangles: 1177344
+Geometry reduction: 99.805 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: ON
+LOD0 chunks: 2
+LOD1 chunks: 0
+Triangles skipped by frustum: 1177344
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 524288
+Submitted triangles: 1536
+Skipped triangles: 522752
+Geometry reduction: 99.707 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.010 ms
+Geometry LOD: OFF
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 522752
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 3840
+Skipped triangles: 1700096
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 2506
+Average FPS: 834.62
+1% Low FPS: 212.16
+Average frame: 1.20 ms
+Fastest frame: 0.39 ms
+Slowest frame: 5.69 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 0.95 ms
+
+[GPU RENDERING]
+GPU samples: 2507
+Sky: 0.20 ms  (19.62%)
+Terrain: 0.74 ms  (70.74%)
+Ocean: 0.10 ms  (9.20%)
+Rivers: 0.00 ms  (0.44%)
+TOTAL GPU: 1.04 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 1179648
+Submitted triangles: 3456
+Skipped triangles: 1176192
+Geometry reduction: 99.707 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: ON
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 1176192
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 524288
+Submitted triangles: 1536
+Skipped triangles: 522752
+Geometry reduction: 99.707 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.010 ms
+Geometry LOD: OFF
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 522752
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 4992
+Skipped triangles: 1698944
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 1052
+Average FPS: 350.66
+1% Low FPS: 194.75
+Average frame: 2.85 ms
+Fastest frame: 0.40 ms
+Slowest frame: 5.60 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 2.61 ms
+
+[GPU RENDERING]
+GPU samples: 1051
+Sky: 0.09 ms  (3.23%)
+Terrain: 2.56 ms  (94.72%)
+Ocean: 0.05 ms  (1.98%)
+Rivers: 0.00 ms  (0.07%)
+TOTAL GPU: 2.70 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 369
+Culled chunks: 655
+Total triangles: 1179648
+Submitted triangles: 210744
+Skipped triangles: 968904
+Geometry reduction: 82.135 %
+Merged index ranges: 47
+OpenGL draw API calls: 1
+Average visibility CPU: 0.013 ms
+Geometry LOD: ON
+LOD0 chunks: 140
+LOD1 chunks: 229
+Triangles skipped by frustum: 754560
+Triangles saved by LOD: 214344
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 337
+Culled chunks: 687
+Total triangles: 524288
+Submitted triangles: 172544
+Skipped triangles: 351744
+Geometry reduction: 67.090 %
+Merged index ranges: 27
+OpenGL draw API calls: 1
+Average visibility CPU: 0.010 ms
+Geometry LOD: OFF
+LOD0 chunks: 337
+LOD1 chunks: 0
+Triangles skipped by frustum: 351744
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 383288
+Skipped triangles: 1320648
+Frustum valid: YES
+========================================
+
+========================================
+ PELAGOS ENGINE - PERFORMANCE REPORT
+========================================
+Seed: 84729521
+Frame samples: 844
+Average FPS: 280.96
+1% Low FPS: 189.42
+Average frame: 3.56 ms
+Fastest frame: 1.02 ms
+Slowest frame: 6.08 ms
+
+[CPU / PRESENTATION]
+Render submission: 0.23 ms
+Swap window: 3.30 ms
+
+[GPU RENDERING]
+GPU samples: 844
+Sky: 0.25 ms  (7.26%)
+Terrain: 3.10 ms  (91.11%)
+Ocean: 0.05 ms  (1.57%)
+Rivers: 0.00 ms  (0.06%)
+TOTAL GPU: 3.40 ms
+
+[FRAME STABILITY]
+Frames above 33.33 ms: 0
+Frames above 50.00 ms: 0
+Frames above 100.0 ms: 0
+========================================
+
+[TERRAIN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 1179648
+Submitted triangles: 3456
+Skipped triangles: 1176192
+Geometry reduction: 99.707 %
+Merged index ranges: 2
+OpenGL draw API calls: 1
+Average visibility CPU: 0.016 ms
+Geometry LOD: ON
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 1176192
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[OCEAN VISIBILITY]
+Frustum culling: ON
+Total chunks: 1024
+Visible chunks: 3
+Culled chunks: 1021
+Total triangles: 524288
+Submitted triangles: 1536
+Skipped triangles: 522752
+Geometry reduction: 99.707 %
+Merged index ranges: 3
+OpenGL draw API calls: 1
+Average visibility CPU: 0.012 ms
+Geometry LOD: OFF
+LOD0 chunks: 3
+LOD1 chunks: 0
+Triangles skipped by frustum: 522752
+Triangles saved by LOD: 0
+Triangle accounting: PASSED
+
+[COMBINED SURFACE VISIBILITY]
+Original triangles: 1703936
+Submitted triangles: 4992
+Skipped triangles: 1698944
+Frustum valid: YES
+========================================
+[Engine] Shutdown complete.

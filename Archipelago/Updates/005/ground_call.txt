@@ -1,0 +1,15 @@
+
+    vec3 soil = stochasticMaterial(
+        uSoilTexture,
+        p / 3.2
+    );
+
+    vec3 ground = climateGround(
+        world,
+        normal,
+        distanceToCamera,
+        patches,
+        soilNoise,
+        soil
+    );
+

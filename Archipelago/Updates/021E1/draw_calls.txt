@@ -1,0 +1,28 @@
+                // PELAGOS SEPARATE SHRUB GEOMETRY V2
+
+                if (regularCount > 0)
+                {
+                    glDrawArraysInstanced(
+                        GL_TRIANGLES,
+                        0,
+                        regularVertices,
+                        static_cast<GLsizei>(
+                            regularCount
+                        )
+                    );
+                }
+
+                if (shrubCount > 0)
+                {
+                    glDrawArraysInstancedBaseInstance(
+                        GL_TRIANGLES,
+                        0,
+                        shrubVertices,
+                        static_cast<GLsizei>(
+                            shrubCount
+                        ),
+                        static_cast<GLuint>(
+                            regularCount
+                        )
+                    );
+                }

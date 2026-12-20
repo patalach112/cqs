@@ -1,0 +1,178 @@
+        void prepare(
+            const TerrainChunkGrid& grid,
+            const Pelagos::Frustum& frustum,
+            bool enabled,
+            bool water,
+            const glm::vec3& camera,
+            float projectionScale,
+            bool enableLOD)
+        {
+            using Clock = std::chrono::steady_clock;
+
+            const auto start = Clock::now();
+
+            counts.clear();
+            offsets.clear();
+
+            totalChunks = grid.count();
+            visibleChunks = 0;
+
+            totalIndices = grid.indexCount();
+            visibleIndices = 0;
+
+            fullDetailChunks = 0;
+            reducedDetailChunks = 0;
+
+            culledIndices = 0;
+            lodSavedIndices = 0;
+
+            active = enabled && frustum.isValid();
+
+            adaptiveLOD =
+                enableLOD && !water && active;
+
+            if (lodHistory.size() != totalChunks)
+            {
+                lodHistory.assign(totalChunks, 0);
+            }
+
+            if (counts.capacity() < totalChunks)
+            {
+                counts.reserve(totalChunks);
+                offsets.reserve(totalChunks);
+            }
+
+            if (!active)
+            {
+                visibleChunks = totalChunks;
+                fullDetailChunks = totalChunks;
+                visibleIndices = totalIndices;
+
+                std::fill(
+                    lodHistory.begin(),
+                    lodHistory.end(),
+                    0
+                );
+
+                if (totalIndices > 0)
+                {
+                    counts.push_back(
+                        static_cast<GLsizei>(totalIndices)
+                    );
+
+                    offsets.push_back(nullptr);
+                }
+            }
+            else
+            {
+                std::uint32_t previousEnd = 0;
+
+                std::size_t chunkIndex = 0;
+
+                for (const TerrainChunk& chunk : grid.data())
+                {
+                    const std::size_t current =
+                        chunkIndex++;
+
+                    glm::vec3 extent =
+                        chunk.halfExtent;
+
+                    if (water)
+                        extent.y += 2.0f;
+
+                    const bool visible =
+                        frustum.intersectsBox(
+                            chunk.center,
+                            extent,
+                            2.0f
+                        );
+
+                    if (!visible)
+                    {
+                        culledIndices += chunk.indexCount;
+                        continue;
+                    }
+
+                    ++visibleChunks;
+
+                    const bool reduced =
+                        adaptiveLOD &&
+                        TerrainLOD::selectReduced(
+                            chunk.lod1,
+                            chunk.center,
+                            chunk.halfExtent,
+                            camera,
+                            projectionScale,
+                            lodHistory[current] != 0
+                        );
+
+                    lodHistory[current] =
+                        reduced ? 1 : 0;
+
+                    std::uint32_t firstIndex =
+                        chunk.firstIndex;
+
+                    std::uint32_t indexCount =
+                        chunk.indexCount;
+
+                    if (reduced)
+                    {
+                        firstIndex = chunk.lod1.firstIndex;
+                        indexCount = chunk.lod1.indexCount;
+
+                        lodSavedIndices +=
+                            chunk.indexCount - indexCount;
+
+                        ++reducedDetailChunks;
+                    }
+                    else
+                    {
+                        ++fullDetailChunks;
+                    }
+
+                    visibleIndices += indexCount;
+
+                    if (!counts.empty() &&
+                        previousEnd == firstIndex)
+                    {
+                        counts.back() +=
+                            static_cast<GLsizei>(indexCount);
+                    }
+                    else
+                    {
+                        counts.push_back(
+                            static_cast<GLsizei>(indexCount)
+                        );
+
+                        const std::uintptr_t byteOffset =
+                            static_cast<std::uintptr_t>(
+                                firstIndex
+                            ) * sizeof(std::uint32_t);
+
+                        offsets.push_back(
+                            reinterpret_cast<const void*>(
+                                byteOffset
+                            )
+                        );
+                    }
+
+                    previousEnd =
+                        firstIndex + indexCount;
+                }
+            }
+
+            const double milliseconds =
+                std::chrono::duration<double, std::milli>(
+                    Clock::now() - start
+                ).count();
+
+            accumulatedCPU += milliseconds;
+
+            ++samples;
+        }
+
+        void resetLODHistory()
+        {
+            lodHistory.clear();
+        }
+

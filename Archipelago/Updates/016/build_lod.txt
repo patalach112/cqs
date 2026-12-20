@@ -1,0 +1,62 @@
+
+            std::size_t lodAvailable = 0;
+            std::size_t lodTriangles = 0;
+
+            const auto lodStart = Clock::now();
+
+            if (chunkCells == DefaultChunkCells)
+            {
+                indices.reserve(
+                    indices.size() + chunks.size() * 648u
+                );
+
+                for (auto& chunk : chunks)
+                {
+                    chunk.lod1 =
+                        TerrainLOD::buildChunk(
+                            vertices,
+                            indices,
+                            chunk,
+                            stride
+                        );
+
+                    if (chunk.lod1.available)
+                    {
+                        ++lodAvailable;
+
+                        lodTriangles +=
+                            chunk.lod1.indexCount / 3u;
+                    }
+                }
+
+                const double lodTime =
+                    std::chrono::duration<double, std::milli>(
+                        Clock::now() - lodStart
+                    ).count();
+
+                const double lodMemory =
+                    static_cast<double>(
+                        indices.size() - totalIndices
+                    ) * sizeof(std::uint32_t)
+                    / (1024.0 * 1024.0);
+
+                std::cout
+                    << "\n[ADAPTIVE TERRAIN LOD]\n"
+                    << "Version: 1.0\n"
+                    << "Full resolution chunks: "
+                    << chunks.size() << "\n"
+                    << "Reduced geometry available: "
+                    << lodAvailable << "\n"
+                    << "Protected chunks: "
+                    << chunks.size() - lodAvailable << "\n"
+                    << "Additional LOD triangles: "
+                    << lodTriangles << "\n"
+                    << "Additional index memory: "
+                    << lodMemory << " MiB\n"
+                    << "LOD generation: "
+                    << lodTime << " ms\n"
+                    << "Protected water depth: 4 m\n"
+                    << "Shared border vertices: YES\n"
+                    << "Source geometry preserved: YES\n";
+            }
+

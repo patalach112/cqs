@@ -1,0 +1,94 @@
+
+                // Extend both entrances into connected ocean water.
+
+                if (crossing && route.size() >= 4)
+                {
+                    auto extendEntrance =
+                        [&](bool start)
+                    {
+                        const glm::vec2 end =
+                            start
+                            ? route.front()
+                            : route.back();
+
+                        const glm::vec2 inner =
+                            start
+                            ? route[1]
+                            : route[route.size() - 2];
+
+                        const glm::vec2 delta = end - inner;
+
+                        const float length = glm::length(delta);
+
+                        if (length < 0.001f)
+                            return;
+
+                        const glm::vec2 direction =
+                            delta / length;
+
+                        std::vector<glm::vec2> extension;
+
+                        for (int k = 1; k <= 6; ++k)
+                        {
+                            const glm::vec2 candidate =
+                                end + direction * (k * 9.0f);
+
+                            if (
+                                std::abs(candidate.x) >= half - step ||
+                                std::abs(candidate.y) >= half - step
+                            )
+                            {
+                                break;
+                            }
+
+                            const int x = std::clamp(
+                                static_cast<int>(
+                                    std::round(
+                                        (candidate.x + half) / step
+                                    )
+                                ),
+                                0, resolution
+                            );
+
+                            const int z = std::clamp(
+                                static_cast<int>(
+                                    std::round(
+                                        (candidate.y + half) / step
+                                    )
+                                ),
+                                0, resolution
+                            );
+
+                            if (oceanMask[z * row + x] == 0)
+                                break;
+
+                            extension.push_back(candidate);
+                        }
+
+                        if (start)
+                        {
+                            std::reverse(
+                                extension.begin(),
+                                extension.end()
+                            );
+
+                            route.insert(
+                                route.begin(),
+                                extension.begin(),
+                                extension.end()
+                            );
+                        }
+                        else
+                        {
+                            route.insert(
+                                route.end(),
+                                extension.begin(),
+                                extension.end()
+                            );
+                        }
+                    };
+
+                    extendEntrance(true);
+                    extendEntrance(false);
+                }
+

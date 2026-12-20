@@ -1,0 +1,130 @@
+
+            // PELAGOS SHORELINE DEVELOPER PREVIEW
+            {
+                static bool shorelinePreviewChecked = false;
+
+                if (!shorelinePreviewChecked)
+                {
+                    shorelinePreviewChecked = true;
+
+                    const char* preview =
+                        std::getenv("ARCH_SHORE_PREVIEW");
+
+                    if (preview != nullptr &&
+                        preview[0] == '1' &&
+                        seed == 84729521u &&
+                        terrain.surface().valid())
+                    {
+                        std::size_t bestCount = 0;
+
+                        glm::vec3 target{0.0f};
+                        bool found = false;
+
+                        for (int z = 10; z <= 47; ++z)
+                        {
+                            for (int x = -8; x <= 5; ++x)
+                            {
+                                const auto plants =
+                                    Archipelago::ShorelineGenerator::generate(
+                                        x,
+                                        z,
+                                        seed,
+                                        climate.temperature,
+                                        climate.humidity,
+                                        terrain.surface());
+
+                                std::size_t freshwater = 0;
+
+                                glm::vec3 candidate{0.0f};
+
+                                bool hasCattail = false;
+
+                                for (const auto& plant : plants)
+                                {
+                                    const int species =
+                                        static_cast<int>(
+                                            plant.appearance.x);
+
+                                    if (species == 0 ||
+                                        species == 1)
+                                    {
+                                        ++freshwater;
+
+                                        if (!hasCattail ||
+                                            species == 1)
+                                        {
+                                            candidate = glm::vec3(
+                                                plant.rootHeight);
+
+                                            if (species == 1)
+                                                hasCattail = true;
+                                        }
+                                    }
+                                }
+
+                                if (freshwater > bestCount)
+                                {
+                                    bestCount = freshwater;
+                                    target = candidate;
+                                    found = true;
+                                }
+                            }
+
+                            if (bestCount >= 12)
+                                break;
+                        }
+
+                        if (found)
+                        {
+                            glm::vec3 eye =
+                                target + glm::vec3(
+                                    3.8f,
+                                    2.1f,
+                                    4.6f);
+
+                            const float ground =
+                                terrain.surface().heightAt(
+                                    eye.x, eye.z);
+
+                            eye.y = std::max(
+                                eye.y,
+                                ground + 1.8f);
+
+                            const glm::vec3 look =
+                                glm::normalize(
+                                    target +
+                                    glm::vec3(0.0f, 0.85f, 0.0f)
+                                    - eye);
+
+                            camera.position = eye;
+
+                            camera.yaw =
+                                std::atan2(look.z, look.x)
+                                * 57.2957795f;
+
+                            camera.pitch =
+                                std::asin(
+                                    std::clamp(
+                                        look.y,
+                                        -1.0f,
+                                        1.0f))
+                                * 57.2957795f;
+
+                            std::cout
+                                << "[SHORELINE PREVIEW]\n"
+                                << "Freshwater clusters in chunk: "
+                                << bestCount << '\n'
+                                << "Target X: " << target.x
+                                << " Y: " << target.y
+                                << " Z: " << target.z
+                                << std::endl;
+                        }
+                        else
+                        {
+                            std::cout
+                                << "[SHORELINE PREVIEW] "
+                                << "No freshwater reeds found.\n";
+                        }
+                    }
+                }
+            }

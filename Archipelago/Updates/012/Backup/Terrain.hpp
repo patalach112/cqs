@@ -1,0 +1,55 @@
+#pragma once
+
+#include <GL/glew.h>
+#include <glm/glm.hpp>
+
+#include <cstdint>
+
+namespace Archipelago
+{
+    struct Vertex
+    {
+        glm::vec3 position;
+        glm::vec3 normal;
+        glm::vec3 color;
+    };
+
+    class Terrain
+    {
+    public:
+        Terrain() = default;
+        ~Terrain();
+
+        Terrain(const Terrain&) = delete;
+        Terrain& operator=(const Terrain&) = delete;
+
+        void generate(
+            int resolution,
+            float size,
+            std::uint32_t seed,
+            bool ocean = false
+        );
+
+        void draw() const;
+        void drawRivers() const;
+
+        [[nodiscard]]
+        int triangleCount() const
+        {
+            return indexCount / 3;
+        }
+
+    private:
+        GLuint vao = 0;
+        GLuint riverVAO = 0;
+        GLuint riverVBO = 0;
+        GLuint riverEBO = 0;
+        GLsizei riverIndexCount = 0;
+        GLuint heightTexture = 0;
+        GLuint oceanMaskTexture = 0;
+        GLuint vbo = 0;
+        GLuint ebo = 0;
+
+        GLsizei indexCount = 0;
+    };
+}

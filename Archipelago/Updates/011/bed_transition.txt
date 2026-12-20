@@ -1,0 +1,30 @@
+
+                        // Smooth transition into the natural ocean floor.
+                        const float oceanDistance =
+                            std::min(
+                                point.distance,
+                                totalLength - point.distance
+                            );
+
+                        const float existingGround =
+                            heightAt(point.p);
+
+                        const float naturalBedDepth =
+                            std::max(
+                                -existingGround,
+                                0.1f
+                            );
+
+                        if (existingGround < 0.0f)
+                        {
+                            point.depth = glm::mix(
+                                naturalBedDepth,
+                                point.depth,
+                                glm::smoothstep(
+                                    0.0f,
+                                    48.0f,
+                                    oceanDistance
+                                )
+                            );
+                        }
+

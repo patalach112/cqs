@@ -1,0 +1,97 @@
+        struct Chunk
+        {
+            std::vector<MeadowInstance> plants;
+
+            glm::vec3 center{0.0f};
+            glm::vec3 extent{0.0f};
+        };
+
+        struct Request
+        {
+            int x;
+            int z;
+            float distanceSquared;
+        };
+
+        Pelagos::Shader shader;
+
+        GLuint vao = 0;
+        GLuint streamBuffer = 0;
+
+        std::map<Key, Chunk> chunks;
+
+        std::map<
+            Key,
+            std::vector<BoulderShape>
+        > rockCache;
+
+        std::vector<Request> pending;
+
+        std::vector<MeadowInstance> visiblePlants;
+
+        bool enabled = true;
+        bool previousToggle = false;
+        bool inRange = false;
+
+        int centerX =
+            std::numeric_limits<int>::max();
+
+        int centerZ =
+            std::numeric_limits<int>::max();
+
+        std::uint32_t lastSeed = 0;
+
+        std::uint64_t lastGeneration =
+            std::numeric_limits<std::uint64_t>::max();
+
+        float lastTemperature = 0.0f;
+        float lastHumidity = 0.0f;
+
+        std::uint64_t lastReport = 0;
+
+        std::size_t cachedPlants = 0;
+
+        double peakGenerationMs = 0.0;
+        double peakRockLookupMs = 0.0;
+        double peakPlantGenerationMs = 0.0;
+        double peakQueueMs = 0.0;
+
+        double totalVisibilityMs = 0.0;
+        double totalUploadMs = 0.0;
+        double totalSubmissionMs = 0.0;
+
+        double peakUploadMs = 0.0;
+        double peakSubmissionMs = 0.0;
+
+        std::uint64_t renderSamples = 0;
+
+        void clear()
+        {
+            chunks.clear();
+            pending.clear();
+            rockCache.clear();
+            visiblePlants.clear();
+
+            cachedPlants = 0;
+
+            centerX =
+                std::numeric_limits<int>::max();
+
+            centerZ =
+                std::numeric_limits<int>::max();
+
+            peakGenerationMs = 0.0;
+            peakRockLookupMs = 0.0;
+            peakPlantGenerationMs = 0.0;
+            peakQueueMs = 0.0;
+
+            totalVisibilityMs = 0.0;
+            totalUploadMs = 0.0;
+            totalSubmissionMs = 0.0;
+
+            peakUploadMs = 0.0;
+            peakSubmissionMs = 0.0;
+
+            renderSamples = 0;
+        }
+

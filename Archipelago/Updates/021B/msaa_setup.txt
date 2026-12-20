@@ -1,0 +1,34 @@
+    // PELAGOS MULTISAMPLE ANTI-ALIASING V1
+
+    int requestedMSAA = 0;
+
+    if (const char* msaaSetting = std::getenv("ARCH_MSAA"))
+    {
+        const std::string value(msaaSetting);
+
+        if (value == "2")
+        {
+            requestedMSAA = 2;
+        }
+        else if (value == "4")
+        {
+            requestedMSAA = 4;
+        }
+    }
+
+    SDL_GL_SetAttribute(
+        SDL_GL_MULTISAMPLEBUFFERS,
+        requestedMSAA > 0 ? 1 : 0
+    );
+
+    SDL_GL_SetAttribute(
+        SDL_GL_MULTISAMPLESAMPLES,
+        requestedMSAA
+    );
+
+    std::cout
+        << "[ANTI-ALIASING] Requested MSAA: "
+        << requestedMSAA
+        << "x"
+        << std::endl;
+

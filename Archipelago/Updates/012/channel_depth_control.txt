@@ -1,0 +1,31 @@
+
+                    // Reduce excessive depth fluctuations
+                    // inside the main marine shipping corridor.
+
+                    if (crossing)
+                    {
+                        const float desiredDepth =
+                            glm::mix(
+                                baseDepth,
+                                endDepth,
+                                development
+                            );
+
+                        const float desiredRadius =
+                            glm::mix(
+                                baseRadius,
+                                endRadius,
+                                development
+                            );
+
+                        point.depth = std::max(
+                            point.depth,
+                            desiredDepth * 0.90f
+                        );
+
+                        point.radius = std::max(
+                            point.radius,
+                            desiredRadius * 0.86f
+                        );
+                    }
+

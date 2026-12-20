@@ -1,0 +1,5 @@
+Assets/Shaders/Environment/Stone.frag
+Assets/Shaders/Vegetation/Grass.frag
+Assets/Shaders/Vegetation/Meadow/Meadow.frag
+Assets/Shaders/Vegetation/Shoreline/Shoreline.frag
+Assets/Shaders/World.frag

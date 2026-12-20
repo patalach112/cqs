@@ -1,0 +1,272 @@
+====================================
+ ARCHIPELAGO
+ PELAGOS ENGINE v0.0.3-dev.2
+ SINGLEPLAYER DEVELOPMENT BUILD
+====================================
+[GPU] NVIDIA GeForce GTX 970/PCIe/SSE2
+[OpenGL] 4.5.0 NVIDIA 582.66
+[GLSL] 4.50 NVIDIA
+
+[PELAGOS PERFORMANCE MONITOR]
+Version: 1.0
+GPU timestamp queries: SUPPORTED
+Asynchronous GPU timing: YES
+Diagnostics: OFF
+Press F3 to toggle diagnostics.
+
+
+[ARCHIPELAGO MOVEMENT V2]
+Version: 2.0
+Physics frequency: 120 Hz
+Gravity: 9.81 m/s2
+Walking speed: 3.40 m/s
+Running speed: 7.20 m/s
+Swimming speed: 2.25 m/s
+Fast swimming: 3.65 m/s
+Water movement: ENABLED
+Diving: ENABLED
+Movement interpolation: ENABLED
+Eye height: 1.68 m
+F8: Player / Free flight
+F9: Respawn on island
+
+[GEOMETRY LOD] Adaptive terrain LOD enabled.
+[GEOMETRY LOD] F7: Toggle geometry LOD.
+
+[PELAGOS VISIBILITY SYSTEM]
+Version: 1.0
+Terrain frustum culling: ENABLED
+Ocean frustum culling: ENABLED
+Multi-draw elements: ENABLED
+Index range merging: ENABLED
+F4: Toggle frustum culling
+
+
+[WORLD SEED]
+Generation mode: FIXED
+Seed: 2884809002
+
+========== CLIMATE ==========
+Profile: ARID
+Temperature: 11.0818 C
+Humidity: 9.436 %
+Variation: 0.654946
+=============================
+
+[PELAGOS] Loading terrain materials...
+[TEXTURE] Assets/Textures/Terrain/Grass.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Sand.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Rock.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Soil.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Meadow.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Wild.jpg | 2048x2048
+[TEXTURE] Assets/Textures/Terrain/Grass/Dry.jpg | 2048x2048
+[CLIMATE] Meadow: OK
+[CLIMATE] Wild: OK
+[CLIMATE] Dry: OK
+[PELAGOS] Terrain materials ready.
+
+[World] Generating island...
+
+[WORLD REGENERATION]
+Generation number: 1
+Seed: 2884809002
+Previous river triangles: 0
+Previous draw counts reset.
+
+[TERRAIN JOBS]
+Height generation workers: 4
+
+[HYDROLOGY]
+Ocean connected samples: 410019
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[HYDROCLIMATE V2]
+Island area: 3.67218 km2
+Maximum elevation: 11.489 m
+Water availability: 0.201909
+Island size factor: 1.21197
+Evaporation factor: 0
+Freezing factor: 0
+Cross-channel chance: 44.8303 %
+
+[CHANNEL DISTRIBUTION]
+Random roll: 46.6784 %
+Required chance: 44.8303 %
+Requested: YES
+Override: YES
+
+[RIVER GENERATOR V4]
+Seed: 2884809002
+River probability: 31.7596 %
+Requested rivers: 1
+[CROSS CHANNEL] Opposite coasts connected.
+
+[WATERWAY PROFILE]
+Class: DEEP SHIPPING CHANNEL
+Nominal width: 86.1246 - 91.3802 m
+Nominal depth: 17.9531 - 18.6603 m
+Profile roll: 88.4756 %
+[HYDRAULICS]
+Catchment estimate: 0.140292 km2
+Discharge index: 0.283594
+Average grade: 0 %
+Channel depth: 17.9531 - 18.6603 m
+
+[RIVER 1]
+Type: CROSS-ISLAND TIDAL CHANNEL
+Length: 1914.53 m
+Source X: -770.002 Y: -0.06 Z: -895.445
+End X: -449.553 Y: -0.06 Z: 845.998
+Width: 121.848 - 107.268 m
+
+[HYDROLOGY]
+Ocean connected samples: 418010
+Isolated low samples: 0
+Ocean connectivity complete.
+
+[MARINE CHANNEL V2]
+Surface: UNIFIED OCEAN
+Connected new samples: 7991
+Disconnected channel samples: 0
+Duplicate tidal mesh: DISABLED
+
+[NAVIGATION ANALYSIS]
+Centerline samples: 1132
+Minimum center depth: 16.4336 m
+Average center depth: 19.3968 m
+Maximum center depth: 38.0597 m
+Minimum sampled 12m corridor depth: 16.4113 m
+Shallowest center X: -546.669 Z: -551.351
+Indicative draft with 1.5m clearance: 14.9113 m
+
+[RIVER SUMMARY]
+Generated rivers: 1
+Water vertices: 0
+Water triangles: 0
+
+[PLAYER WATER SURFACE]
+Ocean samples: 591361
+Freshwater triangles: 0
+Sea level: 0 m
+Freshwater interpolation: ENABLED
+Previous water geometry cleared: YES
+[WORLD CLEANUP] No freshwater buffers retained.
+River generation + upload: 38.4588 ms
+
+================================
+[ISLAND GENERATOR V5]
+Seed: 2884809002
+Type: LOWLANDS
+Highest point: 11.489 m
+Lowest point: -38.06 m
+Land area: 3.51036e+06 m2
+Buildable estimate: 92.7996 %
+CPU generation: 339.06 ms
+================================
+
+[SETTLEMENT ANALYSIS]
+Maximum slope: 5 degrees
+Gentle terrain: 2.93607 km2
+Largest continuous square: 1147.5 x 1147.5 m
+Square area: 1.31676e+06 m2
+Center X: 245.25 Z: 128.25
+=============================
+[WORLD CLEANUP] Current height and ocean maps bound.
+
+[PLAYER TERRAIN SURFACE]
+Revision: 1
+Resolution: 768 x 768
+Terrain samples: 591361
+Cell spacing: 4.5 m
+Collision memory: 2.25586 MiB
+Triangle interpolation: ENABLED
+GPU readback: DISABLED
+
+[WORLD SURFACE] TERRAIN
+
+[ADAPTIVE TERRAIN LOD]
+Version: 1.0
+Full resolution chunks: 1024
+Reduced geometry available: 615
+Protected chunks: 409
+Additional LOD triangles: 132840
+Additional index memory: 1.52023 MiB
+LOD generation: 6.5696 ms
+Protected water depth: 4 m
+Shared border vertices: YES
+Source geometry preserved: YES
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 24 x 24
+Shared vertices: 591361
+Total indices: 3538944
+Total triangles: 1179648
+Land chunks: 234
+Sea-level crossing chunks: 149
+Submerged chunks: 641
+Chunk metadata: 100 KiB
+Chunk preparation: 18.5503 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+
+[WORLD SURFACE] OCEAN
+
+================================
+[PELAGOS SURFACE CHUNK SYSTEM]
+Version: 1.0
+Grid columns: 32
+Grid rows: 32
+Total chunks: 1024
+Chunk cells: 16 x 16
+Shared vertices: 263169
+Total indices: 1572864
+Total triangles: 524288
+Land chunks: 0
+Sea-level crossing chunks: 1024
+Submerged chunks: 0
+Chunk metadata: 100 KiB
+Chunk preparation: 7.2176 ms
+Shared vertex buffer: YES
+Shared index buffer: YES
+Geometry count validation: PASSED
+Visibility culling: AVAILABLE
+Geometry LOD: TERRAIN SUPPORT AVAILABLE
+================================
+[World] Seed: 2884809002
+[World] Terrain triangles: 1179648
+[World] Ocean triangles: 524288
+[Engine] Starting main loop.
+
+================================
+[PLAYER SPAWN V2]
+Seed: 2884809002
+Terrain revision: 1
+Position X: -560.686
+Ground Y: 5.23088
+Position Z: -66.3533
+Eye height: 1.68 m
+Spawn search: 5.9141 ms
+================================
+
+[PLAYER MODE] FIRST PERSON
+
+[PLAYER WATER] ENTERED OCEAN | Depth: 1.325 m
+[PLAYER WATER] SHORE REACHED
+
+[PLAYER WATER] ENTERED OCEAN | Depth: 1.32104 m
+[PLAYER WATER] SHORE REACHED
+
+[PLAYER WATER] ENTERED OCEAN | Depth: 3.04965 m
+[PLAYER WATER] SHORE REACHED
+[Engine] Shutdown complete.

@@ -1,0 +1,11 @@
+[GRASS BATCHING TESTS]
+Randomized configurations: 300
+Tested instances: 8860696
+Tested blades: 459301880
+Required chunks: 313
+Maximum draw calls: 3
+Missing instances: 0
+Duplicated instances: 0
+Blade accounting: PASSED
+Base instance offsets: PASSED
+[GRASS BATCHING] ALL TESTS PASSED

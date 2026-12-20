@@ -1,0 +1,19 @@
+        void prepareVisibility(
+            const Pelagos::Frustum& frustum,
+            bool enabled,
+            bool water,
+            const glm::vec3& camera,
+            float projectionScale,
+            bool enableLOD)
+        {
+            visibility.prepare(
+                chunkGrid,
+                frustum,
+                enabled,
+                water,
+                camera,
+                projectionScale,
+                enableLOD
+            );
+        }
+

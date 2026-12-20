@@ -1,0 +1,24 @@
+
+    void Terrain::releaseRiverBuffers()
+    {
+        riverIndexCount = 0;
+
+        if (riverVAO != 0)
+        {
+            glDeleteVertexArrays(1, &riverVAO);
+            riverVAO = 0;
+        }
+
+        if (riverVBO != 0)
+        {
+            glDeleteBuffers(1, &riverVBO);
+            riverVBO = 0;
+        }
+
+        if (riverEBO != 0)
+        {
+            glDeleteBuffers(1, &riverEBO);
+            riverEBO = 0;
+        }
+    }
+

@@ -1,0 +1,1379 @@
+#version 450 core
+
+in vec3 vWorldPosition;
+in vec3 vNormal;
+in vec3 vColor;
+
+uniform vec3 uCameraPosition;
+uniform vec3 uSkyColor;
+uniform float uTime;
+uniform int uOcean;
+
+uniform sampler2D uHeightMap;
+
+out vec4 FragColor;
+
+const vec3 SUN = vec3(
+    0.394,
+    0.359,
+    -0.846
+);
+
+float hash21(vec2 p)
+{
+    vec3 p3 = fract(
+        vec3(p.xyx) * 0.1031
+    );
+
+    p3 += dot(
+        p3,
+        p3.yzx + 33.33
+    );
+
+    return fract(
+        (p3.x + p3.y) * p3.z
+    );
+}
+
+float noise2(vec2 p)
+{
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+
+    f = f * f * (3.0 - 2.0 * f);
+
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+
+    return mix(
+        mix(a, b, f.x),
+        mix(c, d, f.x),
+        f.y
+    );
+}
+
+float fbm(vec2 p)
+{
+    float value = 0.0;
+    float amplitude = 0.5;
+
+    mat2 rotation = mat2(
+        0.8, -0.6,
+        0.6,  0.8
+    );
+
+    for (int i = 0; i < 5; ++i)
+    {
+        value += noise2(p) * amplitude;
+        p = rotation * p * 2.03 + 7.13;
+        amplitude *= 0.5;
+    }
+
+    return value;
+}
+
+vec3 atmosphere(vec3 direction)
+{
+    vec3 sunDirection = normalize(SUN);
+
+    float elevation = clamp(
+        direction.y,
+        0.0,
+        1.0
+    );
+
+    vec3 horizon = vec3(
+        0.78,
+        0.85,
+        0.91
+    );
+
+    vec3 zenith = vec3(
+        0.105,
+        0.34,
+        0.69
+    );
+
+    vec3 sky = mix(
+        horizon,
+        zenith,
+        pow(elevation, 0.48)
+    );
+
+    float sunDot = clamp(
+        dot(direction, sunDirection),
+        0.0,
+        1.0
+    );
+
+    sky += vec3(1.0, 0.76, 0.46)
+        * pow(sunDot, 6.0)
+        * 0.15;
+
+    sky += vec3(1.0, 0.88, 0.67)
+        * pow(sunDot, 120.0)
+        * 0.45;
+
+    sky += vec3(1.0, 0.95, 0.82)
+        * pow(sunDot, 1500.0)
+        * 0.7;
+
+    float disk = smoothstep(
+        0.99982,
+        0.99993,
+        sunDot
+    );
+
+    sky += vec3(
+        1.0,
+        0.97,
+        0.90
+    ) * disk * 2.0;
+
+    return sky;
+}
+
+vec3 renderSky(vec3 direction)
+{
+    vec3 sky = atmosphere(direction);
+
+    if (direction.y > 0.012)
+    {
+        vec2 cloudUV =
+            direction.xz
+            / (direction.y + 0.12);
+
+        cloudUV *= 1.35;
+
+        cloudUV += vec2(
+            uTime * 0.006,
+            uTime * 0.002
+        );
+
+        float density = fbm(cloudUV);
+
+        float detail = fbm(
+            cloudUV * 2.6 + 11.5
+        );
+
+        float clouds = smoothstep(
+            0.49,
+            0.72,
+            density * 0.82 + detail * 0.26
+        );
+
+        clouds *= smoothstep(
+            0.012,
+            0.18,
+            direction.y
+        );
+
+        vec3 cloudColor = mix(
+            vec3(0.67, 0.73, 0.79),
+            vec3(1.0, 0.98, 0.94),
+            detail
+        );
+
+        sky = mix(
+            sky,
+            cloudColor,
+            clouds * 0.85
+        );
+    }
+
+    return sky;
+}
+
+vec3 renderOcean(
+    vec3 world,
+    vec3 normal,
+    vec3 viewDirection
+)
+{
+    vec2 uv = world.xz / 2560.0 + 0.5;
+
+    float floorHeight = -38.0;
+
+    if (
+        all(greaterThanEqual(uv, vec2(0.0)))
+        &&
+        all(lessThanEqual(uv, vec2(1.0)))
+    )
+    {
+        vec2 dimensions = vec2(
+            textureSize(uHeightMap, 0)
+        );
+
+        vec2 sampleUV =
+            (uv * (dimensions - 1.0) + 0.5)
+            / dimensions;
+
+        floorHeight = textureLod(
+            uHeightMap,
+            sampleUV,
+            0.0
+        ).r;
+    }
+
+    float depth = max(
+        world.y - floorHeight,
+        0.0
+    );
+
+    float distanceToCamera =
+        length(uCameraPosition - world);
+
+    float detailFade =
+        1.0 - smoothstep(
+            30.0,
+            650.0,
+            distanceToCamera
+        );
+
+    vec2 p = world.xz;
+
+    vec2 ripple;
+
+    ripple.x =
+        noise2(p * 0.33 + uTime * 0.24)
+        + noise2(p * 0.91 - uTime * 0.41)
+        - 1.0;
+
+    ripple.y =
+        noise2(p * 0.37 - uTime * 0.28)
+        + noise2(p * 0.83 + uTime * 0.39)
+        - 1.0;
+
+    normal.xz += ripple
+        * 0.075
+        * detailFade;
+
+    normal = normalize(normal);
+
+    vec3 shoreColor =
+        vec3(0.36, 0.72, 0.66);
+
+    vec3 turquoise =
+        vec3(0.045, 0.54, 0.55);
+
+    vec3 mediumWater =
+        vec3(0.015, 0.265, 0.37);
+
+    vec3 deepWater =
+        vec3(0.009, 0.105, 0.205);
+
+    vec3 water = mix(
+        shoreColor,
+        turquoise,
+        smoothstep(0.0, 3.0, depth)
+    );
+
+    water = mix(
+        water,
+        mediumWater,
+        smoothstep(2.0, 14.0, depth)
+    );
+
+    water = mix(
+        water,
+        deepWater,
+        smoothstep(11.0, 32.0, depth)
+    );
+
+    float facing = clamp(
+        dot(normal, viewDirection),
+        0.0,
+        1.0
+    );
+
+    float fresnel =
+        0.035
+        + 0.965 * pow(
+            1.0 - facing,
+            5.0
+        );
+
+    vec3 reflection =
+        reflect(-viewDirection, normal);
+
+    vec3 skyReflection =
+        atmosphere(reflection);
+
+    water = mix(
+        water,
+        skyReflection,
+        fresnel * 0.82
+    );
+
+    float sunSpecular = pow(
+        max(
+            dot(reflection, normalize(SUN)),
+            0.0
+        ),
+        460.0
+    );
+
+    water += vec3(
+        1.0, 0.91, 0.72
+    ) * sunSpecular * 1.6;
+
+    float foamNoise =
+        noise2(p * 0.83 + uTime * 0.43);
+
+    float foam =
+        1.0 - smoothstep(
+            0.1,
+            0.85 + foamNoise * 0.65,
+            depth
+        );
+
+    foam *= smoothstep(
+        0.17,
+        0.64,
+        foamNoise
+    );
+
+    water = mix(
+        water,
+        vec3(0.91, 0.97, 0.95),
+        foam * 0.82
+    );
+
+    return water;
+}
+
+float sampleLandHeight(vec2 p)
+{
+    vec2 dimensions = vec2(
+        textureSize(uHeightMap, 0)
+    );
+
+    vec2 uv = p / 2560.0 + 0.5;
+
+    uv = (
+        uv * (dimensions - 1.0) + 0.5
+    ) / dimensions;
+
+    return textureLod(
+        uHeightMap,
+        uv,
+        0.0
+    ).r;
+}
+
+float terrainOcclusion(vec3 world)
+{
+    vec2 p = world.xz;
+
+    float h = world.y;
+
+    float occlusion = 0.0;
+
+    occlusion += max(
+        sampleLandHeight(p + vec2(5.0, 0.0)) - h,
+        0.0
+    );
+
+    occlusion += max(
+        sampleLandHeight(p - vec2(5.0, 0.0)) - h,
+        0.0
+    );
+
+    occlusion += max(
+        sampleLandHeight(p + vec2(0.0, 5.0)) - h,
+        0.0
+    );
+
+    occlusion += max(
+        sampleLandHeight(p - vec2(0.0, 5.0)) - h,
+        0.0
+    );
+
+    return 1.0 - clamp(
+        occlusion * 0.028,
+        0.0,
+        0.24
+    );
+}
+
+float terrainShadow(vec3 world)
+{
+    vec3 light = normalize(SUN);
+
+    vec2 direction = normalize(light.xz);
+
+    float slope =
+        light.y / max(length(light.xz), 0.001);
+
+    float visibility = 1.0;
+
+    float distanceAlong = 5.0;
+
+    for (int i = 0; i < 10; ++i)
+    {
+        vec2 samplePosition =
+            world.xz + direction * distanceAlong;
+
+        float terrainHeight =
+            sampleLandHeight(samplePosition);
+
+        float lightHeight =
+            world.y + slope * distanceAlong;
+
+        float obstruction =
+            terrainHeight - lightHeight - 0.45;
+
+        float shadow = smoothstep(
+            0.0,
+            0.8 + distanceAlong * 0.045,
+            obstruction
+        );
+
+        visibility = min(
+            visibility,
+            1.0 - shadow * 0.66
+        );
+
+        distanceAlong *= 1.70;
+    }
+
+    return visibility;
+}
+
+
+uniform sampler2D uGrassTexture;
+uniform sampler2D uSandTexture;
+uniform sampler2D uRockTexture;
+uniform sampler2D uSoilTexture;
+
+vec2 rotateMaterial(vec2 p)
+{
+    return mat2(
+         0.798636,
+         0.601815,
+        -0.601815,
+         0.798636
+    ) * p;
+}
+
+vec3 sampleGroundMaterial(
+    sampler2D material,
+    vec2 position,
+    float scale,
+    float variation
+)
+{
+    vec2 uvA = position / scale;
+
+    vec2 uvB =
+        rotateMaterial(position)
+        / (scale * 1.73)
+        + vec2(17.23, 8.43);
+
+    vec3 sampleA = texture(
+        material,
+        uvA
+    ).rgb;
+
+    vec3 sampleB = texture(
+        material,
+        uvB
+    ).rgb;
+
+    float blend =
+        0.16 + variation * 0.46;
+
+    return mix(
+        sampleA,
+        sampleB,
+        blend
+    );
+}
+
+vec3 sampleRockMaterial(
+    vec3 world,
+    vec3 normal
+)
+{
+    vec3 weights =
+        pow(abs(normal), vec3(5.0));
+
+    weights /=
+        max(
+            weights.x
+            + weights.y
+            + weights.z,
+            0.0001
+        );
+
+    vec3 p = world / 4.8;
+
+    vec3 xProjection = texture(
+        uRockTexture,
+        p.zy
+    ).rgb;
+
+    vec3 yProjection = texture(
+        uRockTexture,
+        p.xz
+    ).rgb;
+
+    vec3 zProjection = texture(
+        uRockTexture,
+        p.xy
+    ).rgb;
+
+    return
+        xProjection * weights.x
+        + yProjection * weights.y
+        + zProjection * weights.z;
+}
+
+vec3 terrainLinearToDisplay(vec3 color)
+{
+    color = max(color, vec3(0.0));
+
+    vec3 low = color * 12.92;
+
+    vec3 high =
+        1.055 * pow(
+            color,
+            vec3(1.0 / 2.4)
+        ) - 0.055;
+
+    return mix(
+        low,
+        high,
+        step(vec3(0.0031308), color)
+    );
+}
+
+
+uniform sampler2D uMeadowTexture;
+uniform sampler2D uWildTexture;
+uniform sampler2D uDryTexture;
+
+uniform float uTemperature;
+uniform float uHumidity;
+uniform float uClimateVariation;
+uniform vec3 uClimateOffset;
+
+
+vec2 terrainHash(vec2 p)
+{
+    return vec2(
+        hash21(p + vec2(12.73, 71.41)),
+        hash21(p + vec2(81.19, 23.87))
+    );
+}
+
+vec3 terrainStochastic(
+    sampler2D tex,
+    vec2 uv,
+    vec2 dx,
+    vec2 dy
+)
+{
+    vec2 grid = vec2(
+        uv.x - uv.y * 0.577350269,
+        uv.y * 1.154700538
+    );
+
+    vec2 cell = floor(grid);
+    vec2 f = fract(grid);
+
+    vec2 a;
+    vec2 b;
+    vec2 c;
+
+    vec3 w;
+
+    if (f.x + f.y < 1.0)
+    {
+        a = cell;
+        b = cell + vec2(1.0, 0.0);
+        c = cell + vec2(0.0, 1.0);
+
+        w = vec3(
+            1.0 - f.x - f.y,
+            f.x,
+            f.y
+        );
+    }
+    else
+    {
+        a = cell + vec2(1.0, 1.0);
+        b = cell + vec2(0.0, 1.0);
+        c = cell + vec2(1.0, 0.0);
+
+        w = vec3(
+            f.x + f.y - 1.0,
+            1.0 - f.x,
+            1.0 - f.y
+        );
+    }
+
+    w = max(w, vec3(0.0));
+    w *= w;
+
+    w /= max(
+        w.x + w.y + w.z,
+        0.0001
+    );
+
+    vec3 ta = textureGrad(
+        tex,
+        uv + terrainHash(a),
+        dx,
+        dy
+    ).rgb;
+
+    vec3 tb = textureGrad(
+        tex,
+        uv + terrainHash(b),
+        dx,
+        dy
+    ).rgb;
+
+    vec3 tc = textureGrad(
+        tex,
+        uv + terrainHash(c),
+        dx,
+        dy
+    ).rgb;
+
+    return ta * w.x + tb * w.y + tc * w.z;
+}
+
+float terrainNoise(vec2 p)
+{
+    float n = noise2(p) * 0.62;
+
+    p = rotateMaterial(p) * 2.07;
+
+    n += noise2(p + 7.13) * 0.26;
+
+    p = rotateMaterial(p) * 2.03;
+
+    n += noise2(p + 12.71) * 0.12;
+
+    return n;
+}
+
+
+float optimizedTerrainShadow(
+    vec3 world,
+    float cameraDistance
+)
+{
+    float fade =
+        1.0 - smoothstep(
+            550.0,
+            1700.0,
+            cameraDistance
+        );
+
+    if (fade < 0.001)
+        return 1.0;
+
+    vec3 light = normalize(SUN);
+
+    vec2 direction =
+        normalize(light.xz);
+
+    float lightSlope =
+        light.y / max(
+            length(light.xz),
+            0.001
+        );
+
+    float visibility = 1.0;
+
+    float rayDistance = 7.0;
+
+    for (int i = 0; i < 6; ++i)
+    {
+        vec2 p =
+            world.xz
+            + direction * rayDistance;
+
+        float terrain =
+            sampleLandHeight(p);
+
+        float rayHeight =
+            world.y
+            + lightSlope * rayDistance;
+
+        float difference =
+            terrain - rayHeight - 0.65;
+
+        float blocked =
+            smoothstep(
+                0.0,
+                1.5 + rayDistance * 0.055,
+                difference
+            );
+
+        visibility = min(
+            visibility,
+            1.0 - blocked * 0.58
+        );
+
+        rayDistance *= 2.02;
+    }
+
+    return mix(
+        1.0,
+        visibility,
+        fade
+    );
+}
+
+
+vec3 terrainClimateColor(
+    float temperature,
+    float moisture,
+    float macro,
+    float regional
+)
+{
+    vec3 temperate =
+        vec3(0.095, 0.131, 0.049);
+
+    vec3 meadow =
+        vec3(0.125, 0.169, 0.067);
+
+    vec3 humid =
+        vec3(0.046, 0.101, 0.042);
+
+    vec3 dry =
+        vec3(0.225, 0.173, 0.079);
+
+    vec3 cold =
+        vec3(0.119, 0.135, 0.089);
+
+    float dryness =
+        1.0 - smoothstep(
+            0.12,
+            0.51,
+            moisture
+        );
+
+    float wetness =
+        smoothstep(
+            0.53,
+            0.90,
+            moisture
+        );
+
+    float coldness =
+        1.0 - smoothstep(
+            -3.0,
+            12.0,
+            temperature
+        );
+
+    vec3 color = mix(
+        temperate,
+        meadow,
+        regional
+    );
+
+    color = mix(
+        color,
+        humid,
+        wetness
+    );
+
+    color = mix(
+        color,
+        dry,
+        dryness
+    );
+
+    color = mix(
+        color,
+        cold,
+        coldness
+    );
+
+    color *=
+        0.73 + macro * 0.54;
+
+    return color;
+}
+
+vec3 distantGround(
+    vec2 p,
+    vec2 dx,
+    vec2 dy,
+    vec3 climateColor,
+    float macro,
+    float regional
+)
+{
+    vec2 warped =
+        p + vec2(
+            macro - 0.5,
+            regional - 0.5
+        ) * 13.0;
+
+    vec3 textureColor = textureGrad(
+        uMeadowTexture,
+        warped / 24.0,
+        dx / 24.0,
+        dy / 24.0
+    ).rgb;
+
+    vec3 second = textureGrad(
+        uWildTexture,
+        rotateMaterial(p) / 41.0,
+        rotateMaterial(dx) / 41.0,
+        rotateMaterial(dy) / 41.0
+    ).rgb;
+
+    vec3 combined =
+        mix(textureColor, second, 0.41);
+
+    float luminance = dot(
+        combined,
+        vec3(0.2126, 0.7152, 0.0722)
+    );
+
+    float detail =
+        clamp(
+            0.81 + luminance * 1.15,
+            0.75,
+            1.32
+        );
+
+    return climateColor * detail;
+}
+
+
+vec3 renderTerrain(
+    vec3 world,
+    vec3 normal
+)
+{
+    vec2 p = world.xz;
+
+    vec2 dx = dFdx(p);
+    vec2 dy = dFdy(p);
+
+    vec3 worldDx = dFdx(world);
+    vec3 worldDy = dFdy(world);
+
+    float d =
+        length(uCameraPosition - world);
+
+    float nearWeight =
+        1.0 - smoothstep(
+            45.0,
+            110.0,
+            d
+        );
+
+    float mediumWeight =
+        1.0 - smoothstep(
+            220.0,
+            650.0,
+            d
+        );
+
+    float slope =
+        1.0 - clamp(
+            normal.y,
+            0.0,
+            1.0
+        );
+
+    vec2 offset = uClimateOffset.xz;
+
+    float regional =
+        terrainNoise(
+            p * 0.0023 + offset
+        );
+
+    float macro =
+        terrainNoise(
+            p * 0.0087
+            + offset * 0.37
+        );
+
+    float patches =
+        terrainNoise(
+            p * 0.028
+            + offset * 0.71
+        );
+
+    float smallDetail =
+        noise2(
+            p * 0.17
+            + offset
+        );
+
+    float exposure =
+        max(dot(normal, normalize(SUN)), 0.0);
+
+    float temperature =
+        uTemperature
+        - max(world.y, 0.0) * 0.0065
+        + (regional - 0.5) * 3.4;
+
+    float moisture = clamp(
+        uHumidity
+        + (regional - 0.5)
+            * 0.67 * uClimateVariation
+        + (macro - 0.5) * 0.31
+        + (patches - 0.5) * 0.14
+        - slope * 0.30
+        - max(exposure - 0.36, 0.0) * 0.12,
+        0.0,
+        1.0
+    );
+
+    float dryness =
+        1.0 - smoothstep(
+            0.16,
+            0.52,
+            moisture
+        );
+
+    float lush =
+        smoothstep(
+            0.51,
+            0.86,
+            moisture
+        );
+
+    vec3 climateColor =
+        terrainClimateColor(
+            temperature,
+            moisture,
+            macro,
+            regional
+        );
+
+    vec3 ground = distantGround(
+        p,
+        dx,
+        dy,
+        climateColor,
+        macro,
+        regional
+    );
+
+
+    if (nearWeight > 0.001 && world.y > 0.3)
+    {
+        vec3 meadow =
+            terrainStochastic(
+                uMeadowTexture,
+                p / 4.6,
+                dx / 4.6,
+                dy / 4.6
+            );
+
+        vec3 secondary;
+
+        if (moisture < 0.46)
+        {
+            secondary = terrainStochastic(
+                uDryTexture,
+                rotateMaterial(p) / 5.1,
+                rotateMaterial(dx) / 5.1,
+                rotateMaterial(dy) / 5.1
+            );
+        }
+        else
+        {
+            secondary = terrainStochastic(
+                uWildTexture,
+                rotateMaterial(p) / 5.1,
+                rotateMaterial(dx) / 5.1,
+                rotateMaterial(dy) / 5.1
+            );
+        }
+
+        float secondaryWeight =
+            max(
+                1.0 - smoothstep(0.16, 0.46, moisture),
+                smoothstep(0.46, 0.86, moisture)
+            ) * 0.72;
+
+        vec3 closeGrass = mix(
+            meadow,
+            secondary,
+            secondaryWeight
+        );
+
+        vec3 tint = mix(
+            vec3(0.82, 1.02, 0.82),
+            vec3(1.08, 0.97, 0.79),
+            dryness
+        );
+
+        tint = mix(
+            tint,
+            vec3(0.72, 1.02, 0.78),
+            lush
+        );
+
+        closeGrass *= tint;
+
+        closeGrass *=
+            0.88 + macro * 0.24;
+
+        closeGrass = mix(
+            closeGrass,
+            climateColor,
+            0.18
+        );
+
+        ground = mix(
+            ground,
+            closeGrass,
+            nearWeight
+        );
+    }
+
+    float barren =
+        1.0 - smoothstep(
+            0.04,
+            0.22,
+            moisture
+        );
+
+    float soilMask = smoothstep(
+        0.61,
+        0.83,
+        patches * 0.52
+        + macro * 0.32
+        + smallDetail * 0.16
+    );
+
+    soilMask = clamp(
+        soilMask * 0.48
+        + barren * 0.86
+        + slope * 0.18,
+        0.0,
+        1.0
+    );
+
+    if (soilMask > 0.01)
+    {
+        vec3 soil =
+            vec3(0.135, 0.098, 0.061);
+
+        if (d < 650.0)
+        {
+            vec3 soilDetail = textureGrad(
+                uSoilTexture,
+                p / 5.3,
+                dx / 5.3,
+                dy / 5.3
+            ).rgb;
+
+            soil = mix(
+                soil,
+                soilDetail,
+                mediumWeight * 0.80
+            );
+        }
+
+        soil *=
+            0.91 + macro * 0.18;
+
+        ground = mix(
+            ground,
+            soil,
+            soilMask
+        );
+    }
+
+
+    float rockyCoast =
+        smoothstep(
+            0.54,
+            0.78,
+            regional * 0.56
+            + macro * 0.44
+        );
+
+    float beachHeight =
+        world.y
+        + (patches - 0.5) * 1.6
+        + (smallDetail - 0.5) * 0.45;
+
+    float beachMask =
+        1.0 - smoothstep(
+            1.15,
+            3.35,
+            beachHeight
+        );
+
+    if (beachMask > 0.001)
+    {
+        vec3 sand = textureGrad(
+            uSandTexture,
+            p / 4.2,
+            dx / 4.2,
+            dy / 4.2
+        ).rgb;
+
+        sand = mix(
+            sand,
+            vec3(0.53, 0.423, 0.275),
+            (1.0 - mediumWeight) * 0.67
+        );
+
+        float wet =
+            1.0 - smoothstep(
+                0.08,
+                1.30,
+                world.y
+            );
+
+        sand *= mix(
+            vec3(1.04, 1.01, 0.96),
+            vec3(0.47, 0.44, 0.40),
+            wet
+        );
+
+        ground = mix(
+            ground,
+            sand,
+            beachMask
+        );
+    }
+
+    float rockMask =
+        smoothstep(
+            0.065,
+            0.27,
+            slope
+            + (patches - 0.5) * 0.085
+        );
+
+    float highRock =
+        smoothstep(
+            95.0,
+            230.0,
+            world.y
+        );
+
+    rockMask = max(
+        rockMask,
+        highRock
+        * smoothstep(
+            0.31,
+            0.68,
+            macro
+        ) * 0.82
+    );
+
+    rockMask = max(
+        rockMask,
+        rockyCoast
+        * beachMask
+        * smoothstep(
+            0.33,
+            0.65,
+            patches
+        )
+    );
+
+    if (rockMask > 0.005)
+    {
+        vec3 rock = mix(
+            vec3(0.105, 0.097, 0.082),
+            vec3(0.236, 0.218, 0.182),
+            macro
+        );
+
+        if (d < 650.0)
+        {
+            vec3 weights =
+                pow(abs(normal), vec3(4.0));
+
+            weights /= max(
+                weights.x + weights.y + weights.z,
+                0.0001
+            );
+
+            vec3 rx = textureGrad(
+                uRockTexture,
+                world.zy / 5.8,
+                worldDx.zy / 5.8,
+                worldDy.zy / 5.8
+            ).rgb;
+
+            vec3 ry = textureGrad(
+                uRockTexture,
+                world.xz / 5.8,
+                worldDx.xz / 5.8,
+                worldDy.xz / 5.8
+            ).rgb;
+
+            vec3 rz = textureGrad(
+                uRockTexture,
+                world.xy / 5.8,
+                worldDx.xy / 5.8,
+                worldDy.xy / 5.8
+            ).rgb;
+
+            vec3 rockDetail =
+                rx * weights.x
+                + ry * weights.y
+                + rz * weights.z;
+
+            rock = mix(
+                rock,
+                rockDetail,
+                mediumWeight
+            );
+        }
+
+        ground = mix(
+            ground,
+            rock,
+            rockMask
+        );
+    }
+
+
+    vec3 surfaceNormal = normal;
+
+    if (nearWeight > 0.001)
+    {
+        vec2 micro = vec2(
+            noise2(p * 1.42),
+            noise2(p * 1.67 + 71.3)
+        ) - 0.5;
+
+        surfaceNormal = normalize(
+            normal + vec3(
+                micro.x,
+                0.0,
+                micro.y
+            ) * 0.095 * nearWeight
+        );
+    }
+
+    float diffuse =
+        max(
+            dot(
+                surfaceNormal,
+                normalize(SUN)
+            ),
+            0.0
+        );
+
+    float ao = 1.0;
+
+    if (d < 650.0)
+    {
+        ao = mix(
+            1.0,
+            terrainOcclusion(world),
+            mediumWeight
+        );
+    }
+
+    float shadow =
+        optimizedTerrainShadow(
+            world,
+            d
+        );
+
+    float hemisphere =
+        normal.y * 0.5 + 0.5;
+
+    vec3 ambient = mix(
+        vec3(0.18, 0.15, 0.12),
+        vec3(0.41, 0.48, 0.56),
+        hemisphere
+    );
+
+    vec3 sunlight =
+        vec3(1.0, 0.935, 0.83);
+
+    vec3 lighting =
+        ambient * ao
+        + sunlight
+        * diffuse
+        * shadow
+        * 1.48;
+
+    vec3 result = ground * lighting;
+
+    return terrainLinearToDisplay(result);
+}
+
+void main()
+{
+    if (uOcean == 2)
+    {
+        vec3 direction =
+            normalize(vWorldPosition);
+
+        FragColor = vec4(
+            renderSky(direction),
+            1.0
+        );
+
+        return;
+    }
+
+    vec3 normal = normalize(vNormal);
+
+    vec3 direction = normalize(
+        vWorldPosition - uCameraPosition
+    );
+
+    vec3 viewDirection = -direction;
+
+    vec3 color;
+
+    if (uOcean == 1)
+    {
+        color = renderOcean(
+            vWorldPosition,
+            normal,
+            viewDirection
+        );
+    }
+    else
+    {
+        color = renderTerrain(
+            vWorldPosition,
+            normal
+        );
+    }
+
+    float distanceToCamera =
+        length(
+            uCameraPosition - vWorldPosition
+        );
+
+    float fog =
+        1.0 - exp(
+            -distanceToCamera
+            * distanceToCamera
+            * 0.000000085
+        );
+
+    vec3 fogColor =
+        atmosphere(direction);
+
+    color = mix(
+        color,
+        fogColor,
+        clamp(fog, 0.0, 1.0)
+    );
+
+    FragColor = vec4(color, 1.0);
+}

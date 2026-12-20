@@ -243,6 +243,22 @@ namespace Pelagos
             const GLboolean previousScissor =
                 glIsEnabled(GL_SCISSOR_TEST);
 
+            const GLboolean previousPolygonOffset =
+                glIsEnabled(GL_POLYGON_OFFSET_FILL);
+
+            GLfloat previousPolygonOffsetFactor = 0.0f;
+            GLfloat previousPolygonOffsetUnits = 0.0f;
+
+            glGetFloatv(
+                GL_POLYGON_OFFSET_FACTOR,
+                &previousPolygonOffsetFactor
+            );
+
+            glGetFloatv(
+                GL_POLYGON_OFFSET_UNITS,
+                &previousPolygonOffsetUnits
+            );
+
             timer.begin();
 
             glBindFramebuffer(
@@ -263,6 +279,8 @@ namespace Pelagos
 
             glDisable(GL_CULL_FACE);
             glDisable(GL_SCISSOR_TEST);
+            glEnable(GL_POLYGON_OFFSET_FILL);
+            glPolygonOffset(1.1f, 2.0f);
 
             depthShader.use();
 
@@ -351,6 +369,16 @@ namespace Pelagos
                     settings.casterMargin +
                     2.9f;
             }
+
+            glPolygonOffset(
+                previousPolygonOffsetFactor,
+                previousPolygonOffsetUnits
+            );
+
+            restoreCapability(
+                GL_POLYGON_OFFSET_FILL,
+                previousPolygonOffset
+            );
 
             glBindFramebuffer(
                 GL_DRAW_FRAMEBUFFER,

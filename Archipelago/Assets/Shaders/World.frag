@@ -2764,8 +2764,10 @@ float pgReadShadow(
             1.0
         );
 
+    // Use a slightly wider receiver bias to avoid self-shadow acne from the
+    // fine terrain heightfield, especially at grazing sunlight angles.
     float biasWorld =
-        texel * (0.80 + 1.70 * slope);
+        texel * (1.50 + 2.60 * slope);
 
     float bias =
         max(
@@ -2781,69 +2783,48 @@ float pgReadShadow(
     float pixel =
         pgShadowSettings.z;
 
-    if (cascade == 0)
-    {
-        float visibility = 0.0;
+    // Keep filtering consistent across cascade transitions. A four-tap
+    // comparison footprint softens the map's terrain-grid self-shadowing.
+    float filterRadius = cascade == 0 ? 0.72 : 1.0;
+    float visibility = 0.0;
 
-        const vec2 offsetA =
-            vec2(-0.58, -0.58);
-
-        const vec2 offsetB =
-            vec2(0.58, -0.58);
-
-        const vec2 offsetC =
-            vec2(-0.58, 0.58);
-
-        const vec2 offsetD =
-            vec2(0.58, 0.58);
-
-        visibility += texture(
-            pgShadowMap,
-            vec4(
-                uv + offsetA * pixel,
-                float(cascade),
-                reference
-            )
-        );
-
-        visibility += texture(
-            pgShadowMap,
-            vec4(
-                uv + offsetB * pixel,
-                float(cascade),
-                reference
-            )
-        );
-
-        visibility += texture(
-            pgShadowMap,
-            vec4(
-                uv + offsetC * pixel,
-                float(cascade),
-                reference
-            )
-        );
-
-        visibility += texture(
-            pgShadowMap,
-            vec4(
-                uv + offsetD * pixel,
-                float(cascade),
-                reference
-            )
-        );
-
-        return visibility * 0.25;
-    }
-
-    return texture(
+    visibility += texture(
         pgShadowMap,
         vec4(
-            uv,
+            uv + vec2(-filterRadius, -filterRadius) * pixel,
             float(cascade),
             reference
         )
     );
+
+    visibility += texture(
+        pgShadowMap,
+        vec4(
+            uv + vec2(filterRadius, -filterRadius) * pixel,
+            float(cascade),
+            reference
+        )
+    );
+
+    visibility += texture(
+        pgShadowMap,
+        vec4(
+            uv + vec2(-filterRadius, filterRadius) * pixel,
+            float(cascade),
+            reference
+        )
+    );
+
+    visibility += texture(
+        pgShadowMap,
+        vec4(
+            uv + vec2(filterRadius, filterRadius) * pixel,
+            float(cascade),
+            reference
+        )
+    );
+
+    return visibility * 0.25;
 }
 
 
